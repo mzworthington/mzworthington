@@ -27,7 +27,8 @@ See [docs/cloudflare-secrets.md](../../docs/cloudflare-secrets.md), then from th
 
 ```bash
 export BWS_ACCESS_TOKEN=... BWS_PROJECT_ID=...
-bin/setup-cloudflare-hosting.sh
+export PULUMI_STACK=prod DOMAIN=mzworthington.co.uk
+setup-cloudflare-hosting   # edge-dns/cmd on PATH
 ```
 
 Then apply infrastructure:
@@ -63,4 +64,4 @@ pulumi up
 | `_redirects` | www → apex 301 |
 | `.github/workflows/pulumi-cloudflare.yml` | Thin caller → edge-dns reusable workflow |
 | `.github/workflows/ci.yml` | Jekyll build + wrangler deploy |
-| `bin/setup-cloudflare-hosting.sh` | Domain defaults, then `setup-cloudflare-hosting` on PATH |
+| `setup-cloudflare-hosting` | edge-dns command on PATH; copies Bitwarden secrets into GitHub and Pulumi |

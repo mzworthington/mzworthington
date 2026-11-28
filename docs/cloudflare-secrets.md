@@ -2,7 +2,7 @@
 
 Companion to [infra/cloudflare/README.md](../infra/cloudflare/README.md). Real account IDs, zone IDs, and API tokens belong in **Bitwarden**, or **GitHub Actions secrets/vars** — never in committed sources.
 
-Shared CI/bootstrap tooling lives in [edge-dns](https://github.com/mzworthington/edge-dns) ([reusable Cloudflare CI](https://github.com/mzworthington/edge-dns/blob/main/docs/reusable-cloudflare-ci.md)). This repo keeps thin shims only.
+Shared CI and hosting bootstrap live in [edge-dns](https://github.com/mzworthington/edge-dns) ([reusable Cloudflare CI](https://github.com/mzworthington/edge-dns/blob/main/docs/reusable-cloudflare-ci.md)). This repo does not keep a copy.
 
 ## Architecture
 
@@ -15,18 +15,22 @@ Shared CI/bootstrap tooling lives in [edge-dns](https://github.com/mzworthington
 
 ## Bootstrap
 
-Preferred path: secrets in **Bitwarden Secrets Manager** (no `.env`). Site identity is defaulted in `bin/setup-cloudflare-hosting.sh`.
+Preferred path: secrets in **Bitwarden Secrets Manager** (no `.env`).
 
 ```bash
 export BWS_ACCESS_TOKEN="..."
 export BWS_PROJECT_ID="..."
+export PULUMI_STACK=prod
+export DOMAIN=mzworthington.co.uk
 
 gh auth login
 pulumi login
-bin/setup-cloudflare-hosting.sh
+
+# edge-dns/cmd on PATH
+setup-cloudflare-hosting
 ```
 
-The local script sets the domain defaults, then runs [`setup-cloudflare-hosting`](https://github.com/mzworthington/edge-dns/blob/main/cmd/setup-cloudflare-hosting) from the edge-dns checkout (`cmd` on `PATH`).
+[`setup-cloudflare-hosting`](https://github.com/mzworthington/edge-dns/blob/main/cmd/setup-cloudflare-hosting) copies the Bitwarden Cloudflare and Pulumi tokens into GitHub Actions and the Pulumi stack.
 
 ### BWS project keys
 
