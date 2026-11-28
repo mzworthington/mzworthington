@@ -4,7 +4,7 @@ intro: |
 groups:
   - title: ArchLens
     description: |
-      Platform, intelligence, resilience, and contract - composed around BlueprintSpec.
+      Platform, intelligence, resilience, and contract - composed around BlueprintSpec (Architecture as Code).
     link: https://archlens.dev
     logo: /assets/projects/archlens.svg
     projects:
