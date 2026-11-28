@@ -1,0 +1,14 @@
+#!/bin/sh
+# Staged infra/cloudflare/hosting.yaml: same walker as edge-dns CI, plus typecheck.
+set -eu
+
+if git diff --cached --name-only | grep -qx 'infra/cloudflare/hosting.yaml'; then
+  root=$(git rev-parse --show-toplevel)
+  edge=${EDGE_DNS_ROOT:-$root/../edge-dns}
+  script=$edge/scripts/product-hosting-pre-commit.sh
+  if [ ! -f "$script" ]; then
+    echo "Missing $script" >&2
+    exit 1
+  fi
+  bash "$script"
+fi

@@ -1,18 +1,30 @@
-name: Read Cloudflare account
-description: Account id committed in infra/cloudflare/hosting.yaml
+name: Read Cloudflare hosting
+description: Account id and Pages project name committed in infra/cloudflare/hosting.yaml
 outputs:
   id:
     description: Cloudflare account id
     value: ${{ steps.read.outputs.id }}
+  pages-project:
+    description: Cloudflare Pages project name
+    value: ${{ steps.read.outputs.pages-project }}
 runs:
   using: composite
   steps:
     - id: read
       shell: bash
       run: |
-        id=$(awk -F': *' '$1 == "accountId" { print $2; exit }' infra/cloudflare/hosting.yaml)
+        read_hosting() {
+          awk -F': *' -v key="$1" '$1 == key { print $2; exit }' infra/cloudflare/hosting.yaml
+        }
+        id="$(read_hosting accountId)"
+        project="$(read_hosting pagesProjectName)"
         if [[ -z "$id" || "$id" == YOUR_* ]]; then
           echo "::error::Set accountId in infra/cloudflare/hosting.yaml."
           exit 1
         fi
+        if [[ -z "$project" || "$project" == YOUR_* ]]; then
+          echo "::error::Set pagesProjectName in infra/cloudflare/hosting.yaml."
+          exit 1
+        fi
         echo "id=${id}" >> "$GITHUB_OUTPUT"
+        echo "pages-project=${project}" >> "$GITHUB_OUTPUT"

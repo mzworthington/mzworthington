@@ -81,4 +81,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ steps.cloudflare-account.outputs.id }}
-          command: pages deploy _site --project-name=${{ vars.PULUMI_PAGES_PROJECT_NAME || 'mzworthington' }} --branch=main
+          command: pages deploy _site --project-name=${{ steps.cloudflare-account.outputs.pages-project }} --branch=main

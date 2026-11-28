@@ -1,6 +1,6 @@
 # Cloudflare hosting: secrets checklist
 
-Companion to [infra/cloudflare/README.md](../infra/cloudflare/README.md). Real account IDs, zone IDs, and API tokens belong in **Bitwarden**, or **GitHub Actions secrets/vars** — never in committed sources.
+Companion to [infra/cloudflare/README.md](../infra/cloudflare/README.md). API tokens belong in **Bitwarden** or **GitHub Actions secrets**. Account id, zone id, and the Pages project name are committed in `infra/cloudflare/hosting.yaml`.
 
 Shared CI and hosting bootstrap live in [edge-dns](https://github.com/mzworthington/edge-dns) ([reusable Cloudflare CI](https://github.com/mzworthington/edge-dns/blob/main/docs/reusable-cloudflare-ci.md)). This repo does not keep a copy.
 
@@ -37,8 +37,7 @@ setup-cloudflare-hosting
 | Key | Required | Notes |
 |-----|----------|-------|
 | `CLOUDFLARE_API_TOKEN` | yes | See scopes below |
-| `CLOUDFLARE_ACCOUNT_ID` | no | Resolved from the API token if omitted |
-| `PULUMI_ACCESS_TOKEN` | no | Minted after `pulumi login` if omitted / invalid |
+| `PULUMI_ACCESS_TOKEN` | yes | Pulumi Cloud |
 
 `BWS_ACCESS_TOKEN` and `BWS_PROJECT_ID` stay in your shell — they cannot bootstrap themselves.
 
@@ -53,17 +52,11 @@ The zone (`DOMAIN=mzworthington.co.uk`) must already be **active** on Cloudflare
 | Key | Kind | Used by |
 |-----|------|---------|
 | `CLOUDFLARE_API_TOKEN` | secret | Wrangler + Pulumi |
-| `CLOUDFLARE_ACCOUNT_ID` | secret | Wrangler + Pulumi |
-| `CLOUDFLARE_ZONE_ID` | secret | Pulumi DNS / domains |
 | `PULUMI_ACCESS_TOKEN` | secret | Pulumi workflow |
-| `PULUMI_PAGES_PROJECT_NAME` | variable | Deploy + Pulumi |
-| `PULUMI_PAGES_HOSTNAMES` | variable | Pulumi (`["mzworthington.co.uk","www.mzworthington.co.uk"]`) |
-| `PULUMI_APEX_DOMAIN` | variable | Legacy stack keys (`apexDomain`) |
-| `PULUMI_WWW_DOMAIN` | variable | Legacy stack keys (`wwwDomain`) |
 | `POSTHOG_TOKEN` | secret | Jekyll production bake (`phc_` project key) |
 | `POSTHOG_HOST` | variable | Optional ingest host; defaults to `https://a.mzworthington.co.uk` |
 
-Prefer a **dedicated BWS project** per site so zone ids are not shared. Bootstrap always resolves the zone from `DOMAIN`.
+Prefer a **dedicated BWS project** per site. Bootstrap checks `zoneId` in `hosting.yaml` against the zone named by `DOMAIN`.
 
 ## API token scopes
 
