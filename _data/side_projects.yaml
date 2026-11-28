@@ -4,7 +4,7 @@ intro: |
 groups:
   - title: ArchLens
     description: |
-      Platform, intelligence, resilience, and contract - composed around BlueprintSpec (Architecture as Code).
+      Architecture as code. The CLI reads a codebase into BlueprintSpec, and Canvas is where you draw and review that map with the people who own the system. TraceLens identifies risk on that map, and ChaosLens simulates failures.
     link: https://archlens.dev
     logo: /assets/projects/archlens.svg
     projects:
@@ -41,7 +41,7 @@ groups:
 projects:
   - title: Waykit
     description: |
-      SDLC coding agents. Skills, SOPs, loops, and EDD
+      Give your coding agents a release bar. Waykit provides the full product and software delivery lifecycle, from Spec to Test to Release, plus the feedback loops that make every session better than the last
     link: https://waykit.dev
     logo: /assets/projects/waykit.svg
 
@@ -56,7 +56,7 @@ projects:
 
   - title: SteerCo
     description: |
-      Steering workspace for investment clarity: outcomes, bets, organisation shape, and decision notes.
+      Steering workspace for the investment contract. Align goals, funded bets and team shape, then leave with a decision note and a board pack.
     link: https://steerco.mzworthington.co.uk
     logo: /assets/projects/steerco.svg
 
