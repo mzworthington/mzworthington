@@ -41,7 +41,7 @@ groups:
 projects:
   - title: Waykit
     description: |
-      The SDLC coding agents actually run. Skills and SOPs are a live graph, not a second catalog. EDD is the loop when the change is a prompt or a tool.
+      SDLC coding agents. Skills, SOPs, loops, and EDD
     link: https://waykit.dev
     logo: /assets/projects/waykit.svg
 
