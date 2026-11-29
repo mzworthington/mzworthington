@@ -309,7 +309,7 @@ body.is-home>main {
   }
 }
 
-nav:not([id="toc"]) {
+nav:not([id="toc"]):not(.footer-legal) {
   text-align: left;
 
   ul {

@@ -162,18 +162,18 @@
   }
 
   .site-hero {
-    padding: clamp(3.5rem, 10vw, 7rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(1.25rem, 3vw, 2rem);
     max-width: 46rem;
     text-align: left;
 
     h1 {
-      max-width: 16ch;
+      max-width: 22ch;
       margin: 0;
       font-family: var(--folio-display, #{$display-font-family});
-      font-size: clamp(2.7rem, 6.4vw, 4.6rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
       color: var(--site-title-color);
     }
   }
