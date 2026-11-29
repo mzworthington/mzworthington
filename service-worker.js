@@ -39,9 +39,9 @@ async function staleWhileRevalidate(request) {
   const cachedResponse = await cache.match(request);
 
   const networkResponsePromise = fetch(request)
-    .then((response) => {
+    .then(async (response) => {
       if (response.ok) {
-        cache.put(request, response.clone());
+        await cache.put(request, response.clone());
       }
 
       return response;

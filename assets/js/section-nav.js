@@ -70,7 +70,7 @@ export function bindSectionNav(doc) {
     // Headings come to rest a little below the chips, because of their
     // margin. The line has to include that resting place or the previous
     // section stays marked.
-    var anchor = parseFloat(getComputedStyle(doc.documentElement).scrollPaddingTop);
+    var anchor = Number.parseFloat(getComputedStyle(doc.documentElement).scrollPaddingTop);
     var line = anchor ? anchor + 16 : nav.getBoundingClientRect().bottom + 24;
     mark(
       activeHeadingId(
