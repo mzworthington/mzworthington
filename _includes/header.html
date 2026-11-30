@@ -16,12 +16,12 @@
     <img class="site-header__portrait" width="40" height="40" alt="" src="{{ site.author.picture | relative_url }}" />
     {{ site.author.name | escape }}
   </a>
-  <p class="site-header__status no-print">
+  <div class="site-header__status no-print">
     <a href="https://monitor.mzworthington.co.uk" data-build-status data-state="unknown">
       <span class="status-dot" data-build-status-dot aria-hidden="true"></span>
       <span data-build-status-label>Build status</span>
     </a>
-  </p>
+  </div>
   <nav class="site-header__nav" aria-label="Primary">
     <ul>
       <li><a href="{{ about_href }}">About</a></li>
