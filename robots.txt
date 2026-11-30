@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 
+# Explicit allows so AI-assisted search/retrieval can read the landing
+# bio and career timeline (same intent as waykit.dev).
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
 Sitemap: https://mzworthington.co.uk/sitemap.xml
