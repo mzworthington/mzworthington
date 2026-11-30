@@ -3,100 +3,106 @@
   <desc>Four concentric rings representing Waykit governance, Signals telemetry, Plan discovery, and Build execution, with inward constraint flows and outward feedback loops.</desc>
 
   <defs>
-    <radialGradient id="bgGlow" cx="37%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDFCFA"/>
+      <stop offset="55%" stop-color="#F7F5F0"/>
+      <stop offset="100%" stop-color="#EFECE4"/>
+    </linearGradient>
+    <radialGradient id="mistGlow" cx="37%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0f5f63" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f5f63" stop-opacity="0"/>
     </radialGradient>
     <marker id="arrowIn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94a3b8"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5f7488"/>
     </marker>
     <marker id="arrowOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B5E43"/>
     </marker>
   </defs>
 
   <!-- Canvas Background -->
-  <rect x="0" y="0" width="920" height="680" rx="14" fill="url(#bgGlow)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="0" y="0" width="920" height="680" rx="14" fill="url(#paper)" stroke="#DEDAD0" stroke-width="1.5"/>
+  <rect x="0" y="0" width="920" height="680" rx="14" fill="url(#mistGlow)"/>
 
   <!-- Ring 1: Waykit (Outermost) -->
-  <circle cx="340" cy="340" r="292" fill="#38bdf8" fill-opacity="0.06" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="340" cy="340" r="292" fill="#2c3e50" fill-opacity="0.05" stroke="#2c3e50" stroke-width="2"/>
 
   <!-- Ring 2: Signals -->
-  <circle cx="340" cy="340" r="224" fill="#a78bfa" fill-opacity="0.08" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="340" cy="340" r="224" fill="#5f7488" fill-opacity="0.07" stroke="#5f7488" stroke-width="2"/>
 
   <!-- Ring 3: Plan -->
-  <circle cx="340" cy="340" r="156" fill="#fbbf24" fill-opacity="0.09" stroke="#fbbf24" stroke-width="2"/>
+  <circle cx="340" cy="340" r="156" fill="#0f5f63" fill-opacity="0.08" stroke="#0f5f63" stroke-width="2"/>
 
   <!-- Ring 4: Build (Core) -->
-  <circle cx="340" cy="340" r="88" fill="#34d399" fill-opacity="0.16" stroke="#34d399" stroke-width="2.2"/>
+  <circle cx="340" cy="340" r="88" fill="#1B5E43" fill-opacity="0.14" stroke="#1B5E43" stroke-width="2.2"/>
 
   <!-- Top Arc Labels (Ring Headers + Codebase Details) -->
-  <g font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+  <g font-family="'Source Sans 3', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif" text-anchor="middle">
     <!-- Ring 1 Top -->
-    <text x="340" y="75" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="0.08em">1. WAYKIT · GOVERNANCE &amp; MEMORY</text>
-    <text x="340" y="95" fill="#cbd5e1" font-size="11.5">.agents/ tree · 221-node ontology · context budgets</text>
+    <text x="340" y="75" fill="#2c3e50" font-size="13" font-weight="700" letter-spacing="0.08em">1. WAYKIT · GOVERNANCE &amp; MEMORY</text>
+    <text x="340" y="95" fill="#6E6C65" font-size="11.5">.agents/ tree · 221-node ontology · context budgets</text>
 
     <!-- Ring 2 Top -->
-    <text x="340" y="143" fill="#a78bfa" font-size="13" font-weight="700" letter-spacing="0.08em">2. SIGNALS · TELEMETRY &amp; HYGIENE</text>
-    <text x="340" y="163" fill="#cbd5e1" font-size="11.5">CI · RUM · Lighthouse · SonarQube · PostHog</text>
+    <text x="340" y="143" fill="#5f7488" font-size="13" font-weight="700" letter-spacing="0.08em">2. SIGNALS · TELEMETRY &amp; HYGIENE</text>
+    <text x="340" y="163" fill="#6E6C65" font-size="11.5">CI · RUM · Lighthouse · SonarQube · PostHog</text>
 
     <!-- Ring 3 Top -->
-    <text x="340" y="211" fill="#fbbf24" font-size="13" font-weight="700" letter-spacing="0.08em">3. PLAN · DISCOVERY &amp; CONTRACTS</text>
-    <text x="340" y="231" fill="#cbd5e1" font-size="11.5">Grill · PRD bets · INVEST stories &amp; Gherkin</text>
+    <text x="340" y="211" fill="#0f5f63" font-size="13" font-weight="700" letter-spacing="0.08em">3. PLAN · DISCOVERY &amp; CONTRACTS</text>
+    <text x="340" y="231" fill="#6E6C65" font-size="11.5">Grill · PRD bets · INVEST stories &amp; Gherkin</text>
 
     <!-- Ring 4 Center -->
-    <text x="340" y="317" fill="#34d399" font-size="14" font-weight="700" letter-spacing="0.08em">4. BUILD</text>
-    <text x="340" y="336" fill="#f8fafc" font-size="11.5" font-weight="600">TDD Gear 1+2 · XFN</text>
-    <text x="340" y="354" fill="#e2e8f0" font-size="11">Readonly Audit · Release</text>
-    <text x="340" y="373" fill="#6ee7b7" font-size="10.5" font-weight="600">+ EDD Eval Gates</text>
+    <text x="340" y="317" fill="#1B5E43" font-size="14" font-weight="700" letter-spacing="0.08em">4. BUILD</text>
+    <text x="340" y="336" fill="#161615" font-size="11.5" font-weight="600">TDD Gear 1+2 · XFN</text>
+    <text x="340" y="354" fill="#4A4945" font-size="11">Readonly Audit · Release</text>
+    <text x="340" y="373" fill="#1B5E43" font-size="10.5" font-weight="600">+ EDD Eval Gates</text>
 
     <!-- Bottom Arc Labels (Added Execution & Artifact Details) -->
     <!-- Ring 3 Bottom -->
-    <text x="340" y="458" fill="#fde68a" font-size="11">Contract vs Bet routing · Flag off / on / kill</text>
+    <text x="340" y="458" fill="#0f5f63" font-size="11">Contract vs Bet routing · Flag off / on / kill</text>
 
     <!-- Ring 2 Bottom -->
-    <text x="340" y="526" fill="#ddd6fe" font-size="11">Typed Linear tickets · Hygiene &amp; work picker</text>
+    <text x="340" y="526" fill="#5f7488" font-size="11">Typed Linear tickets · Hygiene &amp; work picker</text>
 
     <!-- Ring 1 Bottom -->
-    <text x="340" y="594" fill="#bae6fd" font-size="11">ADRs · 25 SOPs · Multi-host thin handshake</text>
+    <text x="340" y="594" fill="#2c3e50" font-size="11">ADRs · 25 SOPs · Multi-host thin handshake</text>
   </g>
 
   <!-- Connector Paths from Rings to Flow Cards -->
-  <path d="M 605 215 C 632 215, 638 180, 658 180" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowIn)"/>
-  <path d="M 428 360 C 540 385, 610 475, 658 475" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowOut)"/>
+  <path d="M 605 215 C 632 215, 638 180, 658 180" fill="none" stroke="#5f7488" stroke-width="1.5" marker-end="url(#arrowIn)"/>
+  <path d="M 428 360 C 540 385, 610 475, 658 475" fill="none" stroke="#1B5E43" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowOut)"/>
 
   <!-- Right-Hand Panel 1: Inward Governance -->
-  <g font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-    <rect x="662" y="64" width="234" height="252" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-    <text x="680" y="92" fill="#f8fafc" font-size="13" font-weight="700">Inward Constraint Flow</text>
-    <text x="680" y="110" fill="#94a3b8" font-size="11">Outer rings bound inner execution</text>
-    <line x1="680" y1="122" x2="878" y2="122" stroke="#334155" stroke-width="1"/>
+  <g font-family="'Source Sans 3', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif">
+    <rect x="662" y="64" width="234" height="252" rx="10" fill="#FDFCFA" stroke="#DEDAD0" stroke-width="1.2"/>
+    <text x="680" y="92" fill="#161615" font-size="13" font-weight="700">Inward Constraint Flow</text>
+    <text x="680" y="110" fill="#6E6C65" font-size="11">Outer rings bound inner execution</text>
+    <line x1="680" y1="122" x2="878" y2="122" stroke="#DEDAD0" stroke-width="1"/>
 
-    <text x="680" y="146" fill="#38bdf8" font-size="11.5" font-weight="700">Waykit → Signals</text>
-    <text x="680" y="163" fill="#cbd5e1" font-size="11">Release bars, SLOs &amp; hygiene rules</text>
+    <text x="680" y="146" fill="#2c3e50" font-size="11.5" font-weight="700">Waykit → Signals</text>
+    <text x="680" y="163" fill="#4A4945" font-size="11">Release bars, SLOs &amp; hygiene rules</text>
 
-    <text x="680" y="198" fill="#a78bfa" font-size="11.5" font-weight="700">Signals → Plan</text>
-    <text x="680" y="215" fill="#cbd5e1" font-size="11">Ranked telemetry &amp; scoped debt</text>
+    <text x="680" y="198" fill="#5f7488" font-size="11.5" font-weight="700">Signals → Plan</text>
+    <text x="680" y="215" fill="#4A4945" font-size="11">Ranked telemetry &amp; scoped debt</text>
 
-    <text x="680" y="250" fill="#fbbf24" font-size="11.5" font-weight="700">Plan → Build</text>
-    <text x="680" y="267" fill="#cbd5e1" font-size="11">Bounded specs, Gherkin &amp; TDD Guard</text>
+    <text x="680" y="250" fill="#0f5f63" font-size="11.5" font-weight="700">Plan → Build</text>
+    <text x="680" y="267" fill="#4A4945" font-size="11">Bounded specs, Gherkin &amp; TDD Guard</text>
   </g>
 
   <!-- Right-Hand Panel 2: Outward Feedback Loop -->
-  <g font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-    <rect x="662" y="348" width="234" height="268" rx="10" fill="#1e293b" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="680" y="376" fill="#34d399" font-size="13" font-weight="700">Outward Learning Loop</text>
-    <text x="680" y="394" fill="#94a3b8" font-size="11">Shipped work sharpens the system</text>
-    <line x1="680" y1="406" x2="878" y2="406" stroke="#334155" stroke-width="1"/>
+  <g font-family="'Source Sans 3', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif">
+    <rect x="662" y="348" width="234" height="268" rx="10" fill="#FDFCFA" stroke="#1B5E43" stroke-width="1.2"/>
+    <text x="680" y="376" fill="#1B5E43" font-size="13" font-weight="700">Outward Learning Loop</text>
+    <text x="680" y="394" fill="#6E6C65" font-size="11">Shipped work sharpens the system</text>
+    <line x1="680" y1="406" x2="878" y2="406" stroke="#DEDAD0" stroke-width="1"/>
 
-    <text x="680" y="430" fill="#34d399" font-size="11.5" font-weight="700">Build → Plan</text>
-    <text x="680" y="447" fill="#cbd5e1" font-size="11">Confirm or prune flagged product bets</text>
+    <text x="680" y="430" fill="#1B5E43" font-size="11.5" font-weight="700">Build → Plan</text>
+    <text x="680" y="447" fill="#4A4945" font-size="11">Confirm or prune flagged product bets</text>
 
-    <text x="680" y="482" fill="#a78bfa" font-size="11.5" font-weight="700">Build → Signals</text>
-    <text x="680" y="499" fill="#cbd5e1" font-size="11">RUM, PostHog &amp; CI quality gates</text>
+    <text x="680" y="482" fill="#5f7488" font-size="11.5" font-weight="700">Build → Signals</text>
+    <text x="680" y="499" fill="#4A4945" font-size="11">RUM, PostHog &amp; CI quality gates</text>
 
-    <text x="680" y="534" fill="#38bdf8" font-size="11.5" font-weight="700">Signals → Waykit</text>
-    <text x="680" y="551" fill="#cbd5e1" font-size="11">Updated SOPs, skills &amp; EDD evals</text>
-    <text x="680" y="588" fill="#6ee7b7" font-size="10.5" font-weight="600">Every session leaves the kit stronger</text>
+    <text x="680" y="534" fill="#2c3e50" font-size="11.5" font-weight="700">Signals → Waykit</text>
+    <text x="680" y="551" fill="#4A4945" font-size="11">Updated SOPs, skills &amp; EDD evals</text>
+    <text x="680" y="588" fill="#1B5E43" font-size="10.5" font-weight="600">Every session leaves the kit stronger</text>
   </g>
 </svg>
