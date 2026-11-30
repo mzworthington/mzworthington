@@ -1,0 +1,153 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { STATUS_URL, bindBuildStatus, presentStatus } from "../assets/js/build-status.js";
+
+function element(doc) {
+  return {
+    ownerDocument: doc,
+    parentElement: null,
+    children: [],
+    listeners: {},
+    dataset: {},
+    attrs: {},
+    hidden: false,
+    className: "",
+    textContent: "",
+    append(...nodes) {
+      for (const node of nodes) {
+        node.parentElement = this;
+        this.children.push(node);
+      }
+    },
+    prepend(node) {
+      node.parentElement = this;
+      this.children.unshift(node);
+    },
+    replaceChildren() {
+      this.children = [];
+    },
+    setAttribute(name, value) {
+      this.attrs[name] = value;
+    },
+    addEventListener(type, fn) {
+      this.listeners[type] = this.listeners[type] || [];
+      this.listeners[type].push(fn);
+    },
+    contains(target) {
+      if (target === this) return true;
+      return this.children.some((child) => child.contains(target));
+    },
+    focus() {},
+    dispatch(type, event) {
+      for (const fn of this.listeners[type] || []) fn(event);
+    },
+  };
+}
+
+function statusPage() {
+  const doc = {
+    createElement() {
+      return element(doc);
+    },
+    addEventListener() {},
+    querySelector() {
+      return root;
+    },
+  };
+  const root = element(doc);
+  root.querySelector = () => element(doc);
+  const host = element(doc);
+  host.append(root);
+  return { doc, root };
+}
+
+function plainClick() {
+  return {
+    preventDefault() {},
+    stopPropagation() {},
+    metaKey: false,
+    ctrlKey: false,
+    shiftKey: false,
+    altKey: false,
+    button: 0,
+  };
+}
+
+test("the panel lists repos from the monitor agent snapshot", () => {
+  assert.equal(STATUS_URL, "https://monitor.mzworthington.co.uk/api/status?view=agent");
+
+  const view = presentStatus(
+    {
+      status: "FAIL",
+      last_checked_at: 1_000,
+      builds: [
+        {
+          repo: "mzworthington/archlens",
+          workflow: "CI",
+          status: "FAIL",
+          url: "https://example.test/should-not-be-used",
+        },
+      ],
+      repos: [
+        { repo: "mzworthington/archlens", status: "PASS", is_running: true },
+        { repo: "mzworthington/waykit", status: "FAIL", is_running: false },
+      ],
+    },
+    1_000,
+  );
+
+  assert.deepEqual(
+    view.rows.map((row) => ({
+      title: row.title,
+      detail: row.detail,
+      state: row.state,
+      statusLabel: row.statusLabel,
+      href: row.href,
+    })),
+    [
+      {
+        title: "ArchLens",
+        detail: "archlens.dev",
+        state: "PASS",
+        statusLabel: "Passing",
+        href: "https://github.com/mzworthington/archlens/actions",
+      },
+      {
+        title: "Waykit",
+        detail: "waykit.dev",
+        state: "FAIL",
+        statusLabel: "Needs attention",
+        href: "https://github.com/mzworthington/waykit/actions",
+      },
+    ],
+  );
+  assert.equal(view.passing, 1);
+  assert.equal(view.total, 2);
+  assert.equal(view.checked, "Checked just now");
+  assert.equal(view.label, "Build status: A build needs attention");
+});
+
+test("the monitor is requested when the panel opens", async () => {
+  let calls = 0;
+  const fetchStatus = () => {
+    calls += 1;
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({ status: "PASS", repos: [], last_checked_at: 1 }),
+    });
+  };
+  const { doc, root } = statusPage();
+
+  bindBuildStatus(doc, fetchStatus);
+  assert.equal(calls, 0);
+
+  root.dispatch("click", plainClick());
+  assert.equal(calls, 1);
+
+  root.dispatch("click", plainClick());
+  assert.equal(calls, 1);
+
+  root.dispatch("click", plainClick());
+  assert.equal(calls, 2);
+});

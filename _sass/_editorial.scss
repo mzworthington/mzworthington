@@ -78,6 +78,7 @@
   }
 
   .site-header__status {
+    position: relative;
     margin: 0;
     justify-self: center;
     min-width: 0;
@@ -124,6 +125,177 @@
   [data-build-status][data-state="WAITING"] .status-dot {
     background: #8a6a28;
     animation: status-pulse 1.8s ease-out infinite;
+  }
+
+  .build-status-panel {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    left: 50%;
+    z-index: 30;
+    box-sizing: border-box;
+    width: min(26.5rem, calc(100vw - 1.5rem));
+    max-height: min(34rem, calc(100vh - 6rem));
+    overflow: auto;
+    padding: 0.95rem 0.95rem 0.75rem;
+    border: 1px solid var(--border-color-01);
+    border-radius: 1.15rem;
+    background: #fbfbf9;
+    box-shadow: 0 18px 50px rgba(26, 26, 26, 0.12);
+    color: var(--text-color);
+    text-align: left;
+    transform: translateX(-50%);
+  }
+
+  .build-status-panel__head,
+  .build-status-panel__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .build-status-panel__head {
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-color-01);
+  }
+
+  .build-status-panel__title,
+  .build-status-panel__badge,
+  .build-status-panel__checked,
+  .build-status-panel__empty {
+    margin: 0;
+  }
+
+  .build-status-panel__title {
+    font-family: var(--folio-sans, #{$base-font-family});
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .build-status-panel__badge {
+    flex: 0 0 auto;
+    padding: 0.22rem 0.5rem;
+    border-radius: 0.35rem;
+    background: #e5f2ea;
+    color: #1f7a4d;
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .build-status-panel__badge[data-tone="attention"] {
+    background: #f8ebe8;
+    color: #9a3b32;
+  }
+
+  .build-status-panel__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0.75rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .build-status-panel__empty {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .build-status-panel__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.8rem;
+    border-radius: 0.75rem;
+    background: #f3f2ee;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  .build-status-panel__copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .build-status-panel__name {
+    font-size: 0.92rem;
+    font-weight: 650;
+  }
+
+  .build-status-panel__detail {
+    margin-top: 0.12rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  .build-status-panel__state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 0 auto;
+    color: #1f7a4d;
+    font-size: 0.78rem;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  .build-status-panel__state[data-state="FAIL"],
+  .build-status-panel__state[data-state="CONNECTION_ERROR"] {
+    color: #9a3b32;
+  }
+
+  .build-status-panel__state[data-state="RUNNING"],
+  .build-status-panel__state[data-state="WAITING"],
+  .build-status-panel__state[data-state="APPROVAL"] {
+    color: #8a6a28;
+  }
+
+  .build-status-panel__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
+
+  .build-status-panel__foot {
+    padding-top: 0.15rem;
+    border-top: 1px solid var(--border-color-01);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  .build-status-panel__refresh {
+    padding: 0.32rem 0.7rem;
+    border: 1px solid var(--border-color-01);
+    border-radius: 0.45rem;
+    background: #fff;
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--text-muted);
+    }
+
+    &:disabled {
+      cursor: progress;
+      opacity: 0.7;
+    }
   }
 
   .site-header__nav ul {
@@ -716,6 +888,12 @@
     .site-header__status {
       grid-area: status;
       justify-self: end;
+    }
+
+    .build-status-panel {
+      left: auto;
+      right: 0;
+      transform: none;
     }
 
     .site-header__nav {
