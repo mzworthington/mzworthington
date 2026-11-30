@@ -382,7 +382,7 @@
       grid-template-columns: 1.35fr 0.85fr;
       grid-template-areas:
         "copy ledger"
-        "work ledger";
+        "work work";
       gap: 2rem 3.5rem;
       align-items: start;
     }
@@ -406,25 +406,6 @@
     @media screen and (min-width: 960px) {
       grid-area: work;
       margin-top: 0.25rem;
-    }
-
-    .bento {
-      @media screen and (min-width: 640px) {
-        grid-template-columns: 1fr;
-      }
-
-      li {
-        @media screen and (min-width: 640px) {
-          padding: 1.1rem 0;
-          border-left: 0;
-          border-top: 1px solid var(--rule-hairline);
-
-          &:first-child {
-            padding-top: 0;
-            border-top: 0;
-          }
-        }
-      }
     }
   }
 

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const home = readFileSync(new URL("../_layouts/home.html", import.meta.url), "utf8");
+const editorial = readFileSync(new URL("../_sass/_editorial.scss", import.meta.url), "utf8");
 
 test("home masthead places how-i-work under the lead beside the ledger", () => {
   const start = home.indexOf('class="home-masthead"');
@@ -35,5 +36,26 @@ test("home masthead places how-i-work under the lead beside the ledger", () => {
   assert.ok(
     masthead.indexOf('id="about"') > masthead.indexOf("executive-ledger"),
     "how-i-work follows the ledger in document order for mobile stacking",
+  );
+});
+
+test("how-i-work bento stays three horizontal columns under the masthead", () => {
+  assert.match(
+    editorial,
+    /\.bento\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s,
+    "bento defaults to three columns",
+  );
+  assert.match(
+    editorial,
+    /grid-template-areas:\s*"copy ledger"\s*"work work"/s,
+    "how-i-work spans the full masthead width so the three boxes can sit in a row",
+  );
+
+  const mastheadHowIWork = editorial.match(/\.home-masthead\s+\.how-i-work\s*\{([\s\S]*?)\n  \}/);
+  assert.ok(mastheadHowIWork, "masthead scopes how-i-work styles");
+  assert.doesNotMatch(
+    mastheadHowIWork[1],
+    /grid-template-columns:\s*1fr/,
+    "masthead must not collapse the bento into a vertical stack",
   );
 });

@@ -104,6 +104,7 @@ The fastest way to kill an IDP early is to launch an empty catalog and ask fifty
 We focused on getting up and running quickly while still leaving teams owning the entity definition they live with day to day:
 
 ### 1. Automated Catalog Wiring
+
 We built custom ingestion plugins and entity providers that pulled from source control, cloud accounts and deployment pipelines so repositories, infrastructure resources and baseline ownership signals appeared in the Software Catalog without waiting for every squad to invent an entry from a blank page.
 
 Automation was the cold-start, not a replacement for team ownership. Teams still **wrote and maintained their own `catalog-info.yaml`** in the repository. That file was the contract they owned: owners, links, docs, lifecycle and the fields that only the team could keep honest. Owning the file made ownership of the catalog entry feel real, and made people more compelled to keep it up to date than a purely generated record they never touched.
@@ -145,22 +146,26 @@ The estate-wide tech discovery did not need to run again. What had to stay conti
 We managed the platform with an explicit product roadmap, iterative delivery cycles and hypothesis-driven experiments. Equally important, we held the portal to the same operational bar as customer-facing software: full monitoring, alerting, SLOs and Incident Response Management (IRM). If an internal developer platform is slow, broken or showing stale data, people lose trust immediately and rarely come back.
 
 ### Feedback Channels That Matched How Teams Already Worked
+
 Behavioural telemetry told us what people did. We still needed them to tell us what hurt.
 
 We gathered open-ended product feedback through **discussion threads** on the same source-control host teams already used, where engineers, QA, operations and business stakeholders could propose ideas, share workflow friction and debate prioritisation in public. Pain points and defects went into the shared **issue tracker**, so bugs, stale metadata and broken integrations were tracked with the same rigour as any other product backlog. That split kept exploratory conversation separate from actionable work, and it kept the IDP team's intake inside tools the organisation already used rather than a private form nobody checked.
 
 ### Measuring Real Behaviour with Session Analytics
+
 Most platform teams measure success using vanity metrics such as total registered entities or total plugin count. Those numbers tell you nothing about whether people actually find the portal useful.
 
 We instrumented our Backstage frontend with **session and product analytics** to observe real usage patterns: which pages people visited, where they clicked, what they searched for, where they hit dead ends and which widgets sat completely ignored below the fold.
 
 ### Ruthless Sunsetting: What We Retired
+
 Having real behavioural telemetry gave us the confidence to delete features that were not earning their keep, even if they were popular out-of-the-box plugins:
 
 * **Retiring the work-tracker integration:** On paper, showing sprint tickets inside a service page sounds useful. In practice, usage telemetry showed very little real interaction, and the pages became noisy with stale issue lists. Engineers already lived inside their work tracker for sprint work; duplicating that view inside Backstage added noise without solving a real problem, so we turned it off.
 * **Retiring the feature-flag plugin:** Similarly, telemetry showed minimal engagement with the embedded feature-flag widget. Teams preferred managing flag rollouts in their feature-flag console, where they had full targeting controls and audit logs. Removing the plugin simplified the UI and reduced maintenance overhead.
 
 ### Doubling Down on High-Signal Customisation
+
 Every plugin we retired freed capacity to build where telemetry and interviews showed demand:
 
 * **Custom observability and delivery plugins:** Instead of generic iframe embeds, we built plugins for the operational metrics, error budgets, DORA signals, code health, build status and PR build-up views that engineers, QA, operations and tech leadership used in triage and delivery reviews.
@@ -192,11 +197,13 @@ flowchart LR
 ```
 
 ### 2. Mimicking Cloud Hierarchies in Resource Flows
+
 Enterprise cloud estates rarely map cleanly to flat lists of components. Teams work across multiple cloud accounts, projects, environments and resource groupings, each carrying distinct access, networking and compliance boundaries.
 
 We modelled our Backstage resource flows to **mimic the organisation's real cloud hierarchies**. Grouping cloud resources under their actual organisational accounts, projects and environments meant engineers and infrastructure teams could trace a service down to the hierarchy hosting it. That same graph made cloud ownership concrete: every resource sat under a team, not in a shared pool nobody felt responsible for.
 
 ### 3. Estate-Wide FinOps and Footprint Reduction
+
 Cloud and third-party vendor spend is hard to connect back to engineering ownership when billing exports are full of untagged resources and shared infrastructure. Without that link, teams cannot be responsible for the cost of their infrastructure, and leadership cannot tell which capabilities still earn their keep against organisational goals.
 
 We integrated **FinOps tooling and billing data** into the Backstage model, attributing cloud and vendor spend to **systems, domains and teams**. Cost sat next to ownership, dependency maps and goal links, so a team could see the bill for what they ran rather than an opaque shared cloud line item. Engineering leads and product owners could spot runaway non-production spend, weigh architectural trade-offs with cost context and hold teams accountable for the infrastructure they owned.
