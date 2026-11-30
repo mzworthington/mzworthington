@@ -12,6 +12,11 @@ layout: default
      <p class="post-meta">
         {%- assign date_format = "%b %-d, %Y" -%}
         <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+           <svg class="post-meta__icon" data-meta="date" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+              <rect x="1.75" y="2.75" width="10.5" height="9.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M1.75 6h10.5M4.5 1.5v2.5M9.5 1.5v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+           </svg>
+           <span class="visually-hidden">Published </span>
            {{ page.date | date: date_format }}
         </time>
         {%- if page.author -%}
@@ -24,9 +29,17 @@ layout: default
         
         {%- include read_time.html content=page.content-%} 
         {%- include workshop.html  categories=page.categories-%}
-        {%- include tags.html tags=page.tags-%}
-        {%- include tech_stack.html tech=page.tech-%}
+        {%- if page.tags.size > 0 or page.tech.size > 0 -%}
+        <span class="post-meta__tags">{%- include tags.html tags=page.tags-%}{%- include tech_stack.html tech=page.tech-%}</span>
+        {%- endif -%}
      </p>
+     {%- if page.prior or page.continued -%}
+     <p class="post-follow">
+       {%- if page.prior -%}<a href="{{ page.prior | relative_url }}">Part 1</a>{%- endif -%}
+       {%- if page.prior and page.continued %} · {% endif -%}
+       {%- if page.continued -%}<a href="{{ page.continued | relative_url }}">Part 2</a>{%- endif -%}
+     </p>
+     {%- endif -%}
   </header>
   {%- if page.section_nav -%}
   {%- include section_nav.html html=content -%}

@@ -65,6 +65,11 @@ projects:
       Glanceable CI status for GitHub Actions and CircleCI: live on the web, or glowing on a Raspberry Pi desk light.
     link: https://monitor.mzworthington.co.uk
     logo: /assets/projects/gpio-build-monitor.svg
+    articles:
+      - title: I built a build monitor
+        link: /guides/i-built-a-build-monitor
+      - title: I built a build monitor, part 2
+        link: /guides/i-built-a-build-monitor-part-2
 
   - title: React on Cloudflare
     description: |

@@ -107,6 +107,7 @@ test("the panel lists repos from the monitor agent snapshot", () => {
       state: row.state,
       statusLabel: row.statusLabel,
       href: row.href,
+      siteHref: row.siteHref,
     })),
     [
       {
@@ -114,14 +115,16 @@ test("the panel lists repos from the monitor agent snapshot", () => {
         detail: "archlens.dev",
         state: "PASS",
         statusLabel: "Passing",
-        href: "https://github.com/mzworthington/archlens/actions",
+        href: "https://monitor.mzworthington.co.uk/#mzworthington/archlens",
+        siteHref: "https://archlens.dev",
       },
       {
         title: "Waykit",
         detail: "waykit.dev",
         state: "FAIL",
         statusLabel: "Needs attention",
-        href: "https://github.com/mzworthington/waykit/actions",
+        href: "https://monitor.mzworthington.co.uk/#mzworthington/waykit",
+        siteHref: "https://waykit.dev",
       },
     ],
   );
@@ -164,6 +167,40 @@ test("repo rows keep a full-width layout inside the status header", () => {
   assert.doesNotMatch(status, /(?:^|\n)\s+a \{/);
   assert.match(row, /width:\s*100%/);
   assert.match(row, /justify-content:\s*space-between/);
+});
+
+test("the hostname link opens the site and the row opens the monitor", async () => {
+  const fetchStatus = () =>
+    Promise.resolve({
+      ok: true,
+      json: async () => ({
+        status: "PASS",
+        last_checked_at: 1,
+        repos: [{ repo: "mzworthington/archlens", status: "PASS" }],
+      }),
+    });
+  const { root } = statusPage();
+  bindBuildStatus(root.ownerDocument, fetchStatus);
+  root.dispatch("click", plainClick());
+  for (let i = 0; i < 8; i += 1) await Promise.resolve();
+
+  const panel = root.parentElement.children.find((node) => node.id === "build-status-panel");
+  const links = [];
+  (function walk(node) {
+    if (node.href) links.push({ className: node.className, href: node.href });
+    for (const child of node.children) walk(child);
+  })(panel);
+
+  assert.deepEqual(links, [
+    {
+      className: "build-status-panel__monitor",
+      href: "https://monitor.mzworthington.co.uk/#mzworthington/archlens",
+    },
+    {
+      className: "build-status-panel__detail",
+      href: "https://archlens.dev",
+    },
+  ]);
 });
 
 test("the monitor is requested when the panel opens", async () => {

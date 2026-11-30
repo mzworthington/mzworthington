@@ -206,6 +206,7 @@
   }
 
   .build-status-panel__row {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -222,6 +223,40 @@
     &:focus-visible {
       color: inherit;
       text-decoration: none;
+    }
+
+    &.has-site .build-status-panel__copy {
+      padding-bottom: 1.05rem;
+    }
+  }
+
+  .build-status-panel__monitor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  a.build-status-panel__detail {
+    position: absolute;
+    left: 0.95rem;
+    bottom: 0.85rem;
+    z-index: 1;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
     }
   }
 
@@ -656,6 +691,13 @@
         color: var(--brand-color);
       }
     }
+  }
+
+  .work-card__articles {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
   }
 
   .work-card__modules {

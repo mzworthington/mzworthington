@@ -557,6 +557,50 @@
         background-color: var(--brand-color);
         height: 1px;
       }
+
+      time,
+      > span:not(.post-meta__tags) {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .post-meta__icon {
+        width: 0.9em;
+        height: 0.9em;
+        flex: none;
+      }
+
+      &__tags {
+        display: flex;
+        flex-basis: 100%;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.15rem;
+
+        &::before {
+          content: none;
+        }
+
+        > span {
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+          width: 100%;
+        }
+
+        &:empty {
+          display: none;
+        }
+      }
+    }
+
+    .post-follow {
+      margin: 0.85rem 0 0;
+      font-family: $base-font-family;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     article>section>p:first-of-type {
@@ -584,7 +628,9 @@
 
     article a:has(>img) {
       display: block;
-      margin: 1.35rem 0 1.6rem;
+      width: fit-content;
+      max-width: 100%;
+      margin: 1.35rem auto 1.6rem;
       border: 1px solid var(--border-color-01);
       border-radius: 0.5rem;
       overflow: hidden;
@@ -597,12 +643,83 @@
 
     article img {
       display: block;
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       height: auto;
-      min-height: 12rem;
-      margin: 0;
-      object-fit: cover;
+      max-height: 32rem;
+      min-height: 0;
+      margin: 0 auto;
+      object-fit: contain;
       background: transparent;
+    }
+
+    // Tables are compiled from the mist skin, so they stay light-on-navy
+    // unless the writing column paints them with the folio tokens.
+    article table {
+      display: table;
+      width: 100%;
+      color: var(--text-color);
+      border-color: var(--border-color-01);
+      background-color: transparent;
+
+      tr:nth-child(even) {
+        background-color: var(--background-color-dark);
+      }
+
+      th,
+      td {
+        border-color: var(--border-color-01);
+        vertical-align: top;
+      }
+
+      th {
+        background-color: var(--background-color-dark);
+        color: var(--site-title-color);
+      }
+    }
+
+    article table:has(img) {
+      display: block;
+      width: 100%;
+      border: 0;
+
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: auto;
+        border: 0;
+        background-color: transparent;
+      }
+
+      tr,
+      tr:nth-child(even) {
+        margin: 0 0 1.75rem;
+        background-color: transparent;
+      }
+
+      td {
+        padding: 0;
+      }
+
+      td:first-child {
+        padding-bottom: 0.45rem;
+        color: var(--site-title-color);
+        font-family: var(--folio-display, #{$display-font-family});
+        font-weight: 560;
+        letter-spacing: -0.02em;
+      }
+
+      a:has(> img) {
+        margin: 0;
+      }
+
+      img {
+        width: 100%;
+        max-height: none;
+        min-height: 0;
+        object-fit: contain;
+      }
     }
 
     article .button {
@@ -651,6 +768,15 @@
 
       .button {
         margin-top: 0;
+      }
+    }
+
+    .go-to-top {
+      @media screen and (max-width: $on-laptop) {
+        padding: 0.5rem;
+        font-size: 0;
+        line-height: 0;
+        gap: 0;
       }
     }
 

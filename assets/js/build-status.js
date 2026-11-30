@@ -42,6 +42,20 @@ function repoName(repo) {
   return slash === -1 ? repo : repo.slice(slash + 1);
 }
 
+var MONITOR_ORIGIN = "https://monitor.mzworthington.co.uk";
+
+function monitorHref(repo) {
+  if (repo.indexOf("/") === -1) return MONITOR_ORIGIN;
+  return MONITOR_ORIGIN + "/#" + repo;
+}
+
+function siteHref(hostname) {
+  if (!hostname || hostname.indexOf(".") === -1 || hostname.indexOf("/") !== -1 || hostname.indexOf(" ") !== -1) {
+    return "";
+  }
+  return "https://" + hostname;
+}
+
 export function presentStatus(data, nowSeconds) {
   var now = typeof nowSeconds === "number" ? nowSeconds : Date.now() / 1000;
   var state = (data && data.status) || "unknown";
@@ -55,9 +69,8 @@ export function presentStatus(data, nowSeconds) {
       detail: known ? known[1] : key,
       state: repoState,
       statusLabel: STATUS_LABELS[repoState] || "Unknown",
-      href: key.indexOf("/") === -1
-        ? "https://monitor.mzworthington.co.uk"
-        : "https://github.com/" + key + "/actions",
+      href: monitorHref(key),
+      siteHref: siteHref(known ? known[1] : ""),
       order: SITE_ORDER.indexOf(key),
     };
   });
@@ -107,21 +120,28 @@ function renderPanel(panel, view) {
     list.append(el(doc, "li", "build-status-panel__empty", "No repositories in the latest check."));
   }
   view.rows.forEach(function (row) {
-    var link = el(doc, "a", "build-status-panel__row");
-    link.href = row.href;
+    var shell = el(doc, "div", "build-status-panel__row");
+    var monitor = el(doc, "a", "build-status-panel__monitor");
+    monitor.href = row.href;
     var copy = el(doc, "span", "build-status-panel__copy");
-    copy.append(
-      el(doc, "span", "build-status-panel__name", row.title),
-      el(doc, "span", "build-status-panel__detail", row.detail),
-    );
+    copy.append(el(doc, "span", "build-status-panel__name", row.title));
     var rowState = el(doc, "span", "build-status-panel__state", row.statusLabel);
     rowState.dataset.state = row.state;
     var dot = el(doc, "span", "build-status-panel__dot");
     dot.setAttribute("aria-hidden", "true");
     rowState.prepend(dot);
-    link.append(copy, rowState);
+    monitor.append(copy, rowState);
+    shell.append(monitor);
+    if (row.siteHref) {
+      shell.className += " has-site";
+      var site = el(doc, "a", "build-status-panel__detail", row.detail);
+      site.href = row.siteHref;
+      shell.append(site);
+    } else {
+      copy.append(el(doc, "span", "build-status-panel__detail", row.detail));
+    }
     var item = el(doc, "li");
-    item.append(link);
+    item.append(shell);
     list.append(item);
   });
 

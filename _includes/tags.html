@@ -1,4 +1,4 @@
-{% assign tags = include.tags | default: false %}
+{%- assign tags = include.tags | default: false -%}
 {%- if tags -%}
-<span>{{ tags | join: ", " }}</span>
+<span><svg class="post-meta__icon" data-meta="tags" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7.6 1.75h4.15V5.9L6.4 12.25 1.75 7.6 7.6 1.75z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9.4" cy="4.6" r="0.8" fill="currentColor"/></svg><span class="visually-hidden">Tags: </span>{{ tags | join: ", " }}</span>
 {%- endif -%}

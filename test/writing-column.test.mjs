@@ -23,6 +23,20 @@ test("writing code button keeps the github mark at icon size", () => {
   assert.match(buttonRule, /\.svg-icon\s*\{[^}]*width:\s*1rem/);
 });
 
+test("writing tables use folio ink and photo rows are not cropped", () => {
+  const writing = folio.slice(folio.indexOf("body.is-writing {"));
+  const tables = writing.slice(writing.indexOf("article table {"));
+
+  assert.notEqual(writing.indexOf("article table {"), -1, "writing layout styles article tables");
+  assert.match(tables, /color:\s*var\(--text-color\)/);
+  assert.match(tables, /background-color:\s*var\(--background-color-dark\)/);
+
+  const photos = tables.slice(tables.indexOf("article table:has(img)"));
+  assert.notEqual(tables.indexOf("article table:has(img)"), -1, "photo tables stack instead of using zebra cells");
+  assert.match(photos, /min-height:\s*0/);
+  assert.match(photos, /object-fit:\s*contain/);
+});
+
 test("writing column padding sits inside the viewport width", () => {
   const main = writingMainRule();
 

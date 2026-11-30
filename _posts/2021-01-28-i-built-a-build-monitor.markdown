@@ -10,6 +10,7 @@ tags:
     - Path to Production
 image: /assets/2021-01-28-i-built-a-build-monitor/lonely.gif
 code: https://github.com/mzworthington/gpio-build-monitor
+continued: /guides/i-built-a-build-monitor-part-2
 tech:
     - CircleCI
     - Raspberry-pi
@@ -84,7 +85,7 @@ I also decided that I wanted to decouple my laptop from my build server, in the 
 | Started to throw together a bit more code | [![code](/assets/2021-01-28-i-built-a-build-monitor/code.webp)](/assets/2021-01-28-i-built-a-build-monitor/code.webp)     |
 | I bought a frame                          | [![frame](/assets/2021-01-28-i-built-a-build-monitor/frame.webp)](/assets/2021-01-28-i-built-a-build-monitor/frame.webp)     |
 | Drilled some holes                        | [![holes](/assets/2021-01-28-i-built-a-build-monitor/holes.webp)](/assets/2021-01-28-i-built-a-build-monitor/holes.webp)     |
-| Installed my program                      | [![install](/assets/2021-01-28-i-built-a-build-monitor/install.webp)](assets/2021-01-28-i-built-a-build-monitor/install.webp)     |
+| Installed my program                      | [![install](/assets/2021-01-28-i-built-a-build-monitor/install.webp)](/assets/2021-01-28-i-built-a-build-monitor/install.webp)     |
 | Started the monitor on reboot             | [![reboot](/assets/2021-01-28-i-built-a-build-monitor/reboot.webp)](/assets/2021-01-28-i-built-a-build-monitor/reboot.webp) |
 | And got visibility back!                  | [![visible](/assets/2021-01-28-i-built-a-build-monitor/visible.webp)](/assets/2021-01-28-i-built-a-build-monitor/visible.webp)|
 
@@ -138,6 +139,8 @@ And my first iteration is done!
 7. Rinse and repeat
 
 [![overview](/assets/2021-01-28-i-built-a-build-monitor/overview.webp)](/assets/2021-01-28-i-built-a-build-monitor/overview.webp)
+
+The frame was the first place I could see the builds without opening a laptop. I have kept going since. That is [part 2](/guides/i-built-a-build-monitor-part-2).
 
 <hr/>
 
