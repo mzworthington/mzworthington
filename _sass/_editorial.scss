@@ -372,18 +372,66 @@
     padding-inline: clamp(1.25rem, 4vw, 3rem);
   }
 
-  .site-hero {
+  .home-masthead {
     display: grid;
     gap: 2rem;
-    padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 0;
     max-width: none;
-    text-align: left;
 
     @media screen and (min-width: 960px) {
       grid-template-columns: 1.35fr 0.85fr;
-      gap: 3.5rem;
+      grid-template-areas:
+        "copy ledger"
+        "work ledger";
+      gap: 2rem 3.5rem;
       align-items: start;
     }
+  }
+
+  .home-masthead .site-hero {
+    @media screen and (min-width: 960px) {
+      grid-area: copy;
+    }
+  }
+
+  .home-masthead .executive-ledger {
+    @media screen and (min-width: 960px) {
+      grid-area: ledger;
+    }
+  }
+
+  .home-masthead .how-i-work {
+    margin-bottom: 4.5rem;
+
+    @media screen and (min-width: 960px) {
+      grid-area: work;
+      margin-top: 0.25rem;
+    }
+
+    .bento {
+      @media screen and (min-width: 640px) {
+        grid-template-columns: 1fr;
+      }
+
+      li {
+        @media screen and (min-width: 640px) {
+          padding: 1.1rem 0;
+          border-left: 0;
+          border-top: 1px solid var(--rule-hairline);
+
+          &:first-child {
+            padding-top: 0;
+            border-top: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .site-hero {
+    padding: 0;
+    max-width: none;
+    text-align: left;
 
     h1 {
       max-width: 22ch;

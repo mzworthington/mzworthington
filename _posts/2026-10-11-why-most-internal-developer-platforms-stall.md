@@ -24,17 +24,17 @@ Twelve months later, the picture usually looks very different. Half the services
 
 Most IDPs stall after the launch demo for a simple reason: organisations treat them as **one-off infrastructure projects** rather than **living internal products**. They invest heavily in initial setup, assume adoption will follow automatically, and fail to instrument how people actually use the platform once the announcement fades.
 
-When we built and scaled our platform on Backstage, we inverted that approach: a large DevEx discovery and persona pass once, then a continuous product loop of hypothesis, MVP, measure and learn, and iterate or sunset, fed by smaller signals rather than replaying discovery.
+We did not set out to run a discovery *for* an IDP. We ran a structured discovery across technology and engineering practice - architecture, infrastructure, squad health and how work actually moved from idea to production. Only after that analysis did a pattern hold: an IDP with a specific set of capabilities was the cleanest answer to many of the pain points and opportunities we had found. We then built and scaled that platform on Backstage as a living product: personas once, then a continuous loop of hypothesis, MVP, measure and learn, and iterate or sunset, fed by smaller signals rather than replaying estate-wide discovery.
 
 <!--more-->
 
 ---
 
-## Start With DevEx Discovery, Not an IDP Use-Case Hunt
+## Discover Across Tech First; Let the IDP Emerge
 
-One of the quickest ways to build the wrong platform is deciding to deploy a developer portal first and then searching for problems to justify it.
+One of the quickest ways to build the wrong platform is deciding to deploy a developer portal first and then searching for problems to justify it. That is an IDP use-case hunt dressed as discovery.
 
-We took the opposite route. Before evaluating a single portal framework or vendor, we ran a structured discovery across our Developer Experience (DevEx) and engineering practices to understand where friction actually lived. That discovery combined four distinct lenses:
+We did the reverse. The brief was not "choose or build an IDP". It was to understand where friction and opportunity lived across our technology estate and engineering practices. Before evaluating a single portal framework or vendor, we ran that discovery through four lenses:
 
 1. **Technical architecture reviews:** Examining service boundaries, deployment pipelines, local development setup and how teams discovered and consumed internal APIs.
 2. **Infrastructure audits:** Mapping cloud estates, account structures, networking layers and third-party vendor sprawl across environments.
@@ -43,19 +43,21 @@ We took the opposite route. Before evaluating a single portal framework or vendo
 
 ```mermaid
 flowchart LR
-    subgraph Discovery [DevEx & Engineering Discovery]
+    subgraph Discovery [Tech & Engineering Discovery]
         TR[Technical Reviews]
         IA[Infrastructure Audit]
         SHC[Squad Health Checks]
         INT[Cross-Discipline Interviews]
     end
 
-    TR & IA & SHC & INT --> Gaps[Capability Gap Analysis]
+    TR & IA & SHC & INT --> Gaps[Pain Points & Opportunities]
 
     Gaps --> Missing[Missing Capabilities: Ownership, Cost, Goals & Orphans]
     Gaps --> MissedMark[Capabilities Missing the Mark: Noisy Tools & Manual Wikis]
 
-    Missing & MissedMark --> Decision[Platform Strategy & Build vs. Buy]
+    Missing & MissedMark --> Fit[IDP Emerges as the Fit]
+    Fit --> Caps[Required Capabilities Named]
+    Caps --> Decision[Build vs. Buy on That Basis]
 ```
 
 Looking across those four inputs surfaced two very different categories of problems:
@@ -63,7 +65,7 @@ Looking across those four inputs surfaced two very different categories of probl
 * **Missing capabilities:** Fundamental questions nobody could answer reliably without tribal knowledge. Which team owns this service when you only know it by a business capability or system nickname? What calls it in production? Where is the runbook? How much does this domain cost to run each month? Which cloud resources have no clear owner? Which capabilities are duplicated across the estate, and which services no longer contribute to any active goal?
 * **Capabilities that missed the mark:** Tools and processes that existed on paper but failed in daily workflows, such as static architecture diagrams in wikis, manual onboarding checklists and fragmented dashboards that forced engineers to context-switch across a dozen tabs to diagnose a release issue.
 
-Those findings gave us a concrete problem statement grounded in engineering friction rather than vendor feature checklists.
+We did not start with a portal shortlist and reverse-engineer a problem statement. The gap analysis came first. Only then was it clear that an **IDP with a named set of capabilities** - ownership and runbooks next to the entity, live dependency and blast-radius maps, FinOps attribution, goal links, golden paths and estate footprint signals - was the solution that addressed many of those pain points and opportunities in one correlation layer, rather than another spreadsheet, wiki or vendor console.
 
 ---
 
@@ -136,9 +138,9 @@ That boundary also failed in instructive ways. When a FinOps feed lagged or clou
 
 The shift that kept the platform useful after launch was operating the IDP team like a **product engineering team**, not a back-office tooling group.
 
-![IDP product loop: discovery and personas once, then a continuous cycle of hypothesis, MVP, measure and learn, and iterate or sunset, fed by asking users, discussions and RUM](/assets/2026-10-11-why-most-internal-developer-platforms-stall/idp-product-loop.svg)
+![Tech discovery once leads to an IDP as the fit, then a continuous cycle of hypothesis, MVP, measure and learn, and iterate or sunset, fed by asking users, discussions and RUM](/assets/2026-10-11-why-most-internal-developer-platforms-stall/idp-product-loop.svg)
 
-The large discovery did not need to run again. What had to stay continuous was a smaller loop: form a hypothesis, ship an MVP, measure and learn, then iterate or sunset. That loop was fed by ongoing signals such as asking users directly, opening discussion threads and reviewing RUM and session analytics, not by another estate-wide discovery programme.
+The estate-wide tech discovery did not need to run again. What had to stay continuous was a smaller loop on the platform we had decided to build: form a hypothesis, ship an MVP, measure and learn, then iterate or sunset. That loop was fed by ongoing signals such as asking users directly, opening discussion threads and reviewing RUM and session analytics, not by another estate-wide discovery programme.
 
 We managed the platform with an explicit product roadmap, iterative delivery cycles and hypothesis-driven experiments. Equally important, we held the portal to the same operational bar as customer-facing software: full monitoring, alerting, SLOs and Incident Response Management (IRM). If an internal developer platform is slow, broken or showing stale data, people lose trust immediately and rarely come back.
 
@@ -243,8 +245,8 @@ Rolling out an IDP across a large organisation is a long, iterative journey. Hab
 
 ## Run Your IDP Like a Product, Not a Project
 
-Internal Developer Platforms do not stall because Backstage or any other framework lacks features. They stall because organisations stop doing product discovery the day the portal launches.
+Internal Developer Platforms do not stall because Backstage or any other framework lacks features. They stall because organisations start with a portal decision and stop doing product discovery the day it launches.
 
-The rebuildability test is the trust test: if the catalog can rehydrate from the estate, the portal is orchestrating rather than hoarding tribal knowledge. The payoff is when FinOps attribution, goal-linked scorecards and decommission backlogs make the map how the organisation decides what to keep running, not only where people look things up.
+Start with the estate, not the portal shortlist. When the capabilities the organisation actually needs are named first, an IDP can earn its place as the correlation layer. The rebuildability test is the trust test: if the catalog can rehydrate from the estate, the portal is orchestrating rather than hoarding tribal knowledge. The payoff is when FinOps attribution, goal-linked scorecards and decommission backlogs make the map how the organisation decides what to keep running, not only where people look things up.
 
-Treat the IDP as a living product with telemetry, operational rigour and a willingness to prune, and that map becomes something the whole organisation relies on rather than a URL people visit out of obligation.
+Treat that platform as a living product with telemetry, operational rigour and a willingness to prune, and the map becomes something the whole organisation relies on rather than a URL people visit out of obligation.
