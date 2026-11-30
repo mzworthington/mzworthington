@@ -1,32 +1,34 @@
-@use "sass:color";
-
 // Folio Editorial — light paper, dark teal ink, misted coastal plane.
 // Matches the brand-led editorial reference: white content, teal accents,
 // Fraunces display, Source Sans 3 UI.
 
 $folio-teal:            #2c3e50 !default;
 $folio-teal-deep:       #1a2836 !default;
-$folio-ink:             #1a1a1a !default;
-$folio-muted:           #666666 !default;
-$folio-paper:           #f7f7f5 !default;
-$folio-paper-soft:      #f7f7f5 !default;
-$folio-rule:            #e5e5e5 !default;
+$folio-ink:             #161615 !default;
+$folio-ink-secondary:   #4A4945 !default;
+$folio-muted:           #6E6C65 !default;
+$folio-paper:           #F7F5F0 !default;
+$folio-paper-soft:      #FDFCFA !default;
+$folio-subtle:          #EFECE4 !default;
+$folio-rule:            #DEDAD0 !default;
+$folio-green:           #1B5E43 !default;
+$folio-green-soft:      #E6EFEA !default;
 
-$brand-color:           $folio-teal !default;
-$brand-color-light:     color.adjust($brand-color, $lightness: 12%) !default;
-$brand-color-dark:      $folio-teal-deep !default;
+$brand-color:           $folio-ink !default;
+$brand-color-light:     $folio-rule !default;
+$brand-color-dark:      $folio-ink !default;
 
 $site-title-color:      $folio-ink !default;
 
-$text-color:            $folio-ink !default;
+$text-color:            $folio-ink-secondary !default;
 $background-color:      $folio-paper !default;
 $background-color-light:     $folio-paper-soft !default;
-$background-color-dark:      #e8eef0 !default;
-$code-background-color: #eef3f5 !default;
+$background-color-dark:      $folio-subtle !default;
+$code-background-color: $folio-subtle !default;
 
-$link-base-color:       $folio-teal !default;
-$link-visited-color:    $folio-teal-deep !default;
-$link-hover-color:      color.adjust($folio-teal, $lightness: -8%) !default;
+$link-base-color:       $folio-ink !default;
+$link-visited-color:    $folio-ink !default;
+$link-hover-color:      $folio-green !default;
 
 $border-color-01:       $folio-rule !default;
 $border-color-02:       $brand-color-light !default;
@@ -39,6 +41,16 @@ $table-header-border:   $folio-rule !default;
 $table-border-color:    $folio-rule !default;
 
 [data-theme="folio"] {
+  --bg-paper: #{$folio-paper};
+  --bg-elevated: #{$folio-paper-soft};
+  --bg-subtle: #{$folio-subtle};
+  --ink-primary: #{$folio-ink};
+  --ink-secondary: #{$folio-ink-secondary};
+  --ink-muted: #{$folio-muted};
+  --rule-hairline: #{$folio-rule};
+  --rule-strong: #{$folio-ink};
+  --accent-green: #{$folio-green};
+  --accent-green-soft: #{$folio-green-soft};
   --brand-color: #{$brand-color};
   --brand-color-light: #{$brand-color-light};
   --brand-color-dark: #{$brand-color-dark};

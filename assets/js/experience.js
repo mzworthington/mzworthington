@@ -1,8 +1,9 @@
+if (typeof document !== "undefined") {
 (function () {
   var experience = document.getElementById("experience");
   if (!experience) return;
 
-  var mobileQuery = window.matchMedia("(max-width: 799px)");
+  var mobileQuery = window.matchMedia("(max-width: 959px)");
   var syncingFromScroll = false;
   var scrollRaf = null;
   var stickyOffsetRaf = null;
@@ -15,7 +16,9 @@
   }
 
   function getJobSections() {
-    return experience.querySelectorAll(":scope > section > section[id^='experience-']");
+    return Array.from(experience.querySelectorAll(":scope > section > section[id^='experience-']")).filter(function (section) {
+      return !section.hidden;
+    });
   }
 
   function getTargetFromHash() {
@@ -362,3 +365,4 @@
     }
   }
 })();
+}

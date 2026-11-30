@@ -3,7 +3,8 @@
 @use "skins/mist" as *;
 @use "initialize" as *;
 
-$timeline-width: 12rem;
+$timeline-width: 260px;
+$broadsheet-desktop: 960px;
 $timeline-gap: math.div($spacing-unit * 1.5, $base-font-size) * 1rem;
 $timeline-dot-size: 0.65em;
 $timeline-track-inset: 0.75em;
@@ -418,7 +419,7 @@ section#experience {
                 margin-bottom: math.div($spacing-unit, 2);
                 text-align: left;
 
-                h5 {
+                h4 {
                   font-family: $display-font-family;
                   font-weight: 700;
                   @include relative-font-size(1.05);
@@ -518,7 +519,7 @@ section#experience {
     }
   }
 
-  @media screen and (max-width: #{ $on-large - 1px }) {
+  @media screen and (max-width: #{ $broadsheet-desktop - 1px }) {
     >nav {
       @include mobile-sticky-timeline-nav-bar($nav-mist);
     }
@@ -575,7 +576,7 @@ section#experience {
   }
 }
 
-@media screen and (min-width: $on-large) {
+@media screen and (min-width: $broadsheet-desktop) {
 
   // Keep the sticky timeline inside the content column so section
   // headers stay aligned with About / Open source.

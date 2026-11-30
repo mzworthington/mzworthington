@@ -54,8 +54,11 @@
           </p>
         </header>
 
+        {% if job.summary and job.summary != blank %}
+        <p>{{ job.summary | strip }}</p>
+        {% endif %}
         {% if job.description and job.description != blank %}
-        <div>{{ job.description | markdownify }}</div>
+        <div{% if job.summary and job.summary != blank %} class="print-only"{% endif %}>{{ job.description | markdownify }}</div>
         {% endif %}
 
         {% if job.projects and job.projects.size > 0 %}
@@ -138,4 +141,4 @@
     </section>
   </section>
 </section>
-<script src="{{ '/assets/js/experience.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script type="module" src="{{ '/assets/js/experience.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
