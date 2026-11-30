@@ -7,11 +7,17 @@ tags:
   - Side projects
   - Hardware
   - Open source
+  - Screen-free
+  - Bedtime stories
 image: /assets/2026-10-03-building-a-story-box-for-romy/box.webp
 tech:
-  - Raspberry-pi
+  - Raspberry Pi
   - Python
+  - FastAPI
   - NFC
+  - mpv
+  - ElevenLabs
+  - Gemini
 code: https://github.com/mzworthington/RoMini
 demo: https://romini.party
 mermaid: true

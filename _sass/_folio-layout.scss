@@ -324,8 +324,6 @@
   }
 
   article>section {
-
-    >ul:has(> li > a > h3)>li,
     .side-project-cards>li {
       border-color: var(--border-color-01);
       background-color: rgba(255, 255, 255, 0.72);
@@ -339,6 +337,174 @@
 
       >a h3 {
         color: var(--brand-color);
+      }
+    }
+  }
+
+  // Blog / category post cards: date-ordered CSS grid
+  .post-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media screen and (min-width: $on-medium) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media screen and (min-width: 960px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    >li {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border-color-01);
+      border-radius: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.85);
+      box-shadow: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:has(> a:hover),
+      &:has(> a:focus-visible) {
+        border-color: var(--brand-color);
+        box-shadow: 0 0.35rem 1.1rem rgba(15, 95, 99, 0.08);
+      }
+    }
+
+    >li > a {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 100%;
+      padding: 1.1rem 1.15rem 1rem;
+      color: inherit;
+      text-decoration: none;
+
+      &::after {
+        content: none;
+      }
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--brand-color);
+        outline-offset: 2px;
+      }
+    }
+
+    .post-grid__category {
+      margin: 0 0 0.4rem;
+      color: var(--text-muted);
+      font-family: $base-font-family;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      display: -webkit-box;
+      flex: none;
+      height: calc(1.15rem * 1.25 * 2);
+      margin: 0 0 0.55rem;
+      overflow: hidden;
+      color: var(--brand-color);
+      font-family: $display-font-family;
+      font-size: 1.15rem;
+      font-weight: 560;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+
+    .post-grid__excerpt {
+      display: -webkit-box;
+      flex: 0 1 auto;
+      margin: 0;
+      overflow: hidden;
+      color: var(--text-color);
+      font-family: $base-font-family;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+    }
+
+    // Tags/tech + date stay on the card floor so short excerpts don't leave a hole.
+    .post-grid__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: auto;
+      padding-top: 0.55rem;
+    }
+
+    .post-grid__taxonomies {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin: 0;
+
+      >span {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4rem;
+        min-width: 0;
+        color: var(--text-muted);
+        font-family: $base-font-family;
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .post-meta__icon {
+        flex: none;
+        width: 0.9em;
+        height: 0.9em;
+        margin-top: 0.2em;
+      }
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.35rem;
+      margin: 0;
+      color: var(--text-muted);
+      font-family: $base-font-family;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.4;
+
+      time,
+      span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: inherit;
+      }
+
+      .post-meta__icon {
+        flex: none;
+        width: 0.9em;
+        height: 0.9em;
       }
     }
   }
@@ -482,6 +648,11 @@
       padding-inline: clamp(1rem, 3vw, 2.5rem);
     }
 
+    // Blog index / category grids need room for multi-column cards.
+    &:has(.post-grid)>main {
+      width: min(100%, 68rem);
+    }
+
     >main {
       padding-top: 0.35rem;
       background-color: var(--background-color);
@@ -498,12 +669,21 @@
       max-width: 100%;
     }
 
-    article svg:not(.svg-icon),
+    // Diagrams/media scale to the column. Meta icons must stay out of this
+    // rule — viewBox-only SVGs otherwise expand to the full card width.
+    article svg:not(.svg-icon):not(.post-meta__icon),
     article img,
     article pre,
     article .mermaid {
       max-width: 100%;
       height: auto;
+    }
+
+    .post-meta__icon {
+      width: 0.9em;
+      height: 0.9em;
+      flex: none;
+      vertical-align: -0.1em;
     }
 
     article>header {

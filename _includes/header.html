@@ -4,13 +4,12 @@
   {%- assign about_href = "#about" -%}
   {%- assign work_href = "#open-source-heading" -%}
   {%- assign experience_href = "#experience-heading" -%}
-  {%- assign contact_href = "mailto:" | append: site.author.email -%}
 {%- else -%}
   {%- assign about_href = "/#about" | relative_url -%}
   {%- assign work_href = "/#open-source-heading" | relative_url -%}
   {%- assign experience_href = "/#experience-heading" | relative_url -%}
-  {%- assign contact_href = "mailto:" | append: site.author.email -%}
 {%- endif -%}
+{%- assign blog_href = "/blog/" | relative_url -%}
 <header class="site-header">
   <a class="site-header__name" href="{{ "/" | relative_url }}">
     <img class="site-header__portrait" width="40" height="40" alt="" src="{{ site.author.picture | relative_url }}" />
@@ -27,7 +26,7 @@
       <li><a href="{{ about_href }}">About</a></li>
       <li><a href="{{ work_href }}">Open Source</a></li>
       <li><a href="{{ experience_href }}">Experience</a></li>
-      <li><a href="{{ contact_href }}">Contact</a></li>
+      <li><a href="{{ blog_href }}"{% if page.url == "/blog/" or page.layout == "blog" or page.layout == "post" or page.layout == "category" %} aria-current="page"{% endif %}>Blog</a></li>
     </ul>
   </nav>
 </header>

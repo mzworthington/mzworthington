@@ -12,12 +12,15 @@
   {% assign category_name = include.category_name | default: "" %}
   {% assign pretty_category_name = category_name | replace: "-", " " | capitalize %}
   {% assign sorted_posts = site.categories[category_name] %}
-  {% assign show_section = sorted_posts.size > 0 %}
-
-  {% if category_name == "bootstrapping-software-delivery" %}
-    {% assign sorted_posts = sorted_posts | sort: "date" %}
+  {% if sorted_posts %}
+    {% if category_name == "bootstrapping-software-delivery" %}
+      {% assign sorted_posts = sorted_posts | sort: "date" %}
+    {% else %}
+      {% assign sorted_posts = sorted_posts | sort: "date" | reverse %}
+    {% endif %}
+    {% assign show_section = sorted_posts.size > 0 %}
   {% else %}
-    {% assign sorted_posts = sorted_posts | sort: "date" | reverse %}
+    {% assign show_section = false %}
   {% endif %}
 {% endif %}
 
@@ -36,26 +39,14 @@
         <a aria-label="Go to '{{ pretty_category_name }}' landing page" href="{{ category_name | relative_url }}">{{ pretty_category_name }}</a>
       </h2>
     {% endif %}
-    <ul>
+    <ul class="post-grid">
       {% for post in sorted_posts %}
         {% if include.ungrouped %}
           {% if group_categories contains post.category %}
             {% continue %}
           {% endif %}
         {% endif %}
-        <li>
-          <a href="{{ post.url | relative_url }}">
-            <h3>{{ post.title | escape }}</h3>
-            {% if post.excerpt and post.excerpt != blank %}
-              <p>{{ post.excerpt | strip_html }}</p>
-            {% endif %}
-            <footer>
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-              ·
-              {%- include read_time.html content=post.content -%}
-            </footer>
-          </a>
-        </li>
+        {%- include post_card.html post=post -%}
       {% endfor %}
     </ul>
   </section>

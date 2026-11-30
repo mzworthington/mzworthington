@@ -1,0 +1,47 @@
+{%- comment -%}
+  Card for blog / category grids.
+  Expected: include.post (a Jekyll post).
+  Category eyebrow, excerpt, then pinned meta (tags/topics/tech + date).
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign category_slug = post.category | default: "" -%}
+{%- if category_slug == blank and post.categories.size > 0 -%}
+  {%- assign category_slug = post.categories | first -%}
+{%- endif -%}
+{%- assign category_label = category_slug | replace: "-", " " | capitalize -%}
+<li>
+  <a href="{{ post.url | relative_url }}">
+    {%- if category_label != blank -%}
+      <p class="post-grid__category">{{ category_label }}</p>
+    {%- endif -%}
+    <h3>{{ post.title | escape }}</h3>
+    {%- if post.excerpt and post.excerpt != blank -%}
+      <p class="post-grid__excerpt">{{ post.excerpt | strip_html }}</p>
+    {%- endif -%}
+    <div class="post-grid__meta">
+      {%- if post.tags.size > 0 or post.topics.size > 0 or post.tech.size > 0 -%}
+        <div class="post-grid__taxonomies">
+          {%- include tags.html tags=post.tags -%}
+          {%- if post.topics.size > 0 -%}
+            <span>
+              <svg class="post-meta__icon" data-meta="topics" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7.6 1.75h4.15V5.9L6.4 12.25 1.75 7.6 7.6 1.75z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9.4" cy="4.6" r="0.8" fill="currentColor"/></svg>
+              <span class="visually-hidden">Topics: </span>{{ post.topics | join: ", " }}
+            </span>
+          {%- endif -%}
+          {%- include tech_stack.html tech=post.tech -%}
+        </div>
+      {%- endif -%}
+      <footer>
+        <time datetime="{{ post.date | date_to_xmlschema }}">
+          <svg class="post-meta__icon" data-meta="date" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+            <rect x="1.75" y="2.75" width="10.5" height="9.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M1.75 6h10.5M4.5 1.5v2.5M9.5 1.5v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="visually-hidden">Published </span>{{ post.date | date: "%b %-d, %Y" }}
+        </time>
+        ·
+        {%- include read_time.html content=post.content -%}
+      </footer>
+    </div>
+  </a>
+</li>
