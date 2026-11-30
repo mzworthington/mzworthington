@@ -9,7 +9,7 @@ var SITES = {
   "mzworthington/mzworthington": ["mzworthington", "mzworthington.co.uk"],
 };
 
-export var STATUS_URL = "https://monitor.mzworthington.co.uk/api/status?view=agent";
+export const STATUS_URL = "https://monitor.mzworthington.co.uk/api/status?view=agent";
 
 var STATUS_LABELS = {
   PASS: "Passing",
@@ -19,6 +19,8 @@ var STATUS_LABELS = {
   WAITING: "Waiting",
   RUNNING: "Running",
 };
+
+var SITE_ORDER = Object.keys(SITES);
 
 export function labelForState(state) {
   if (state === "PASS") return "Build status: All systems operational";
@@ -63,7 +65,15 @@ export function presentStatus(data, nowSeconds) {
       href: key.indexOf("/") === -1
         ? "https://monitor.mzworthington.co.uk"
         : "https://github.com/" + key + "/actions",
+      order: SITE_ORDER.indexOf(key),
     };
+  });
+
+  rows.sort(function (a, b) {
+    var aOrder = a.order === -1 ? SITE_ORDER.length : a.order;
+    var bOrder = b.order === -1 ? SITE_ORDER.length : b.order;
+    if (aOrder !== bOrder) return aOrder - bOrder;
+    return a.title.localeCompare(b.title);
   });
 
   return {

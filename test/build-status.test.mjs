@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
+
+const editorial = readFileSync(new URL("../_sass/_editorial.scss", import.meta.url), "utf8");
 
 import { STATUS_URL, bindBuildStatus, presentStatus } from "../assets/js/build-status.js";
 
@@ -126,6 +129,41 @@ test("the panel lists repos from the monitor agent snapshot", () => {
   assert.equal(view.total, 2);
   assert.equal(view.checked, "Checked just now");
   assert.equal(view.label, "Build status: A build needs attention");
+});
+
+test("known sites lead the panel in catalog order", () => {
+  const view = presentStatus(
+    {
+      status: "PASS",
+      repos: [
+        { repo: "mzworthington/waykit", status: "PASS" },
+        { repo: "mzworthington/edge-dns", status: "PASS" },
+        { repo: "mzworthington/archlens", status: "PASS" },
+      ],
+    },
+    1_000,
+  );
+
+  assert.deepEqual(
+    view.rows.map((row) => row.title),
+    ["ArchLens", "Waykit", "Edge DNS"],
+  );
+});
+
+test("repo rows keep a full-width layout inside the status header", () => {
+  const status = editorial.slice(
+    editorial.indexOf(".site-header__status {"),
+    editorial.indexOf(".status-dot {"),
+  );
+  const row = editorial.slice(
+    editorial.indexOf(".build-status-panel__row {"),
+    editorial.indexOf(".build-status-panel__copy {"),
+  );
+
+  assert.match(status, /a\[data-build-status\]/);
+  assert.doesNotMatch(status, /(?:^|\n)\s+a \{/);
+  assert.match(row, /width:\s*100%/);
+  assert.match(row, /justify-content:\s*space-between/);
 });
 
 test("the monitor is requested when the panel opens", async () => {
