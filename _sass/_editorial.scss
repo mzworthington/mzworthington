@@ -83,7 +83,7 @@
     justify-self: center;
     min-width: 0;
 
-    a {
+    a[data-build-status] {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -133,7 +133,7 @@
     left: 50%;
     z-index: 30;
     box-sizing: border-box;
-    width: min(26.5rem, calc(100vw - 1.5rem));
+    width: min(34rem, calc(100vw - 2rem));
     max-height: min(34rem, calc(100vh - 6rem));
     overflow: auto;
     padding: 0.95rem 0.95rem 0.75rem;
@@ -209,8 +209,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.75rem 0.8rem;
+    gap: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem 0.95rem;
     border-radius: 0.75rem;
     background: #f3f2ee;
     color: inherit;
