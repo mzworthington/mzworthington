@@ -7,6 +7,9 @@ groups:
       Architecture as code. Generate a BlueprintSpec from application code and IaC, in the browser, from the CLI, or in your pipeline. TraceLens identifies risk signals from the code and its history. In Canvas, draw on that architecture with your peers, or start from a blank board. ChaosLens simulates failures on that map.
     link: https://archlens.dev
     logo: /assets/projects/archlens.svg
+    article:
+      title: Making Software Architecture a Living Picture
+      link: /open-source/making-software-architecture-a-living-picture
     projects:
       - title: ArchLens Canvas
         description: |
@@ -44,6 +47,9 @@ projects:
       Give your coding agents a release bar. Waykit provides the full product and software delivery lifecycle, from Spec to Test to Release, plus the feedback loops that make every session better than the last
     link: https://waykit.dev
     logo: /assets/projects/waykit.svg
+    article:
+      title: Giving Coding Agents a Release Bar
+      link: /guides/giving-coding-agents-a-release-bar
 
   - title: RoMini
     description: |
