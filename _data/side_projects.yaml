@@ -49,7 +49,7 @@ projects:
     logo: /assets/projects/waykit.svg
     article:
       title: Giving Coding Agents a Release Bar
-      link: /guides/giving-coding-agents-a-release-bar
+      link: /open-source/giving-coding-agents-a-release-bar
 
   - title: RoMini
     description: |

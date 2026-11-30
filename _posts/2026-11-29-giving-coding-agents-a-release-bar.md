@@ -2,7 +2,7 @@
 layout: post
 title: Giving Coding Agents a Release Bar
 date: 2026-11-29 09:00:00 +0000
-category: guides
+category: open-source
 tags:
     - AI Engineering
     - Developer Experience
