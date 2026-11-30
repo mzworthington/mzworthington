@@ -128,7 +128,7 @@ test("the panel lists repos from the monitor agent snapshot", () => {
   assert.equal(view.passing, 1);
   assert.equal(view.total, 2);
   assert.equal(view.checked, "Checked just now");
-  assert.equal(view.label, "Build status: A build needs attention");
+  assert.equal(view.label, "Build status");
 });
 
 test("known sites lead the panel in catalog order", () => {

@@ -22,13 +22,6 @@ var STATUS_LABELS = {
 
 var SITE_ORDER = Object.keys(SITES);
 
-export function labelForState(state) {
-  if (state === "PASS") return "Build status: All systems operational";
-  if (state === "FAIL") return "Build status: A build needs attention";
-  if (state === "RUNNING" || state === "WAITING") return "Build status: A build is running";
-  return "Build status";
-}
-
 function checkedLabel(lastChecked, nowSeconds) {
   if (typeof lastChecked !== "number") return "Checked just now";
   var delta = Math.max(0, nowSeconds - lastChecked);
@@ -78,7 +71,7 @@ export function presentStatus(data, nowSeconds) {
 
   return {
     state: state,
-    label: labelForState(state),
+    label: "Build status",
     passing: rows.filter(function (row) { return row.state === "PASS"; }).length,
     total: rows.length,
     checked: checkedLabel(data && data.last_checked_at, now),
