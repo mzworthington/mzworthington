@@ -30,29 +30,19 @@
       <p>{{ group.description | strip }}</p>
       {%- endif -%}
       {%- if group.projects and group.projects.size > 0 -%}
-      {%- assign group_slug = group.title | slugify -%}
-      <ul class="work-card__parts">
-        {%- for item in group.projects -%}
-        {%- assign part_id = group_slug | append: '-' | append: item.title | slugify -%}
-        <li>
-          <button type="button" class="work-card__chip" id="chip-{{ part_id }}" aria-expanded="false" aria-controls="part-{{ part_id }}">{{ item.title | escape }}</button>
-        </li>
-        {%- endfor -%}
-      </ul>
-      <div class="work-card__part-panels">
-        {%- for item in group.projects -%}
-        {%- assign part_id = group_slug | append: '-' | append: item.title | slugify -%}
-        {%- assign item_link = item.link | strip -%}
-        <div id="part-{{ part_id }}" class="work-card__part-panel" role="region" aria-labelledby="chip-{{ part_id }}" hidden>
-          {%- if item.description and item.description != blank -%}
-          <p>{{ item.description | strip }}</p>
-          {%- endif -%}
-          {%- if item_link != blank -%}
-          <p class="work-card__part-link"><a href="{{ item_link | escape }}"{% if item_link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item_link | remove: 'https://' | remove: 'http://' | remove: 'www.' }}</a></p>
-          {%- endif -%}
-        </div>
-        {%- endfor -%}
-      </div>
+      <details class="work-card__modules">
+        <summary>{{ group.projects.size }} modules</summary>
+        <ul>
+          {%- for item in group.projects -%}
+          <li>
+            <h4>{{ item.title | escape }}</h4>
+            {%- if item.description and item.description != blank -%}
+            <p>{{ item.description | strip }}</p>
+            {%- endif -%}
+          </li>
+          {%- endfor -%}
+        </ul>
+      </details>
       {%- endif -%}
       {%- if group_link != blank -%}
       <p class="work-card__host"><a href="{{ group_link | escape }}"{% if group_link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ group_link | remove: 'https://' | remove: 'http://' | remove: 'www.' }}</a></p>
@@ -99,5 +89,4 @@
   </ul>
   {%- endif -%}
 </section>
-<script type="module" src="{{ '/assets/js/work-cards.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {%- endif -%}

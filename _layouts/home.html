@@ -4,6 +4,7 @@ layout: default
 
 <article>
   <header class="site-hero">
+    <div class="site-hero__copy">
     <p class="site-hero__name print-only">{{ site.author.name | escape }}</p>
     <h1>{{ site.tagline | escape }}</h1>
     <p class="site-hero__kicker">{{ site.title | escape }}</p>
@@ -22,6 +23,28 @@ layout: default
       <li><a href="https://github.com/{{ site.social_links.github | cgi_escape | escape }}">github.com/{{ site.social_links.github | escape }}</a></li>
       {%- endif -%}
     </ul>
+    </div>
+    <aside class="executive-ledger">
+      <h2>Executive Ledger</h2>
+      <dl>
+        <div>
+          <dt>110+</dt>
+          <dd>Engineers &amp; QA specialists led across global hubs at SuperGroup</dd>
+        </div>
+        <div>
+          <dt>3×</dt>
+          <dd>Year-on-year feature delivery acceleration delivered at Betway Global</dd>
+        </div>
+        <div>
+          <dt>20+ yrs</dt>
+          <dd>Software engineering, architecture, and technical leadership since 2006</dd>
+        </div>
+        <div>
+          <dt>Current Mandate</dt>
+          <dd>Group-wide Engineering &amp; Quality Assurance across Player/Customer, MarTech &amp; AdTech, Verification &amp; Compliance, and Core Platform</dd>
+        </div>
+      </dl>
+    </aside>
   </header>
 
   <section id="about" class="how-i-work" aria-labelledby="about-heading">

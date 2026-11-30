@@ -4,10 +4,12 @@
   {%- assign about_href = "#about" -%}
   {%- assign work_href = "#open-source-heading" -%}
   {%- assign experience_href = "#experience-heading" -%}
+  {%- assign contact_href = "mailto:" | append: site.author.email -%}
 {%- else -%}
   {%- assign about_href = "/#about" | relative_url -%}
   {%- assign work_href = "/#open-source-heading" | relative_url -%}
   {%- assign experience_href = "/#experience-heading" | relative_url -%}
+  {%- assign contact_href = "mailto:" | append: site.author.email -%}
 {%- endif -%}
 <header class="site-header">
   <a class="site-header__name" href="{{ "/" | relative_url }}">
@@ -25,7 +27,7 @@
       <li><a href="{{ about_href }}">About</a></li>
       <li><a href="{{ work_href }}">Open Source</a></li>
       <li><a href="{{ experience_href }}">Experience</a></li>
-      <li><a href="mailto:{{ site.author.email }}">Contact</a></li>
+      <li><a href="{{ contact_href }}">Contact</a></li>
     </ul>
   </nav>
 </header>

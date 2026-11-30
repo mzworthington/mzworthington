@@ -2,7 +2,7 @@
   start: 2026-09
   current: true
   link: https://supergroup.com/
-  role: Director of Software Engineering
+  role: Director of Software Engineering and Quality Assurance
   domain: Sports & iGaming
   description: |
     NYSE-listed (SGHC) global parent company behind Betway and Spin.
@@ -19,9 +19,7 @@
   description: |
     A SuperGroup company.
     
-    Reporting directly to the Chief Product Officer, led a company-wide engineering transformation across product engineering & delivery, platform & infrastructure, including developer experience. 
-    Achieved a 3x year-on-year increase in feature delivery, unified observability across a vast multi-cloud tech estate, and launched an Internal Developer Platform that standardised the full developer journey. 
-    Simultaneously drove technical due diligence for three acquisitions and led cross-functional teams across three countries and four regional offices.
+    Reporting directly to the Chief Product Officer, led a company-wide engineering transformation across product engineering & delivery, platform & infrastructure, including developer experience. Achieved a 3x year-on-year increase in feature delivery, unified observability across a vast multi-cloud tech estate, and launched an Internal Developer Platform across three countries and four regional offices. Led technical due diligence for three strategic acquisitions.
   projects:
     - name: Product Delivery & Velocity
       description: |
@@ -51,11 +49,10 @@
   start: 2018-04
   end: 2025-03
   link: https://www.thoughtworks.com
-  role: Multiple roles
+  role: Technical Principal, Engagement Lead & Architect
   domain: Leading global technology consultancy
   description: |
-    Seven years at a leading global technology consultancy, delivering large-scale transformation across retail, banking, public sector, travel, fashion, and social impact.
-    Operated as Technical Principal, engagement lead, trainer, and architect, shaping multi-year technical vision, building high-performing teams, and embedding modern delivery practices across client organisations worldwide.
+    Led large-scale digital transformation, platform modernisation, and engineering capability programmes across retail, banking, public sector, travel, fashion, and social impact. Partnered with C-level stakeholders and delivery teams to establish continuous delivery practices, evolutionary architectures, and sustainable engineering cultures.
   projects:
   - name: UK leading online marketplace
     start: 2023-11
@@ -201,10 +198,11 @@
   # - name: Bid teams 
 
 - name: Ormsby Street
+  summary: Built cloud data processing pipelines on Azure, .NET, and Java, and led the technical spin-out of CreditHQ and CreditFocus from Barclays.
   link: https://www.ormsbystreet.com/
   start: 2016-03
   end: 2018-04
-  role: Principal engineer
+  role: Principal Engineer
   location: London (UK)
   description: | 
     Principal engineer at a London fintech SaaS company helping small businesses manage credit risk and cash flow through CreditHQ and CreditFocus.
@@ -223,6 +221,7 @@
     - Microservice Architecture    
 
 - name: Resident Advisor
+  summary: Designed and delivered custom authentication and authorisation services on C# and .NET powering global editorial, event listings, and ticketing platforms.
   location: London (UK) & Berlin (Germany)
   start: 2015-01
   end: 2016-02
@@ -238,11 +237,12 @@
     - .Net
     
 - name: SiliconPanda
+  summary: Founded and ran a digital product and web engineering agency, building a multi-tenant CMS and media platform on Azure, C#/.NET Core, and VueJS.
   location: London (UK)
   domain: Web Agency
   start: 2014-07
   end: 2018-04
-  role: Founder
+  role: Founder & Technical Director
   description: | 
     Founded a web design agency built around a multi-tenant CMS enabling rapid delivery of client sites from a shared platform core.
     Delivered bespoke digital experiences for agency clients while maintaining a reusable content, media, and search foundation on Azure, including media services, table storage, and messaging for scalable multi-tenancy.
@@ -259,6 +259,7 @@
     - Azure Blob Storage
 
 - name: Intelligent Reach
+  summary: Engineered high-throughput product data feed and e-commerce syndication services.
   location: London (UK)
   start: 2014-02
   end: 2015-01
@@ -277,6 +278,7 @@
     - .Net
 
 - name: Dazed Digital 
+  summary: Led platform engineering and high-traffic publishing architecture for Dazed & Confused and AnOther Magazine.
   location: London (UK)
   start: 2013-06
   end: 2014-02
@@ -293,6 +295,7 @@
     - .Net
 
 - name: AEI Media
+  summary: Architected digital media, streaming, and community platforms across AEI Media's flagship electronic music brands.
   location: London (UK)
   start: 2012-01
   end: 2013-06
@@ -305,6 +308,7 @@
     Lead developer at drum&bassArena, a multichannel bass music brand reaching tens of millions of fans worldwide.
 
 - name: Drum&BassArena
+  summary: Built and maintained news, events, live video, a download store, and B2B portals for distributors and labels.
   location: London (UK)
   start: 2012-01
   end: 2013-06
@@ -322,6 +326,7 @@
     - JavaScript
 
 - name: Financial software ltd
+  summary: Developed capital gains tax calculation and portfolio reporting features for the CGiX wealth management platform.
   location: London (UK)
   start: 2010-10
   end: 2011-12
@@ -330,7 +335,7 @@
   description: |
     Technical analyst and developer at Financial Software Ltd, creators of CGiX, the industry's leading capital gains and investment tax management solution, trusted by major wealth managers since 1994.
     Contributed to HMRC-compliant reporting, portfolio calculations, and rich-client features on a .NET and Silverlight stack, helping advisers automate accurate tax insight at scale.
-  role: Technical analyst & developer
+  role: Technical Analyst & Developer
   tech:
     - C#
     - .Net
