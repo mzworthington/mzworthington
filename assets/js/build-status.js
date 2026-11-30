@@ -130,13 +130,13 @@ function renderPanel(panel, view) {
   return refresh;
 }
 
-function boot() {
-  var root = document.querySelector("[data-build-status]");
+export function bindBuildStatus(doc, fetchStatus) {
+  var root = doc.querySelector("[data-build-status]");
   if (!root || !root.parentElement) return;
 
   var label = root.querySelector("[data-build-status-label]");
   var host = root.parentElement;
-  var panel = document.createElement("div");
+  var panel = doc.createElement("div");
   panel.id = "build-status-panel";
   panel.className = "build-status-panel";
   panel.hidden = true;
@@ -173,7 +173,7 @@ function boot() {
       refreshButton.disabled = true;
       refreshButton.textContent = "Checking…";
     }
-    fetch(STATUS_URL)
+    fetchStatus(STATUS_URL)
       .then(function (response) {
         if (!response.ok) throw new Error("status");
         return response.json();
@@ -193,22 +193,23 @@ function boot() {
   root.addEventListener("click", function (event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    setOpen(panel.hidden);
+    var opening = panel.hidden;
+    setOpen(opening);
+    if (opening) load();
   });
 
-  document.addEventListener("click", function (event) {
+  doc.addEventListener("click", function (event) {
     if (panel.hidden || host.contains(event.target)) return;
     setOpen(false);
   });
 
-  document.addEventListener("keydown", function (event) {
+  doc.addEventListener("keydown", function (event) {
     if (event.key !== "Escape" || panel.hidden) return;
     setOpen(false);
     root.focus();
   });
 
   paint();
-  load();
 }
 
-if (typeof document !== "undefined") boot();
+if (typeof document !== "undefined") bindBuildStatus(document, fetch);
