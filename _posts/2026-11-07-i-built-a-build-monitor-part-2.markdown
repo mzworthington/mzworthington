@@ -1,7 +1,7 @@
 ---
 layout: post
 title: I built a build monitor, part 2
-date: 2026-11-30 09:00:00 +0000
+date: 2026-11-07 09:00:00 +0000
 category: guides
 tags:
     - Observability

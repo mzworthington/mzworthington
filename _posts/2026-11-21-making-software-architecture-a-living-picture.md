@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Making Software Architecture a Living Picture"
-date: 2026-11-30 09:00:00 +0000
+date: 2026-11-21 09:00:00 +0000
 category: open-source
 tags:
     - Software Architecture
