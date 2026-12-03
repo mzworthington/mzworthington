@@ -1,26 +1,4 @@
-var SITES = {
-  "mzworthington/archlens": ["ArchLens", "archlens.dev"],
-  "mzworthington/waykit": ["Waykit", "waykit.dev"],
-  "mzworthington/steerco": ["SteerCo", "steerco.mzworthington.co.uk"],
-  "mzworthington/gpio-build-monitor": ["GPIO build monitor", "monitor.mzworthington.co.uk"],
-  "mzworthington/react-cloudflare-template": ["React on Cloudflare", "react-cloudflare-template.mzworthington.co.uk"],
-  "mzworthington/RoMini": ["RoMini", "romini.party"],
-  "mzworthington/edge-dns": ["Edge DNS", "mzworthington.co.uk"],
-  "mzworthington/mzworthington": ["mzworthington", "mzworthington.co.uk"],
-};
-
 export const STATUS_URL = "https://monitor.mzworthington.co.uk/api/status?view=agent";
-
-var STATUS_LABELS = {
-  PASS: "Passing",
-  FAIL: "Needs attention",
-  CONNECTION_ERROR: "Unreachable",
-  APPROVAL: "Needs approval",
-  WAITING: "Waiting",
-  RUNNING: "Running",
-};
-
-var SITE_ORDER = Object.keys(SITES);
 
 function checkedLabel(lastChecked, nowSeconds) {
   if (typeof lastChecked !== "number") return "Checked just now";
@@ -62,24 +40,16 @@ export function presentStatus(data, nowSeconds) {
   var repos = (data && data.repos) || [];
   var rows = repos.map(function (repo) {
     var key = repo.repo || "unknown repo";
-    var known = SITES[key];
     var repoState = repo.status || "UNKNOWN";
+    var site = typeof repo.site === "string" ? repo.site.trim() : "";
     return {
-      title: known ? known[0] : repoName(key),
-      detail: known ? known[1] : key,
+      title: repo.label || repoName(key),
+      detail: site || key,
       state: repoState,
-      statusLabel: STATUS_LABELS[repoState] || "Unknown",
+      statusLabel: repo.status_label || "Unknown",
       href: monitorHref(key),
-      siteHref: siteHref(known ? known[1] : ""),
-      order: SITE_ORDER.indexOf(key),
+      siteHref: siteHref(site),
     };
-  });
-
-  rows.sort(function (a, b) {
-    var aOrder = a.order === -1 ? SITE_ORDER.length : a.order;
-    var bOrder = b.order === -1 ? SITE_ORDER.length : b.order;
-    if (aOrder !== bOrder) return aOrder - bOrder;
-    return a.title.localeCompare(b.title);
   });
 
   return {

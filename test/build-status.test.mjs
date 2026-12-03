@@ -93,8 +93,22 @@ test("the panel lists repos from the monitor agent snapshot", () => {
         },
       ],
       repos: [
-        { repo: "mzworthington/archlens", status: "PASS", is_running: true },
-        { repo: "mzworthington/waykit", status: "FAIL", is_running: false },
+        {
+          repo: "mzworthington/archlens",
+          label: "ArchLens",
+          site: "archlens.dev",
+          status: "PASS",
+          status_label: "Passing",
+          is_running: true,
+        },
+        {
+          repo: "mzworthington/waykit",
+          label: "Waykit",
+          site: "waykit.dev",
+          status: "FAIL",
+          status_label: "Needs attention",
+          is_running: false,
+        },
       ],
     },
     1_000,
@@ -134,22 +148,39 @@ test("the panel lists repos from the monitor agent snapshot", () => {
   assert.equal(view.label, "Build status");
 });
 
-test("known sites lead the panel in catalog order", () => {
+test("falls back cleanly when label, site, or status_label are omitted", () => {
   const view = presentStatus(
     {
       status: "PASS",
       repos: [
-        { repo: "mzworthington/waykit", status: "PASS" },
-        { repo: "mzworthington/edge-dns", status: "PASS" },
-        { repo: "mzworthington/archlens", status: "PASS" },
+        { repo: "mzworthington/thameslink-ticker", status: "PASS" },
+        { repo: "mzworthington/waykit", label: "Waykit", site: "waykit.dev", status: "FAIL", status_label: "Needs attention" },
       ],
     },
     1_000,
   );
 
   assert.deepEqual(
-    view.rows.map((row) => row.title),
-    ["ArchLens", "Waykit", "Edge DNS"],
+    view.rows.map((row) => ({
+      title: row.title,
+      detail: row.detail,
+      statusLabel: row.statusLabel,
+      siteHref: row.siteHref,
+    })),
+    [
+      {
+        title: "thameslink-ticker",
+        detail: "mzworthington/thameslink-ticker",
+        statusLabel: "Unknown",
+        siteHref: "",
+      },
+      {
+        title: "Waykit",
+        detail: "waykit.dev",
+        statusLabel: "Needs attention",
+        siteHref: "https://waykit.dev",
+      },
+    ],
   );
 });
 
@@ -176,7 +207,15 @@ test("the hostname link opens the site and the row opens the monitor", async () 
       json: async () => ({
         status: "PASS",
         last_checked_at: 1,
-        repos: [{ repo: "mzworthington/archlens", status: "PASS" }],
+        repos: [
+          {
+            repo: "mzworthington/archlens",
+            label: "ArchLens",
+            site: "archlens.dev",
+            status: "PASS",
+            status_label: "Passing",
+          },
+        ],
       }),
     });
   const { root } = statusPage();
