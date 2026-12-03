@@ -13,9 +13,9 @@ test("the build monitor card links part 1 and part 2", () => {
   );
 
   assert.match(card, /title: I built a build monitor$/m);
-  assert.match(card, /link: \/guides\/i-built-a-build-monitor$/m);
+  assert.match(card, /link: \/blog\/guides\/i-built-a-build-monitor$/m);
   assert.match(card, /title: I built a build monitor, part 2/);
-  assert.match(card, /link: \/guides\/i-built-a-build-monitor-part-2/);
+  assert.match(card, /link: \/blog\/guides\/i-built-a-build-monitor-part-2/);
   assert.match(template, /for article in project\.articles/);
 });
 

@@ -5,6 +5,9 @@ layout: default
 <article>
   <header>
     <h1 itemprop="name headline">{{ page.title | escape }}</h1>
+    {%- if site.blog.intro and site.blog.intro != blank -%}
+      <p class="blog-intro">{{ site.blog.intro | strip }}</p>
+    {%- endif -%}
   </header>
   {%- if site.posts.size > 0 -%}
     {{ content }}

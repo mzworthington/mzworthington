@@ -1,6 +1,12 @@
 # Apex is canonical — consolidate www to avoid duplicate indexing.
 https://www.mzworthington.co.uk/* https://mzworthington.co.uk/:splat 301
 
-# Guides live under /guides/. The blog index is /blog/.
-/blog/building-a-story-box-for-romy /guides/building-a-story-box-for-romy 301
-/blog/building-a-story-box-for-romy/ /guides/building-a-story-box-for-romy 301
+# Blog categories and articles live under /blog/<category>/.
+/blog/building-a-story-box-for-romy /blog/open-source/building-a-story-box-for-romy 301
+/blog/building-a-story-box-for-romy/ /blog/open-source/building-a-story-box-for-romy 301
+/guides/* /blog/guides/:splat 301
+/workshops/* /blog/workshops/:splat 301
+/bootstrapping-software-delivery/* /blog/bootstrapping-software-delivery/:splat 301
+/open-source/building-a-story-box-for-romy /blog/open-source/building-a-story-box-for-romy 301
+/open-source/making-software-architecture-a-living-picture /blog/open-source/making-software-architecture-a-living-picture 301
+/open-source/giving-coding-agents-a-release-bar /blog/open-source/giving-coding-agents-a-release-bar 301

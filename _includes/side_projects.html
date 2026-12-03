@@ -1,6 +1,9 @@
 {%- assign side_projects_data = site.data.side_projects -%}
 {%- if side_projects_data.groups or side_projects_data.projects -%}
-<section class="open-source" aria-labelledby="open-source-heading">
+<section class="open-source" aria-labelledby="{% if include.standalone %}open-source-page-heading{% else %}open-source-heading{% endif %}">
+  {%- if include.standalone -%}
+  <h2 id="open-source-page-heading" class="visually-hidden">Projects</h2>
+  {%- else -%}
   <h2 id="open-source-heading">Open source</h2>
   {%- if side_projects_data.intro and side_projects_data.intro != blank -%}
   <p class="open-source__intro">{{ side_projects_data.intro | strip }}</p>
@@ -9,6 +12,25 @@
     See <a href="{{ site.url | default: 'https://mzworthington.co.uk' }}">mzworthington.co.uk</a> for current contributions
   </p>
 
+  {%- assign open_source_count = 0 -%}
+  {%- if side_projects_data.groups -%}
+    {%- assign open_source_count = open_source_count | plus: side_projects_data.groups.size -%}
+  {%- endif -%}
+  {%- if side_projects_data.projects -%}
+    {%- assign open_source_count = open_source_count | plus: side_projects_data.projects.size -%}
+  {%- endif -%}
+
+  <details class="open-source__accordion no-print">
+    <summary class="open-source__toggle">
+      <span class="open-source__toggle-chip">
+        <span class="open-source__toggle-label">Projects</span>
+        {%- if open_source_count > 0 -%}
+        <span class="open-source__toggle-count">{{ open_source_count }}</span>
+        {%- endif -%}
+      </span>
+    </summary>
+    <div class="open-source__panel">
+  {%- endif -%}
   {%- if side_projects_data.groups -%}
   <ul class="work-cards no-print">
     {%- for group in side_projects_data.groups -%}
@@ -113,5 +135,9 @@
     {%- endfor -%}
   </ul>
   {%- endif -%}
+  {%- unless include.standalone -%}
+    </div>
+  </details>
+  {%- endunless -%}
 </section>
 {%- endif -%}

@@ -1,14 +1,13 @@
 {%- assign is_home = false -%}
 {%- if page.layout == "home" -%}{%- assign is_home = true -%}{%- endif -%}
 {%- if is_home -%}
-  {%- assign about_href = "#about" -%}
-  {%- assign work_href = "#open-source-heading" -%}
+  {%- assign about_href = "" -%}
   {%- assign experience_href = "#experience-heading" -%}
 {%- else -%}
-  {%- assign about_href = "/#about" | relative_url -%}
-  {%- assign work_href = "/#open-source-heading" | relative_url -%}
+  {%- assign about_href = "/" | relative_url -%}
   {%- assign experience_href = "/#experience-heading" | relative_url -%}
 {%- endif -%}
+{%- assign work_href = "/open-source/" | relative_url -%}
 {%- assign blog_href = "/blog/" | relative_url -%}
 <header class="site-header">
   <a class="site-header__name" href="{{ "/" | relative_url }}">
@@ -24,9 +23,9 @@
   <nav class="site-header__nav" aria-label="Primary">
     <ul>
       <li><a href="{{ about_href }}">About</a></li>
-      <li><a href="{{ work_href }}">Open Source</a></li>
+      <li><a href="{{ work_href }}"{% if page.url == "/open-source/" or page.layout == "open_source" %} aria-current="page"{% endif %}>Open Source</a></li>
+      <li><a href="{{ blog_href }}"{% if page.url == "/blog/" or page.layout == "blog" or page.layout == "post" or page.layout == "category" %} aria-current="page"{% endif %}>Writing</a></li>
       <li><a href="{{ experience_href }}">Experience</a></li>
-      <li><a href="{{ blog_href }}"{% if page.url == "/blog/" or page.layout == "blog" or page.layout == "post" or page.layout == "category" %} aria-current="page"{% endif %}>Blog</a></li>
     </ul>
   </nav>
 </header>

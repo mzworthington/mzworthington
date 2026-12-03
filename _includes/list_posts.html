@@ -29,14 +29,14 @@
     {% if include.ungrouped %}
     {% elsif page.category == category_name %}
       <h2>
-        <a href="{{ "/" | relative_url }}">../</a>{{ category_name | replace: "-", " " | capitalize }}
+        <a href="{{ "/blog/" | relative_url }}">../</a>{{ category_name | replace: "-", " " | capitalize }}
       </h2>
       <p>
         {{ content }}
       </p>
     {% else %}
       <h2>
-        <a aria-label="Go to '{{ pretty_category_name }}' landing page" href="{{ category_name | relative_url }}">{{ pretty_category_name }}</a>
+        <a aria-label="Go to '{{ pretty_category_name }}' landing page" href="{{ '/blog/' | append: category_name | append: '/' | relative_url }}">{{ pretty_category_name }}</a>
       </h2>
     {% endif %}
     <ul class="post-grid">

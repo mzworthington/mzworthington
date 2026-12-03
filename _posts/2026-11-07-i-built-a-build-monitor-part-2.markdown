@@ -11,7 +11,7 @@ tags:
 image: /assets/2026-11-30-i-built-a-build-monitor-part-2/web.png
 code: https://github.com/mzworthington/gpio-build-monitor
 demo: https://monitor.mzworthington.co.uk
-prior: /guides/i-built-a-build-monitor
+prior: /blog/guides/i-built-a-build-monitor
 tech:
     - Cloudflare
     - SwiftBar
@@ -21,7 +21,7 @@ tech:
 mermaid: true
 ---
 
-The [photo frame](/guides/i-built-a-build-monitor) is still in the office. I look up and I know if a build needs me. Over the last few months I was at that desk less. More of the work was happening through cloud agents, on the move, and on the Mac I use for my own projects. The frame stays where it is, so the monitor had to grow a few more faces.
+The [photo frame](/blog/guides/i-built-a-build-monitor) is still in the office. I look up and I know if a build needs me. Over the last few months I was at that desk less. More of the work was happening through cloud agents, on the move, and on the Mac I use for my own projects. The frame stays where it is, so the monitor had to grow a few more faces.
 
 <!--more-->
 

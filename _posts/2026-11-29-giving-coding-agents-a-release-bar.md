@@ -36,7 +36,7 @@ I built **Waykit** ([waykit.dev](https://waykit.dev)) so coding agents ship unde
 
 ## From Shipping ArchLens to Extracting the Harness
 
-Waykit did not start as an abstract framework. It grew out of building [ArchLens](/guides/why-i-built-archlens), my local-first architecture intelligence platform.
+Waykit did not start as an abstract framework. It grew out of building [ArchLens](/blog/guides/why-i-built-archlens), my local-first architecture intelligence platform.
 
 When I began writing ArchLens, I wanted to test what it actually takes to build complex software alongside coding agents. ArchLens involves multi-language Tree-sitter AST parsing, bidirectional YAML-to-canvas state synchronisation, graph layout algorithms, and real-time multiplayer rooms. On a codebase like that, ad-hoc prompting collapses immediately. If an agent hallucinates a schema property or subtly alters coordinate transformations during a refactor, the canvas breaks.
 

@@ -1,0 +1,27 @@
+{%- if site.posts.size > 0 -%}
+<section class="home-posts no-print" aria-labelledby="blog-posts-heading">
+  <h2 id="blog-posts-heading">Writing</h2>
+  {%- if site.blog.intro and site.blog.intro != blank -%}
+  <p class="home-posts__intro">{{ site.blog.intro | strip }}</p>
+  {%- endif -%}
+  <details class="home-posts__accordion">
+    <summary class="home-posts__toggle">
+      <span class="home-posts__toggle-chip">
+        <span class="home-posts__toggle-label">Posts</span>
+        <span class="home-posts__toggle-count">{{ site.posts.size }}</span>
+      </span>
+    </summary>
+    <div class="home-posts__panel">
+      <ul class="post-grid">
+        {%- assign latest_posts = site.posts | sort: "date" | reverse -%}
+        {%- for post in latest_posts -%}
+          {%- include post_card.html post=post -%}
+        {%- endfor -%}
+      </ul>
+      <p class="home-posts__footer">
+        <a class="home-posts__all" href="{{ '/blog/' | relative_url }}">All posts</a>
+      </p>
+    </div>
+  </details>
+</section>
+{%- endif -%}

@@ -28,6 +28,11 @@ author:
 description: >-
   Matthew Z Worthington is an engineering leader focused on delivery speed,
   reliable platforms, developer experience, and teams that last.
+blog:
+  intro: >-
+    Notes on engineering leadership, software architecture and the tools I build
+    along the way. This covers everything from why internal developer platforms
+    stall to building local codebase intelligence and physical hardware.
 logo: /assets/android-chrome-512x512.png
 url: "https://mzworthington.co.uk"
 baseurl: ""
@@ -59,7 +64,7 @@ defaults:
 sass:
     sass_dir: _sass
     style: compact 
-permalink: /:categories/:title
+permalink: /blog/:categories/:title
 collections:
   category:
     output: true

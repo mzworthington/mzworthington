@@ -648,8 +648,8 @@
       padding-inline: clamp(1rem, 3vw, 2.5rem);
     }
 
-    // Blog index / category grids need room for multi-column cards.
-    &:has(.post-grid)>main {
+    // Blog index / category / open-source grids need room for multi-column cards.
+    &:has(.post-grid, .work-cards)>main {
       width: min(100%, 68rem);
     }
 
@@ -672,7 +672,7 @@
     // Diagrams/media scale to the column. Meta icons must stay out of this
     // rule — viewBox-only SVGs otherwise expand to the full card width.
     article svg:not(.svg-icon):not(.post-meta__icon),
-    article img,
+    article img:not(.work-card__logo),
     article pre,
     article .mermaid {
       max-width: 100%;
@@ -695,6 +695,12 @@
         font-weight: 560;
         letter-spacing: -0.03em;
         line-height: 1.05;
+      }
+
+      .blog-intro {
+        max-width: 68rem;
+        margin: 0;
+        color: var(--text-muted);
       }
 
       .eyebrow a {
@@ -806,7 +812,7 @@
       text-align: left;
     }
 
-    article a:has(>img) {
+    article a:has(>img:not(.work-card__logo)) {
       display: block;
       width: fit-content;
       max-width: 100%;
@@ -821,7 +827,7 @@
       }
     }
 
-    article img {
+    article img:not(.work-card__logo) {
       display: block;
       width: auto;
       max-width: 100%;

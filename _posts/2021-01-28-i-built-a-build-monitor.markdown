@@ -10,7 +10,7 @@ tags:
     - Path to Production
 image: /assets/2021-01-28-i-built-a-build-monitor/lonely.gif
 code: https://github.com/mzworthington/gpio-build-monitor
-continued: /guides/i-built-a-build-monitor-part-2
+continued: /blog/guides/i-built-a-build-monitor-part-2
 tech:
     - CircleCI
     - Raspberry-pi
@@ -140,7 +140,7 @@ And my first iteration is done!
 
 [![overview](/assets/2021-01-28-i-built-a-build-monitor/overview.webp)](/assets/2021-01-28-i-built-a-build-monitor/overview.webp)
 
-The frame was the first place I could see the builds without opening a laptop. I have kept going since. That is [part 2](/guides/i-built-a-build-monitor-part-2).
+The frame was the first place I could see the builds without opening a laptop. I have kept going since. That is [part 2](/blog/guides/i-built-a-build-monitor-part-2).
 
 <hr/>
 

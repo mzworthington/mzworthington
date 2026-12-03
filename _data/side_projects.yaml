@@ -1,6 +1,5 @@
 intro: |
-  I build alongside the teams I lead, focused on the same problems I prioritise as an engineering leader: architecture clarity, developer experience, delivery standards, and operational visibility.
-
+  I build alongside the teams I lead, focused on the same problems I prioritise as an engineering leader: architecture clarity, developer experience, delivery standards and operational visibility. Beyond software I share my hardware tinkering.
 groups:
   - title: ArchLens
     description: |
@@ -9,7 +8,7 @@ groups:
     logo: /assets/projects/archlens.svg
     article:
       title: Making Software Architecture a Living Picture
-      link: /open-source/making-software-architecture-a-living-picture
+      link: /blog/open-source/making-software-architecture-a-living-picture
     projects:
       - title: ArchLens Canvas
         description: |
@@ -49,7 +48,7 @@ projects:
     logo: /assets/projects/waykit.svg
     article:
       title: Giving Coding Agents a Release Bar
-      link: /open-source/giving-coding-agents-a-release-bar
+      link: /blog/open-source/giving-coding-agents-a-release-bar
 
   - title: RoMini
     description: |
@@ -58,7 +57,7 @@ projects:
     logo: /assets/projects/romini.svg
     article:
       title: Building a story box for Romy
-      link: /open-source/building-a-story-box-for-romy
+      link: /blog/open-source/building-a-story-box-for-romy
 
   - title: SteerCo
     description: |
@@ -73,9 +72,9 @@ projects:
     logo: /assets/projects/gpio-build-monitor.svg
     articles:
       - title: I built a build monitor
-        link: /guides/i-built-a-build-monitor
+        link: /blog/guides/i-built-a-build-monitor
       - title: I built a build monitor, part 2
-        link: /guides/i-built-a-build-monitor-part-2
+        link: /blog/guides/i-built-a-build-monitor-part-2
 
   - title: React on Cloudflare
     description: |

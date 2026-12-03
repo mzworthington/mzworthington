@@ -1,0 +1,13 @@
+---
+layout: default
+---
+
+<article>
+  <header>
+    <h1 itemprop="name headline">{{ page.title | escape }}</h1>
+    {%- if site.data.side_projects.intro and site.data.side_projects.intro != blank -%}
+      <p class="open-source__intro">{{ site.data.side_projects.intro | strip }}</p>
+    {%- endif -%}
+  </header>
+  {%- include side_projects.html standalone=true -%}
+</article>

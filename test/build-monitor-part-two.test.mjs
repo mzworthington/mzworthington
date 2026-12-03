@@ -19,8 +19,8 @@ test("part 1 and part 2 link to each other from the post header", () => {
   assert.ok(meta !== -1 && follow > meta);
   assert.match(layout, /page\.continued/);
   assert.match(layout, /page\.prior/);
-  assert.match(partOne, /^continued:\s*\/guides\/i-built-a-build-monitor-part-2\s*$/m);
-  assert.match(partTwo, /^prior:\s*\/guides\/i-built-a-build-monitor\s*$/m);
+  assert.match(partOne, /^continued:\s*\/blog\/guides\/i-built-a-build-monitor-part-2\s*$/m);
+  assert.match(partTwo, /^prior:\s*\/blog\/guides\/i-built-a-build-monitor\s*$/m);
 });
 
 test("the build monitor card and part 1 both open part 2", () => {
@@ -29,14 +29,14 @@ test("the build monitor card and part 1 both open part 2", () => {
     projects.indexOf("title: React on Cloudflare"),
   );
   assert.match(card, /title: I built a build monitor, part 2/);
-  assert.match(card, /link: \/guides\/i-built-a-build-monitor-part-2/);
-  assert.match(partOne, /\/guides\/i-built-a-build-monitor-part-2/);
+  assert.match(card, /link: \/blog\/guides\/i-built-a-build-monitor-part-2/);
+  assert.match(partOne, /\/blog\/guides\/i-built-a-build-monitor-part-2/);
 
   const partTwo = readFileSync(
     new URL("../_posts/2026-11-30-i-built-a-build-monitor-part-2.markdown", import.meta.url),
     "utf8",
   );
-  assert.match(partTwo, /\/guides\/i-built-a-build-monitor\)/);
+  assert.match(partTwo, /\/blog\/guides\/i-built-a-build-monitor\)/);
   assert.match(partTwo, /8 August 2026/);
   assert.match(partTwo, /10 August 2026/);
   assert.match(partTwo, /29 November 2026/);
