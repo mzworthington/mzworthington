@@ -170,7 +170,7 @@ test("falls back cleanly when label, site, or status_label are omitted", () => {
     [
       {
         title: "thameslink-ticker",
-        detail: "mzworthington/thameslink-ticker",
+        detail: "",
         statusLabel: "Unknown",
         siteHref: "",
       },
@@ -240,6 +240,40 @@ test("the hostname link opens the site and the row opens the monitor", async () 
       href: "https://archlens.dev",
     },
   ]);
+});
+
+test("omits the detail element when site is not set", async () => {
+  const fetchStatus = () =>
+    Promise.resolve({
+      ok: true,
+      json: async () => ({
+        status: "PASS",
+        last_checked_at: 1,
+        repos: [
+          {
+            repo: "mzworthington/edge-dns",
+            label: "Edge DNS",
+            status: "PASS",
+            status_label: "Passing",
+          },
+        ],
+      }),
+    });
+  const { root } = statusPage();
+  bindBuildStatus(root.ownerDocument, fetchStatus);
+  root.dispatch("click", plainClick());
+  for (let i = 0; i < 8; i += 1) await Promise.resolve();
+
+  const panel = root.parentElement.children.find((node) => node.id === "build-status-panel");
+  const details = [];
+  (function walk(node) {
+    if (node.className && node.className.includes("build-status-panel__detail")) {
+      details.push(node.textContent);
+    }
+    for (const child of node.children) walk(child);
+  })(panel);
+
+  assert.deepEqual(details, []);
 });
 
 test("the monitor is requested when the panel opens", async () => {

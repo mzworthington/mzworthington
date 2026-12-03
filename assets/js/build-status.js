@@ -44,7 +44,7 @@ export function presentStatus(data, nowSeconds) {
     var site = typeof repo.site === "string" ? repo.site.trim() : "";
     return {
       title: repo.label || repoName(key),
-      detail: site || key,
+      detail: site,
       state: repoState,
       statusLabel: repo.status_label || "Unknown",
       href: monitorHref(key),
@@ -107,7 +107,7 @@ function renderPanel(panel, view) {
       var site = el(doc, "a", "build-status-panel__detail", row.detail);
       site.href = row.siteHref;
       shell.append(site);
-    } else {
+    } else if (row.detail) {
       copy.append(el(doc, "span", "build-status-panel__detail", row.detail));
     }
     var item = el(doc, "li");
