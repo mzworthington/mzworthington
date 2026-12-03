@@ -61,7 +61,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/og-default.png
+      image: /assets/og-folio.png
 sass:
     sass_dir: _sass
     style: compact 
