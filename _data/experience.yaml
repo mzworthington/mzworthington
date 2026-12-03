@@ -198,6 +198,7 @@
   # - name: Bid teams 
 
 - name: Ormsby Street
+  earlier: true
   summary: Built cloud data processing pipelines on Azure, .NET, and Java, and led the technical spin-out of CreditHQ and CreditFocus from Barclays.
   link: https://www.ormsbystreet.com/
   start: 2016-03
