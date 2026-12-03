@@ -299,17 +299,30 @@
 
 - name: AEI Media
   earlier: true
-  summary: Architected digital media, streaming, download store, and B2B community platforms across AEI Media's flagship electronic music brands, including Drum&BassArena and UKF.
+  summary: Architected digital media, streaming, and community platforms across AEI Media's flagship electronic music brands.
   location: London (UK)
   start: 2012-01
   end: 2013-06
   link: https://aei.co.uk/
-  role: Principal Developer & Lead Developer (Drum&BassArena)
+  role: Principal Developer
   domain: Music, streaming, events & e-commerce
   description: |
     Principal developer for AEI Media, the holding company behind Drum&BassArena, UKF, and a portfolio of bass music brands spanning streaming, events, news, labels, publishing, and distribution.
     Led technical delivery across multiple revenue streams, from live video and download stores to label portals and distributor reporting, serving one of electronic music's most engaged global communities.
-    Lead developer for Drum&BassArena, unifying news, events, live video streaming, a high-quality download store, and B2B portals for distributors and labels on a .NET and Lucene stack.
+    Lead developer at drum&bassArena, a multichannel bass music brand reaching tens of millions of fans worldwide.
+
+- name: Drum&BassArena
+  earlier: true
+  summary: Built and maintained news, events, live video, a download store, and B2B portals for distributors and labels.
+  location: London (UK)
+  start: 2012-01
+  end: 2013-06
+  link: https://breakbeat.co.uk/
+  role: Lead developer
+  domain: Music & e-commerce
+  description: | 
+    Lead developer for Drum&BassArena, the pioneering online drum & bass community founded in 1996, now part of AEI Music's portfolio of brands reaching over 100 million electronic music fans.
+    Built and maintained services spanning news, events, blogs, live video streaming, a high-quality download store, and B2B portals for distributors and labels, unifying content, commerce, and community on a .NET and Lucene stack.
   tech:
     - C#
     - .Net
