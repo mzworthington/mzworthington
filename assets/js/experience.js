@@ -16,9 +16,24 @@ if (typeof document !== "undefined") {
   }
 
   function getJobSections() {
-    return Array.from(experience.querySelectorAll(":scope > section > section[id^='experience-']")).filter(function (section) {
-      return !section.hidden;
+    return Array.from(experience.querySelectorAll(":scope > section section[id^='experience-']")).filter(function (section) {
+      if (section.hidden) return false;
+      var earlier = section.closest(".earlier-career");
+      if (earlier && !earlier.open) return false;
+      return true;
     });
+  }
+
+  function syncEarlierCareerTimeline() {
+    var earlier = experience.querySelector(".earlier-career");
+    var isOpen = Boolean(earlier && earlier.open);
+    experience.querySelectorAll(":scope > nav > ul > li[data-earlier-timeline]").forEach(function (item) {
+      item.hidden = !isOpen;
+    });
+    var toggle = experience.querySelector(":scope > nav .timeline-earlier-toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    }
   }
 
   function getTargetFromHash() {
@@ -269,6 +284,11 @@ if (typeof document !== "undefined") {
     }
 
     if (target.matches("section[id^='experience-']")) {
+      var earlier = target.closest(".earlier-career");
+      if (earlier && !earlier.open) {
+        earlier.open = true;
+        syncEarlierCareerTimeline();
+      }
       markActive("#" + target.id);
       scrollNavTimelineToActive(experience.querySelector(":scope > nav"));
       if (shouldScroll) scrollToJobSection(target);
@@ -341,11 +361,32 @@ if (typeof document !== "undefined") {
     });
   }
 
+  function bindEarlierCareerToggle() {
+    var earlier = experience.querySelector(".earlier-career");
+    if (!earlier) return;
+
+    earlier.addEventListener("toggle", function () {
+      syncEarlierCareerTimeline();
+      scheduleStickyNavOffsetUpdate();
+      window.requestAnimationFrame(updateActiveFromScroll);
+    });
+
+    var timelineToggle = experience.querySelector(":scope > nav .timeline-earlier-toggle");
+    if (timelineToggle) {
+      timelineToggle.addEventListener("click", function () {
+        earlier.open = !earlier.open;
+        syncEarlierCareerTimeline();
+      });
+    }
+  }
+
   bindEmploymentNav();
+  bindEarlierCareerToggle();
   experience.querySelectorAll(".projects-panel").forEach(bindProjectNav);
   experience.querySelectorAll("section[id^='experience-'] > details").forEach(bindDetailsToggle);
 
   resetProjectDetails();
+  syncEarlierCareerTimeline();
   updateStickyNavOffsets();
   syncFromHash({ scroll: Boolean(window.location.hash) });
   window.addEventListener("hashchange", function () {

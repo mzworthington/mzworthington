@@ -826,6 +826,17 @@
       font-weight: 600;
     }
 
+    .post-age-notice {
+      margin: 1rem 0 0;
+      padding: 0.65rem 0.9rem;
+      border-left: 3px solid var(--border-color-01);
+      background-color: var(--background-color-light);
+      color: var(--text-muted);
+      font-family: $base-font-family;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
     article>section>p:first-of-type {
       margin-top: 0;
       color: var(--site-title-color);

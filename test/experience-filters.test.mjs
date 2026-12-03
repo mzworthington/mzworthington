@@ -20,3 +20,27 @@ test("experience projects stay on the page", () => {
   assert.match(template, /job\.projects/);
   assert.doesNotMatch(template, /<details class="print-only"/);
 });
+
+test("earlier career roles are collapsed out of the primary timeline", () => {
+  assert.match(jobs, /^ {2}earlier: true/m);
+  assert.match(template, /\{%\s*unless job\.earlier\s*%\}/);
+  assert.match(template, /<details class="earlier-career">/);
+  assert.doesNotMatch(template, /<details class="earlier-career" open>/);
+});
+
+test("earlier career roles expand into the timeline with full details and tech", () => {
+  assert.match(template, /<li data-earlier-timeline hidden>/);
+  assert.match(template, /class="timeline-earlier-toggle"/);
+  assert.match(template, /<div class="earlier-career__items">/);
+  assert.match(script, /function syncEarlierCareerTimeline\(/);
+  assert.match(script, /function bindEarlierCareerToggle\(/);
+  assert.match(script, /timeline-earlier-toggle/);
+});
+
+test("experience heading sits above both the timeline and employment history", () => {
+  const scss = readFileSync(new URL("../_sass/_experience.scss", import.meta.url), "utf8");
+  assert.match(scss, />h2\s*\{\s*grid-column:\s*1\s*\/\s*-1;\s*grid-row:\s*1;\s*\}/);
+  assert.match(scss, />nav\s*\{\s*grid-column:\s*1;\s*grid-row:\s*2;/);
+  assert.match(scss, />section\s*\{\s*grid-column:\s*2;\s*grid-row:\s*2;/);
+  assert.match(scss, /&\[hidden\]\s*\{\s*display:\s*none;\s*\}/);
+});

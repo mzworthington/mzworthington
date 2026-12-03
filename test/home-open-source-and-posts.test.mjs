@@ -58,7 +58,7 @@ test("blog intro is defined once in _config.yml and reused on both blog and home
 
   assert.match(
     config,
-    /blog:\s*\n\s+intro:[\s\S]*Notes on engineering leadership, software architecture and the tools I build[\s\S]*physical hardware\./,
+    /blog:\s*\n\s+intro:[\s\S]*Notes on engineering leadership, AI engineering, coding agents, and software[\s\S]*physical hardware\./,
   );
   assert.match(blogLayout, /site\.blog\.intro/);
   assert.match(latestPosts, /site\.blog\.intro/);

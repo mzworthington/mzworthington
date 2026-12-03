@@ -8,7 +8,7 @@ tags:
     - Architecture as Code
     - Developer Tools
     - Coding Agents
-image: /assets/2026-11-30-why-i-built-archlens/canvas.jpg
+image: /assets/2026-11-21-making-software-architecture-a-living-picture/canvas.jpg
 code: https://github.com/mzworthington/archlens
 demo: https://archlens.dev
 tech:
@@ -26,7 +26,7 @@ I built ArchLens to close that gap between what we think our systems look like a
 
 <!--more-->
 
-[![ArchLens golden journey: scanning a repo and exploring the living map](/assets/2026-11-30-why-i-built-archlens/golden-journey.gif)](/assets/2026-11-30-why-i-built-archlens/golden-journey.gif)
+[![ArchLens golden journey: scanning a repo and exploring the living map](/assets/2026-11-21-making-software-architecture-a-living-picture/golden-journey.gif)](/assets/2026-11-21-making-software-architecture-a-living-picture/golden-journey.gif)
 
 ---
 
@@ -152,7 +152,7 @@ timeline
 ### Wave 1: The CLI, Core Canvas, and Analytical Lenses (July 2026)
 July was about proving the core loop: scan a local repository, generate a `BlueprintSpec`, and render an interactive map in the browser. Tree-sitter parsing, the C4 canvas, ChaosLens fault simulation, and AdviceLens recommendations all landed that month, along with a GitHub Pages deploy so others could try the canvas without installing anything.
 
-[![ArchLens CLI prompting through a local repository scan](/assets/2026-11-30-why-i-built-archlens/cli.gif)](/assets/2026-11-30-why-i-built-archlens/cli.gif)
+[![ArchLens CLI prompting through a local repository scan](/assets/2026-11-21-making-software-architecture-a-living-picture/cli.gif)](/assets/2026-11-21-making-software-architecture-a-living-picture/cli.gif)
 
 Early on, one-way generation proved insufficient. If you generated a diagram from code, tweaked layout groupings or added architectural context, and then re-scanned after a few commits, your manual context would either be overwritten or fall out of sync. A major chunk of early engineering went into bidirectional blueprint synchronisation, ensuring structural updates from the codebase merged cleanly with curated architectural metadata.
 
@@ -164,7 +164,7 @@ Once the core engine worked, the next friction was sharing the map with other en
 * **Zero-install ZIP scanning and TraceLens in the browser:** Asking a colleague to install a CLI before they can look at a repository creates unnecessary friction. Compiling the parser pipeline for the browser meant anyone could drop in a ZIP archive and inspect structure, complexity, and git churn without local setup.
 * **Live multiplayer rooms:** Architecture reviews usually happen with one person sharing their screen. Multiplayer rooms brought live cursors and collaborative comments onto the canvas so engineers could inspect nodes together in real time.
 
-[![Live multiplayer cursors on the ArchLens canvas during a review](/assets/2026-11-30-why-i-built-archlens/collab-cursors.jpg)](/assets/2026-11-30-why-i-built-archlens/collab-cursors.jpg)
+[![Live multiplayer cursors on the ArchLens canvas during a review](/assets/2026-11-21-making-software-architecture-a-living-picture/collab-cursors.jpg)](/assets/2026-11-21-making-software-architecture-a-living-picture/collab-cursors.jpg)
 
 ### Wave 3: Nested Zooms, Docs Discipline, and Editor Fit (October to November 2026)
 The next wave hardened the docs surface, then shipped the day-to-day capabilities teams actually needed:

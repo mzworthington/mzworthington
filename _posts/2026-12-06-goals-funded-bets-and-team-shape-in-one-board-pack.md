@@ -8,7 +8,7 @@ tags:
     - Product Strategy
     - Team Topologies
     - Governance
-image: /assets/2026-12-06-goals-funded-bets-and-team-shape/steering-overview.png
+image: /assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/steering-overview.png
 code: https://github.com/mzworthington/steerco
 demo: https://steerco.mzworthington.co.uk
 tech:
@@ -31,7 +31,7 @@ I built **SteerCo** ([steerco.mzworthington.co.uk](https://steerco.mzworthington
 
 <!--more-->
 
-[![SteerCo steering overview for Northwind Q3: funded bets in a value stack with on-track, at-risk and stop statuses](/assets/2026-12-06-goals-funded-bets-and-team-shape/steering-overview.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape/steering-overview.png)
+[![SteerCo steering overview for Northwind Q3: funded bets in a value stack with on-track, at-risk and stop statuses](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/steering-overview.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/steering-overview.png)
 
 ---
 
@@ -67,7 +67,7 @@ SteerCo is not another system of record. It does not track tasks, sprints or ind
 
 Open the workspace, start from the sample, and you are in a steering period with no account required. Everything stays on the device until you choose to connect systems.
 
-[![SteerCo workspace home: open folder, create a file, or start from the Northwind sample](/assets/2026-12-06-goals-funded-bets-and-team-shape/workspace-home.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape/workspace-home.png)
+[![SteerCo workspace home: open folder, create a file, or start from the Northwind sample](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/workspace-home.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/workspace-home.png)
 
 ---
 
@@ -89,7 +89,7 @@ Strategy fails when it ignores organisational topology. **How work is organised*
 
 You can filter by domain, scrub an as-of date, and record a planned capacity or interaction change without rewriting today's picture. When several funded bets lean on the same platform team, the contention is visible before delivery stalls.
 
-[![SteerCo organisation view: topology intent, as-of date and planned shape change for capacity](/assets/2026-12-06-goals-funded-bets-and-team-shape/organisation.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape/organisation.png)
+[![SteerCo organisation view: topology intent, as-of date and planned shape change for capacity](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/organisation.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/organisation.png)
 
 ---
 
@@ -99,7 +99,7 @@ Every funded bet is a hypothesis until measured. **Evidence** keeps what you act
 
 Instead of burying metrics in analytics links nobody opens during a review, the numbers sit with funding status. In the sample, promise hit rate and shared-service wait time sit next to the bets they affect, so a stop recommendation is not a vibe.
 
-[![SteerCo evidence view: measured outcomes attached to goals and bets](/assets/2026-12-06-goals-funded-bets-and-team-shape/evidence.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape/evidence.png)
+[![SteerCo evidence view: measured outcomes attached to goals and bets](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/evidence.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/evidence.png)
 
 ---
 
@@ -109,7 +109,7 @@ Steering meetings only matter if they change allocation. **Decision notes** capt
 
 Each note links to a bet, records why, and points at what you measured. Six months later a new leader can see why loyalty ledger unification was stopped without relying on hearsay.
 
-[![SteerCo decision note recommending stop for Loyalty ledger unification with rationale and measures](/assets/2026-12-06-goals-funded-bets-and-team-shape/decision-notes.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape/decision-notes.png)
+[![SteerCo decision note recommending stop for Loyalty ledger unification with rationale and measures](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/decision-notes.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/decision-notes.png)
 
 ---
 
@@ -119,7 +119,7 @@ Executives rarely want another dashboard to learn. **Export** builds a board-rea
 
 Pick the sections, download the pack, and everyone reads the same investment contract instead of three conflicting decks.
 
-[![SteerCo export: board pack section picker and live PDF preview for Northwind Q3](/assets/2026-12-06-goals-funded-bets-and-team-shape/board-pack-export.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape/board-pack-export.png)
+[![SteerCo export: board pack section picker and live PDF preview for Northwind Q3](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/board-pack-export.png)](/assets/2026-12-06-goals-funded-bets-and-team-shape-in-one-board-pack/board-pack-export.png)
 
 ---
 

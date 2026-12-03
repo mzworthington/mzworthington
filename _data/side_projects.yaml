@@ -1,9 +1,9 @@
 intro: |
-  I build alongside the teams I lead, focused on the same problems I prioritise as an engineering leader: architecture clarity, developer experience, delivery standards and operational visibility. Beyond software I share my hardware tinkering.
+  I build alongside the teams I lead, focused on the same problems I prioritise as an engineering leader: architecture intelligence, coding-agent guardrails, developer experience, delivery standards and operational visibility. Beyond software I share my hardware tinkering.
 groups:
   - title: ArchLens
     description: |
-      Architecture as code. Generate a BlueprintSpec from application code and IaC, in the browser, from the CLI, or in your pipeline. TraceLens identifies risk signals from the code and its history. In Canvas, draw on that architecture with your peers, or start from a blank board. ChaosLens simulates failures on that map.
+      Architecture intelligence as code. Generate a live, machine-readable BlueprintSpec from application code and IaC—for both engineers and coding agents—in the browser, from the CLI, or in your pipeline. TraceLens identifies risk signals from the code and its history. In Canvas, draw on that architecture with your peers, or start from a blank board. ChaosLens simulates failures on that map.
     link: https://archlens.dev
     logo: /assets/projects/archlens.svg
     article:

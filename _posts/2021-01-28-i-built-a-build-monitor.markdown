@@ -107,7 +107,7 @@ And made sure it runs on my machine...
 
 [![fail](/assets/2021-01-28-i-built-a-build-monitor/fail.webp)](/assets/2021-01-28-i-built-a-build-monitor/fail.webp)
 
-Unsurprisingly my mac is not compatible with a GPIO board. I decided on a quick and easy workaround. When I'm running locally I will use a stub of the library and when I'm running with the optimized flag I will use the GPIO library. This should give me the flexibility I want and allow me to cotinue building the app on my laptop.
+Unsurprisingly my mac is not compatible with a GPIO board. I decided on a quick and easy workaround. When I'm running locally I will use a stub of the library and when I'm running with the optimized flag I will use the GPIO library. This should give me the flexibility I want and allow me to continue building the app on my laptop.
 
 [![mock](/assets/2021-01-28-i-built-a-build-monitor/mock.webp)](/assets/2021-01-28-i-built-a-build-monitor/mock.webp)
 
@@ -115,7 +115,7 @@ I then started on the integrations. I wanted to monitor my CircleCI and GitHub A
 
 [![integration](/assets/2021-01-28-i-built-a-build-monitor/gha-integration.webp)](/assets/2021-01-28-i-built-a-build-monitor/gha-integration.webp)
 
-I have many pipelines running over many servers. I want to aggregate these results. I also wanted to get my results as quickly as possible. Using asynctio I would fire off all the requests for the configured pipelines in 1 go. I would also set an is_running flag, allowing me to light up an LED on the monitor. I could then aggregate the results, using this aggregate to display the status of all my builds.  
+I have many pipelines running over many servers. I want to aggregate these results. I also wanted to get my results as quickly as possible. Using asyncio I would fire off all the requests for the configured pipelines in 1 go. I would also set an is_running flag, allowing me to light up an LED on the monitor. I could then aggregate the results, using this aggregate to display the status of all my builds.  
 
 [![aggregate](/assets/2021-01-28-i-built-a-build-monitor/aggregate.webp)](/assets/2021-01-28-i-built-a-build-monitor/aggregate.webp)
 

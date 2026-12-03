@@ -3,6 +3,7 @@
   <nav aria-label="Employment timeline">
       <ul>
         {% for job in site.data.experience %}
+        {% unless job.earlier %}
         {% assign slug = job.slug | default: job.name | slugify %}
         <li>
           <a href="#experience-{{ slug }}">
@@ -21,12 +22,38 @@
             {{ job.name }}
           </a>
         </li>
+        {% endunless %}
+        {% endfor %}
+        {% assign earlier_jobs = site.data.experience | where: "earlier", true %}
+        {% if earlier_jobs.size > 0 %}
+        <li data-earlier-timeline-toggle>
+          <button type="button" class="timeline-earlier-toggle" aria-expanded="false">
+            <time>2006–2016</time>
+            <span>Earlier career ({{ earlier_jobs.size }})</span>
+          </button>
+        </li>
+        {% endif %}
+        {% for job in site.data.experience %}
+        {% if job.earlier %}
+        {% assign slug = job.slug | default: job.name | slugify %}
+        <li data-earlier-timeline hidden>
+          <a href="#experience-{{ slug }}">
+            {% if job.start %}
+            <time datetime="{{ job.start }}/{{ job.end }}">
+              {{ job.start | slice: 0, 4 }}–{{ job.end | slice: 0, 4 }}
+            </time>
+            {% endif %}
+            {{ job.name }}
+          </a>
+        </li>
+        {% endif %}
         {% endfor %}
       </ul>
     </nav>
 
     <section aria-label="Employment history">
       {% for job in site.data.experience %}
+      {% unless job.earlier %}
       {% assign slug = job.slug | default: job.name | slugify %}
       <section id="experience-{{ slug }}" aria-labelledby="experience-{{ slug }}-heading" tabindex="-1"{% if job.current %} data-expand-projects{% endif %}>
         <header>
@@ -134,7 +161,62 @@
         </aside>
         {% endif %}
       </section>
+      {% endunless %}
       {% endfor %}
+
+      {% assign earlier_jobs = site.data.experience | where: "earlier", true %}
+      {% if earlier_jobs.size > 0 %}
+      <details class="earlier-career">
+        <summary class="projects-toggle">
+          <span class="projects-toggle__chip">
+            <span class="projects-toggle__label">Earlier career (2006–2016)</span>
+            <span class="projects-toggle__count">{{ earlier_jobs.size }}</span>
+          </span>
+        </summary>
+        <div class="earlier-career__items">
+          {% for job in earlier_jobs %}
+          {% assign slug = job.slug | default: job.name | slugify %}
+          <section id="experience-{{ slug }}" aria-labelledby="experience-{{ slug }}-heading" tabindex="-1">
+            <header>
+              <h3 id="experience-{{ slug }}-heading">
+                {% if job.link %}
+                <a href="{{ job.link }}" rel="external">{{ job.name }}</a>
+                {% else %}
+                {{ job.name }}
+                {% endif %}
+              </h3>
+              <p>
+                {% if job.role %}<span>{{ job.role }}</span>{% endif %}
+                {% if job.start %}
+                ·
+                <time datetime="{{ job.start }}/{{ job.end }}">
+                  {% assign start_label = job.start | append: "-01" | date: "%b %Y" %}
+                  {{ start_label }}–{{ job.end | append: "-01" | date: "%b %Y" }}
+                </time>
+                {% endif %}
+              </p>
+            </header>
+            {% if job.summary and job.summary != blank %}
+            <p>{{ job.summary | strip }}</p>
+            {% endif %}
+            {% if job.description and job.description != blank %}
+            <div{% if job.summary and job.summary != blank %} class="print-only"{% endif %}>{{ job.description | markdownify }}</div>
+            {% endif %}
+            {% if job.tech and job.tech.size > 0 %}
+            <aside aria-label="Technologies used">
+              <h4>Tech</h4>
+              <ul>
+                {% for tech in job.tech %}
+                <li>{{ tech }}</li>
+                {% endfor %}
+              </ul>
+            </aside>
+            {% endif %}
+          </section>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
     </section>
 </section>
 <script type="module" src="{{ '/assets/js/experience.js' | relative_url }}"></script>

@@ -51,7 +51,8 @@ $nav-mist: var(--panel-mist, #{$background-color-light});
 }
 
 @mixin timeline-nav-links {
-  a {
+  a,
+  .timeline-earlier-toggle {
     display: flex;
     flex-direction: column;
     gap: 0.15em;
@@ -60,9 +61,12 @@ $nav-mist: var(--panel-mist, #{$background-color-light});
     border-radius: 0;
     background: transparent;
     color: $nav-ink;
+    font-family: inherit;
     font-size: $small-font-size;
     line-height: 1.3;
+    text-align: left;
     white-space: nowrap;
+    cursor: pointer;
 
     time {
       color: $nav-muted;
@@ -76,8 +80,23 @@ $nav-mist: var(--panel-mist, #{$background-color-light});
       content: none;
     }
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: $nav-accent;
+    }
+  }
+
+  .timeline-earlier-toggle {
+    color: $nav-accent;
+
+    >span::before {
+      content: "▸ ";
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    &[aria-expanded="true"]>span::before {
+      content: "▾ ";
     }
   }
 }
@@ -103,6 +122,10 @@ $nav-mist: var(--panel-mist, #{$background-color-light});
     flex: 0 0 auto;
     display: block;
     padding: 0 1.25em calc(#{$timeline-track-inset} + #{$timeline-dot-size} + 0.25em) 0;
+
+    &[hidden] {
+      display: none;
+    }
 
     &::before {
       content: "";
@@ -306,7 +329,8 @@ section#experience {
   }
 
   >section {
-    >section {
+    >section,
+    .earlier-career__items>section {
       scroll-margin-top: 2.5rem;
       margin-bottom: $spacing-unit * 1.5;
       padding-bottom: $spacing-unit;
@@ -516,7 +540,8 @@ section#experience {
       @include mobile-sticky-timeline-nav-bar($nav-mist);
     }
 
-    >section>section {
+    >section>section,
+    >section .earlier-career__items>section {
       scroll-margin-top: var(--employment-sticky-nav-height, #{$mobile-sticky-nav-height});
     }
 
@@ -566,6 +591,23 @@ section#experience {
       line-height: 1.5;
     }
   }
+  .earlier-career {
+    margin-top: $spacing-unit;
+    padding-top: math.div($spacing-unit, 2);
+    border-top: 1px solid $nav-line;
+
+    >summary {
+      @include projects-toggle;
+    }
+
+    &[open]>summary .projects-toggle__chip::before {
+      transform: rotate(90deg);
+    }
+
+    &__items {
+      margin: math.div($spacing-unit, 2) 0 0;
+    }
+  }
 }
 
 @media screen and (min-width: $broadsheet-desktop) {
@@ -587,9 +629,14 @@ section#experience {
     column-gap: $timeline-gap;
     width: 100%;
 
+    >h2 {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
     >nav {
       grid-column: 1;
-      grid-row: 1;
+      grid-row: 2;
       margin-bottom: 0;
       overflow: visible;
       @include sticky-timeline-nav(1.5em, 10);
@@ -649,7 +696,7 @@ section#experience {
 
     >section {
       grid-column: 2;
-      grid-row: 1;
+      grid-row: 2;
       min-width: 0;
     }
   }

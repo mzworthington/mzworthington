@@ -8,7 +8,7 @@ tags:
     - Developer Experience
     - CI/CD
     - Path to Production
-image: /assets/2026-11-30-why-i-built-waykit/rings.svg
+image: /assets/2026-11-29-giving-coding-agents-a-release-bar/rings.svg
 code: https://github.com/mzworthington/waykit
 demo: https://waykit.dev
 tech:
@@ -36,7 +36,7 @@ I built **Waykit** ([waykit.dev](https://waykit.dev)) so coding agents ship unde
 
 ## From Shipping ArchLens to Extracting the Harness
 
-Waykit did not start as an abstract framework. It grew out of building [ArchLens](/blog/guides/why-i-built-archlens), my local-first architecture intelligence platform.
+Waykit did not start as an abstract framework. It grew out of building [ArchLens](/blog/open-source/making-software-architecture-a-living-picture), my local-first architecture intelligence platform.
 
 When I began writing ArchLens, I wanted to test what it actually takes to build complex software alongside coding agents. ArchLens involves multi-language Tree-sitter AST parsing, bidirectional YAML-to-canvas state synchronisation, graph layout algorithms, and real-time multiplayer rooms. On a codebase like that, ad-hoc prompting collapses immediately. If an agent hallucinates a schema property or subtly alters coordinate transformations during a refactor, the canvas breaks.
 
@@ -118,7 +118,7 @@ Most agent harnesses focus exclusively on the inner loop of generating code and 
 
 Waykit models software delivery as **four concentric rings** (see the [feature lifecycle](https://waykit.dev/docs/lifecycle/)): outer rings govern standards, memory, and telemetry; inner rings drive discovery and execution.
 
-![Waykit four concentric rings: Waykit, Signals, Plan, and Build](/assets/2026-11-30-why-i-built-waykit/rings.svg)
+![Waykit four concentric rings: Waykit, Signals, Plan, and Build](/assets/2026-11-29-giving-coding-agents-a-release-bar/rings.svg)
 
 1. **Waykit:** Versioned skills, SOPs, architectural principles, and release bars shared across the fleet.
 2. **Signals:** CI, RUM, Lighthouse, SonarQube, and PostHog feed structured Linear tickets instead of rotting in dashboards.

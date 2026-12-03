@@ -26,7 +26,7 @@ Over the course of a couple of weeks I interviewed around ~20 people and synthes
 - Impossible to contribute with so much unfamiliar terminology and ceremonies.
 - Difficult to identify good practice from dubious practice.
 - High pressure deliverables can impact learning experience.
-- Paring with tenured folk can be a daunting experience.
+- Pairing with tenured folk can be a daunting experience.
 
 I didn't set out to create a training course, but I did want to address these pain points. After lots of spit balling I ended on this course.
 
@@ -126,7 +126,7 @@ For the purposes of this section we will split the team into 2 camps- The traine
 
 #### Trainers
 
-Paring is a must, not just developers. Tech leads, BA’s, developers will all be pairing, all the time. 
+Pairing is a must, not just developers. Tech leads, BA’s, developers will all be pairing, all the time. 
 
 Picking the right project and planning effectively before inception is key to making this work. The majority of the day the team will all be pairing, the responsibilities of the tech lead will be shared between the team, exposing all members to all team activities.
 
@@ -149,7 +149,7 @@ During the pilot of this program we decided to use the follow:
 - Java 11
 - Postgres
 - Flyway
-- Lombock
+- Lombok
 - Gradle
 - REST API Design
 
@@ -236,7 +236,7 @@ Time for the real work to begin! You have a project, a tech stack, a sample code
 
 Week 1 will be intense, the sessions are packed and require all team members to be present, however do not rush the sessions, if the conversation is constructive and useful, then continue the session and plan for overflow sessions over the first week.
 
-During the pilot we missed key sessions and overrand on occasion, this was ok. As a team we acknowledged the importance of the sessions and found time to run them over the first week of delivery. The lean inception is a great tool, we tried to outsmart it by making shortcuts and it didn’t work, we made the mistake so hopefully you won’t have to.
+During the pilot we missed key sessions and overran on occasion, this was ok. As a team we acknowledged the importance of the sessions and found time to run them over the first week of delivery. The lean inception is a great tool, we tried to outsmart it by making shortcuts and it didn’t work, we made the mistake so hopefully you won’t have to.
 
 ### Lean inception
 
@@ -406,7 +406,7 @@ During the pilot we opened our showcase to everyone in the organisation. It was 
 
 Having weekly guest speakers is a great way to break up the week whilst seeding new ideas to the team.
 
-We experimented with speakers more and less than once a week, we received feedback that more than once a week did not leave enough time to code, and ad hoc meetings distubed the workflow of the team. We decided to have core coding hours (Meeting free time) and a KT session on Wednesdays.
+We experimented with speakers more and less than once a week, we received feedback that more than once a week did not leave enough time to code, and ad hoc meetings disturbed the workflow of the team. We decided to have core coding hours (Meeting free time) and a KT session on Wednesdays.
 
 During the pilot we managed to find speakers on a variety of topics:
 
@@ -421,4 +421,9 @@ During the pilot we managed to find speakers on a variety of topics:
 
 ### Stepping back
 
-At some point during the 9 weeks you will notice the team is running. Stories are flying through the board, QA is a quick and easy process, code quality is consistently high, TDD is apparent, and getting a story ready is seamless. This is the time to start stepping back.
+At some point during the 9 weeks you will notice the team is running. Stories are flying through the board, QA is a quick and easy process, code quality is consistently high, TDD is apparent and getting a story ready is seamless. This is the time to start stepping back.
+
+In practice, stepping back means removing yourself from the critical path. Stop picking up tickets, hold back in stand-up when someone asks a question and let the trainees run the showcases and retrospectives. Shift from pairing inside the squad to floating between pairs so they build the habit of unblocking themselves rather than waiting for a trainer to steer.
+
+You are still there as a safety net, not a crutch. If a pair spins on an environment issue for half a day, step in, unblock them and step back out again. By the end of the nine weeks the goal is a team that asks for help deliberately, owns its delivery rhythm and walks into a real project already knowing how to work together.
+

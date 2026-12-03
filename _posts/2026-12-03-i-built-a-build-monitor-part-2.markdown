@@ -1,23 +1,23 @@
 ---
 layout: post
 title: I built a build monitor, part 2
-date: 2026-11-07 09:00:00 +0000
+date: 2026-12-03 09:00:00 +0000
 category: guides
 tags:
-    - Observability
-    - Tech
-    - CI/CD
-    - Path to Production
-image: /assets/2026-11-30-i-built-a-build-monitor-part-2/web.png
+  - Observability
+  - Tech
+  - CI/CD
+  - Path to Production
+image: /assets/2026-12-03-i-built-a-build-monitor-part-2/web.png
 code: https://github.com/mzworthington/gpio-build-monitor
 demo: https://monitor.mzworthington.co.uk
 prior: /blog/guides/i-built-a-build-monitor
 tech:
-    - Cloudflare
-    - SwiftBar
-    - C++
-    - CodeQL
-    - SonarCloud
+  - Cloudflare
+  - SwiftBar
+  - C++
+  - CodeQL
+  - SonarCloud
 mermaid: true
 ---
 
@@ -29,11 +29,11 @@ The [photo frame](/blog/guides/i-built-a-build-monitor) is still in the office. 
 
 On 8 August 2026 I put the status on the web, at [monitor.mzworthington.co.uk](https://monitor.mzworthington.co.uk). The Pi reads that same snapshot. So does everything that came after it.
 
-[![The status page, with the roll-up and the repos it is watching](/assets/2026-11-30-i-built-a-build-monitor-part-2/web.png)](/assets/2026-11-30-i-built-a-build-monitor-part-2/web.png)
+[![The status page, with the roll-up and the repos it is watching](/assets/2026-12-03-i-built-a-build-monitor-part-2/web.png)](/assets/2026-12-03-i-built-a-build-monitor-part-2/web.png)
 
 I was using agents away from the desk, and a page I have to hunt for in a browser is the same dead end as the old build tab. I installed the site as a PWA so it lives on the home screen. On 10 August 2026 it started sending a notification when a build failed, and the day after that it sent another when the builds recovered.
 
-[![Android notification: Build monitor, All builds passing](/assets/2026-11-30-i-built-a-build-monitor-part-2/pixel-all-builds-passing.svg)](/assets/2026-11-30-i-built-a-build-monitor-part-2/pixel-all-builds-passing.svg)
+[![Android notification: Build monitor, All builds passing](/assets/2026-12-03-i-built-a-build-monitor-part-2/pixel-all-builds-passing.svg)](/assets/2026-12-03-i-built-a-build-monitor-part-2/pixel-all-builds-passing.svg)
 
 ## Findings next to the builds
 
@@ -94,7 +94,7 @@ flowchart TB
 
 I wanted a reason to write C++ again, and I wanted a glance that was not the photo frame and not a bright phone. CrossPoint, the firmware on the Xteink X3, is a C++ e-reader. On 9 September 2026 I started a build monitor for that device, and on 10 September it became an overlay on CrossPoint.
 
-[![The Xteink X3 showing the build monitor](/assets/2026-11-30-i-built-a-build-monitor-part-2/xteink-x3.jpg)](/assets/2026-11-30-i-built-a-build-monitor-part-2/xteink-x3.jpg)
+[![The Xteink X3 showing the build monitor](/assets/2026-12-03-i-built-a-build-monitor-part-2/xteink-x3.jpg)](/assets/2026-12-03-i-built-a-build-monitor-part-2/xteink-x3.jpg)
 
 The reader asks the website for a small snapshot and draws the list. The lights stay on the Pi. When I am out, the panel is enough to know whether I need to open a laptop.
 
@@ -102,7 +102,7 @@ The reader asks the website for a small snapshot and draws the list. The lights 
 
 On 3 September 2026 I added a menu bar plugin for the machine I use on personal work. [SwiftBar](https://github.com/swiftbar/SwiftBar) polls the public snapshot every half minute. The icon uses the same colours as the LEDs on the frame.
 
-[![The Mac menu bar, with a green check and the repo menu open](/assets/2026-11-30-i-built-a-build-monitor-part-2/menu-bar.png)](/assets/2026-11-30-i-built-a-build-monitor-part-2/menu-bar.png)
+[![The Mac menu bar, with a green check and the repo menu open](/assets/2026-12-03-i-built-a-build-monitor-part-2/menu-bar.png)](/assets/2026-12-03-i-built-a-build-monitor-part-2/menu-bar.png)
 
 Anything that needs me sits at the top of the menu. Each repo opens its workflows. The rest of the time it is a mark in the toolbar, which is as much room as a healthy build should take.
 

@@ -24,7 +24,7 @@ We wanted to be as visible as possible, and open for anyone interested to look a
 
 [The deck that went with the workshop can be found here](https://hackmd.io/@mzworthington/S16Ds3ycv#/){:target="_blank"  rel="noreferrer"} and there is a GitHub repo that will help spin up a single node instance and populate the search engine with some test data, written in C# & dotnet core.
 
-The goal of this post is to cover the basic architecture of Elastisearch, in future posts I'll dive into individual features (Like the search query DSL).
+The goal of this post is to cover the basic architecture of Elasticsearch, in future posts I'll dive into individual features (Like the search query DSL).
 
 The running example of the workshop is a fictitious university consisting of trainers and students. For the purpose of this example we have split the index in this way, however depending on your usage you may decide to have a single index of people. It's worth mapping out how you want your search engine to behave and change your data structure to match.
 
@@ -76,13 +76,13 @@ Well, we have a few that I think everyone starting up should be aware of, and so
   - With a heavy ingest load, it makes sense to use dedicated ingest nodes and to not include the ingest role from nodes that have the master or data roles.
 - Master nodes 
   - Are in charge of cluster-wide management and configuration actions such as adding and removing nodes 
-- Client nodes
-  - Forwards cluster requests to the master node and data-related requests to data nodes
+- Coordinating-only nodes
+  - Forwards cluster requests to the master node and data-related requests to data nodes (every node acts as a coordinating node by default)
 
 ### Other nodes
 
-- Tribe nodes 
-  - Act as a client node, performing read and write operations against all of the nodes in the cluster
+- Remote-eligible / cross-cluster search nodes
+  - Replaced the older tribe nodes (removed in Elasticsearch 7.0) for querying across multiple clusters
 - Machine learning nodes
   - Available under Elastic’s Basic Licence that enables machine learning tasks. 
 
@@ -219,12 +219,12 @@ We can now use the `people` index in the same way as our `trainer` and `student`
 
 Each shard is a single Lucene (Open source Core search library Written in Java) index. These are automatically managed by Elasticsearch. 
 We can configure primary and replica count, documents are then placed in random nodes across the cluster.
-Our indexes are split into 5 shards by default The rest should just work itself out
+By default (since Elasticsearch 7.0) each index has 1 primary shard and 1 replica shard, though you can configure both counts when creating the index.
 
 
 ### Replica shards
 
-Used when primary fails, they should never be on the same node as the primary shard. Shards give us an increase in search performance and resilence.
+Used when primary fails, they should never be on the same node as the primary shard. Shards give us an increase in search performance and resilience.
 
 [![shard](/assets/2020-11-25-getting-started-with-elasticsearch/shard.webp)](/assets/2020-11-25-getting-started-with-elasticsearch/shard.webp)
 
@@ -313,7 +313,7 @@ We have a few different ways to store data including
 
 #### What if my data is complex?
 
-Sometimes our data is much more complex than what the basic fields can accomodate for. We have a few different methods for storing more complex data structures. 
+Sometimes our data is much more complex than what the basic fields can accommodate. We have a few different methods for storing more complex data structures. 
 
 These methods all have a use, however they also all have drawbacks. It's important to think about what type would be best for your use case for each field. The cleaner your data is going in, the easier it will be to search later. When populating our search engine it helps to think about the value the engine will produce and how searches will be performed.
 
@@ -347,9 +347,13 @@ We can then setup a mapping for this object
 PUT trainer
 {
   "mappings": {
-    "properties": { 
-      "first": { "type": "text" },
-      "last":  { "type": "text" }
+    "properties": {
+      "name": {
+        "properties": {
+          "first": { "type": "text" },
+          "last":  { "type": "text" }
+        }
+      }
     }
   }
 }
@@ -372,7 +376,7 @@ We may want to store an array of objects. Our trainers have an array of lessons,
     { 
         "name": "Slightly dull workshop",
         "description": "Dolorem non voluptatem odio maiores minus. Amet nisi est recusandae veniam quasi maxime. Natus alias pariatur eos magni. Hic quo ipsa suscipit voluptas magni Pascal  nobis et rerum. " 
-    },
+    }
   ]
 }
 ```
@@ -382,12 +386,12 @@ By default these will then be flattened when stored like this
 ```json
 {
   "name": "Matthew",
-  "lessons.Name": [ "Super amazing session", "Slightly dull workshop" ],
-  "lessons.Description": [ "Dolorem non voluptatem odio maiores minus. Amet nisi est recusandae veniam quasi maxime. Natus alias pariatur eos magni. Hic quo ipsa suscipit voluptas magni Pascal  nobis et rerum. ", "Dolorem non voluptatem odio maiores minus. Amet nisi est recusandae veniam quasi maxime. Natus alias pariatur eos magni. Hic quo ipsa suscipit voluptas magni Pascal  nobis et rerum. "]
+  "lessons.name": [ "Super amazing session", "Slightly dull workshop" ],
+  "lessons.description": [ "Dolorem non voluptatem odio maiores minus. Amet nisi est recusandae veniam quasi maxime. Natus alias pariatur eos magni. Hic quo ipsa suscipit voluptas magni Pascal  nobis et rerum. ", "Dolorem non voluptatem odio maiores minus. Amet nisi est recusandae veniam quasi maxime. Natus alias pariatur eos magni. Hic quo ipsa suscipit voluptas magni Pascal  nobis et rerum. "]
 }
 ```
 
-As we can see we now have 2 arrays with a string in each, this might be totally fine for your purpose, but this also means that we no longer maintain the relationship between `Name` and `Description`. If we need to maintain that relationship we can update our index mappings, setting lessons to a nested type.
+As we can see we now have 2 arrays with a string in each, this might be totally fine for your purpose, but this also means that we no longer maintain the relationship between `name` and `description`. If we need to maintain that relationship we can update our index mappings, setting lessons to a nested type.
 
 ```curl
 PUT /trainer
@@ -460,7 +464,7 @@ PUT trainer
       "trainer_relations": {
         "type": "join",
         "relations": {
-          "trainer": "leadTrainer"
+          "leadTrainer": "trainer"
         }
       }
     }
@@ -473,11 +477,11 @@ Bob is the lead trainer (with the ID of 1) to Matthew.
 ```json
 {
   "name": "Bob",
-  "trainer_relations":{"name":"leadTrainer"}
+  "trainer_relations": { "name": "leadTrainer" }
 }
 {
   "name": "Matthew",
-  "trainer_relations":{"name":"trainer","parent":1}}
+  "trainer_relations": { "name": "trainer", "parent": 1 }
 }
 ```
 

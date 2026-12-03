@@ -9,7 +9,7 @@ tags:
   - Open source
   - Screen-free
   - Bedtime stories
-image: /assets/2026-10-03-building-a-story-box-for-romy/box.webp
+image: /assets/2026-10-24-building-a-story-box-for-romy/box.webp
 tech:
   - Raspberry Pi
   - Python
@@ -28,7 +28,7 @@ Bedtime still happens on the nights my wife and I are both working late. One of 
 
 <!--more-->
 
-[![The birch cube on the table, with the engraved lid and speaker grille](/assets/2026-10-03-building-a-story-box-for-romy/box.webp){:style="object-fit:contain;height:auto;max-height:none;min-height:0"}](/assets/2026-10-03-building-a-story-box-for-romy/box.webp)
+[![The birch cube on the table, with the engraved lid and speaker grille](/assets/2026-10-24-building-a-story-box-for-romy/box.webp){:style="object-fit:contain;height:auto;max-height:none;min-height:0"}](/assets/2026-10-24-building-a-story-box-for-romy/box.webp)
 
 ## What it had to be
 
@@ -58,13 +58,13 @@ flowchart LR
   again --> resume["One more tap carries on from the same place"]
 ```
 
-[![Lifting the figure off the pad](/assets/2026-10-03-building-a-story-box-for-romy/toy.webp){:style="max-height:500px"}](/assets/2026-10-03-building-a-story-box-for-romy/toy.webp)
+[![Lifting the figure off the pad](/assets/2026-10-24-building-a-story-box-for-romy/toy.webp){:style="max-height:500px"}](/assets/2026-10-24-building-a-story-box-for-romy/toy.webp)
 
 A book works the same way. The tag is on the book. She taps the book on the box and hears one of us reading it.
 
 The box has a charge port and a single button, and that button wakes the device and puts it to sleep with a welcome and goodbye chime. Loudness is ours to set from the dashboard.
 
-[![The power button and the USB-C port](/assets/2026-10-03-building-a-story-box-for-romy/side-button-and-usb-c.webp){:style="max-height:500px"}](/assets/2026-10-03-building-a-story-box-for-romy/side-button-and-usb-c.webp)
+[![The power button and the USB-C port](/assets/2026-10-24-building-a-story-box-for-romy/side-button-and-usb-c.webp){:style="max-height:500px"}](/assets/2026-10-24-building-a-story-box-for-romy/side-button-and-usb-c.webp)
 
 ## What went in the box
 
@@ -93,7 +93,7 @@ The box came together on the bench before it was a thing she could put a toy on.
 
 Most of the player was written before that wiring existed. On a laptop the same software pretends to be the box: fake reader, fake buttons, real library. I could paste a tag ID, check that a story starts, stops and remembers its place, and only then move those rules onto the Pi.
 
-[![The laptop stand-in](/assets/2026-10-03-building-a-story-box-for-romy/harness.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/harness.webp)
+[![The laptop stand-in](/assets/2026-10-24-building-a-story-box-for-romy/harness.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/harness.webp)
 
 ## The wooden cube
 
@@ -103,11 +103,11 @@ A shelf halfway up those dowels lifts the Pi toward the reader under the lid. Th
 
 [Cutting Edge CNC](https://cuttingedgecnc.co.uk/) laser-cut the birch. They turned the job around quickly and were straightforward to work with.
 
-[![The birch cube, with the speaker grille and the engraved lid](/assets/2026-10-03-building-a-story-box-for-romy/enclosure-three-quarter.webp){:style="max-height:500px"}](/assets/2026-10-03-building-a-story-box-for-romy/enclosure-three-quarter.webp)
+[![The birch cube, with the speaker grille and the engraved lid](/assets/2026-10-24-building-a-story-box-for-romy/enclosure-three-quarter.webp){:style="max-height:500px"}](/assets/2026-10-24-building-a-story-box-for-romy/enclosure-three-quarter.webp)
 
-[![The lid engraving](/assets/2026-10-03-building-a-story-box-for-romy/lid-logo-closeup.webp){:style="max-height:500px"}](/assets/2026-10-03-building-a-story-box-for-romy/lid-logo-closeup.webp)
+[![The lid engraving](/assets/2026-10-24-building-a-story-box-for-romy/lid-logo-closeup.webp){:style="max-height:500px"}](/assets/2026-10-24-building-a-story-box-for-romy/lid-logo-closeup.webp)
 
-![The 3 mm sheet](/assets/2026-10-03-building-a-story-box-for-romy/sheet.png)
+![The 3 mm sheet](/assets/2026-10-24-building-a-story-box-for-romy/sheet.png)
 
 The cut file, the shop letter and these renders are in the repo: [fabrication](https://github.com/mzworthington/RoMini/blob/main/docs/fabrication.md).
 
@@ -121,19 +121,19 @@ The same pages are on the public demo at [romini.party](https://romini.party). W
 
 The live player is the one I open when I want to know if she is mid-story: which figure, how far through, and the volume cap. The cap is the point. Bedtime should not be able to creep up to the speaker's idea of loud.
 
-[![What is playing](/assets/2026-10-03-building-a-story-box-for-romy/player.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/player.webp)
+[![What is playing](/assets/2026-10-24-building-a-story-box-for-romy/player.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/player.webp)
 
 ### Figures and tags
 
 The Figures and tags page lets me register a tag, give it a picture and point it at a story.
 
-[![Figures and their stories](/assets/2026-10-03-building-a-story-box-for-romy/figures.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/figures.webp)
+[![Figures and their stories](/assets/2026-10-24-building-a-story-box-for-romy/figures.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/figures.webp)
 
 ### The library
 
 The library is a folder with a form in front of it. Drop in an MP3, give it a title, point it at a figure. Unassigned files sit there until they have a toy. I can play a track back on the laptop before it is hers.
 
-[![The library](/assets/2026-10-03-building-a-story-box-for-romy/library.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/library.webp)
+[![The library](/assets/2026-10-24-building-a-story-box-for-romy/library.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/library.webp)
 
 ### The system page
 
@@ -141,7 +141,7 @@ Volume lives on the system page, next to whether a figure is on the plate. The k
 
 From the same page I can push an over-the-air update, reboot the box, switch play mode between presence and tap, or raise the volume cap.
 
-[![Volume and the box](/assets/2026-10-03-building-a-story-box-for-romy/settings.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/settings.webp)
+[![Volume and the box](/assets/2026-10-24-building-a-story-box-for-romy/settings.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/settings.webp)
 
 ## A story about today
 
@@ -149,7 +149,7 @@ Recording ourselves is the book. Put the tag in the cover, read it once, and she
 
 We start with the people in her life. Each one is a name and a bit of background: who they are to her, how they behave, what she would recognise. Romy is in that list on purpose. So are we. So is anyone else who keeps turning up, toys included. Those notes stay on the box. The next story should not have to be told who lives in the house, or what is around her.
 
-[![Characters we reuse](/assets/2026-10-03-building-a-story-box-for-romy/characters.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/characters.webp)
+[![Characters we reuse](/assets/2026-10-24-building-a-story-box-for-romy/characters.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/characters.webp)
 
 The brief for one story is small. We tick who is in it. We write an outline, a few lines on what has to happen. We set how long it should be. That is the whole ask. Gemini writes the script from those notes and from the characters we have already described.
 
@@ -168,7 +168,7 @@ When the words are the ones we want, we send that script to ElevenLabs and pick 
 
 Making that story uses the network only when we ask: once for Gemini to draft, once for ElevenLabs to read.
 
-[![Notes, the script and the voice](/assets/2026-10-03-building-a-story-box-for-romy/stories.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/stories.webp)
+[![Notes, the script and the voice](/assets/2026-10-24-building-a-story-box-for-romy/stories.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/stories.webp)
 
 ## If you want the build
 
@@ -176,4 +176,4 @@ The code is [on GitHub](https://github.com/mzworthington/RoMini). Start with the
 
 She taps a thing she already loves on a wooden box, and she gets a story. Sometimes that is one of us, recorded. Sometimes it was written that afternoon, about her and the people around her, and a voice that is neither of ours reads it to her.
 
-[![A walk through the parent pages](/assets/2026-10-03-building-a-story-box-for-romy/dashboard-tour.gif){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-03-building-a-story-box-for-romy/dashboard-tour.gif)
+[![A walk through the parent pages](/assets/2026-10-24-building-a-story-box-for-romy/dashboard-tour.gif){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/dashboard-tour.gif)

@@ -6,7 +6,7 @@ layout: default
      {%- if page.category -%}
      {% assign category_name = page.category | default: "" %}
      {% assign pretty_category_name = category_name | replace: "-", " " | capitalize %}
-     <p class="eyebrow"><a aria-label="Go to '{{ pretty_category_name }}' landing page" href="{{ category_name | relative_url }}">{{ pretty_category_name }}</a></p>
+     <p class="eyebrow"><a aria-label="Go to '{{ pretty_category_name }}' landing page" href="{{ '/blog/' | append: category_name | append: '/' | relative_url }}">{{ pretty_category_name }}</a></p>
      {% endif %}
      <h1 itemprop="name headline">{{ page.title | escape }}</h1>
      <p class="post-meta">
@@ -38,6 +38,14 @@ layout: default
        {%- if page.prior -%}<a href="{{ page.prior | relative_url }}">Part 1</a>{%- endif -%}
        {%- if page.prior and page.continued %} · {% endif -%}
        {%- if page.continued -%}<a href="{{ page.continued | relative_url }}">Part 2</a>{%- endif -%}
+     </p>
+     {%- endif -%}
+     {%- assign post_year = page.date | date: "%Y" | plus: 0 -%}
+     {%- assign current_year = site.time | date: "%Y" | plus: 0 -%}
+     {%- assign post_age_years = current_year | minus: post_year -%}
+     {%- if post_age_years >= 4 -%}
+     <p class="post-age-notice" role="note">
+       Published in {{ post_year }}. Tooling, versions, and practices described here may have changed since then.
      </p>
      {%- endif -%}
   </header>

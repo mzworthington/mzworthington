@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "How This Site Is Built"
-date: 2026-12-03 09:00:00 +0000
+date: 2026-11-07 09:00:00 +0000
 category: guides
 tags:
   - Static Sites

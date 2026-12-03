@@ -107,21 +107,21 @@ curl --version
 
 Then we forked and cloned the repo
 
-[![Fork](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/Fork.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/Fork.png)
+[![Fork](/assets/2019-10-01-get-to-production/Fork.png)](/assets/2019-10-01-get-to-production/Fork.png)
 
-[![Clone](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/Clone.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/Clone.png)
+[![Clone](/assets/2019-10-01-get-to-production/Clone.png)](/assets/2019-10-01-get-to-production/Clone.png)
 
 We then followed the project on CircleCI
 
-[![Clone](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/Follow.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/Follow.png)
+[![Follow](/assets/2019-10-01-get-to-production/Follow.png)](/assets/2019-10-01-get-to-production/Follow.png)
 
 And generated a token 
 
-[![CreateToken](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/CreateToken.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/CreateToken.png)
+[![CreateToken](/assets/2019-10-01-get-to-production/CreateToken.png)](/assets/2019-10-01-get-to-production/CreateToken.png)
 
 At this point everyone should have all the dependencies required, the accounts setup and our basic pipeline running.
 
-[![FirstPipeline](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/FirstPipelineCombined.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/plan/FirstPipelineCombined.png)
+[![FirstPipeline](/assets/2019-10-01-get-to-production/FirstPipelineCombined.png)](/assets/2019-10-01-get-to-production/FirstPipelineCombined.png)
 
 The [code provided](https://github.com/mzworthington/hello-karta/tree/master) contained [a script](https://github.com/mzworthington/hello-karta/blob/master/.scripts/app-builder.sh) to get us up and running, this script created a heroku application and added the relevant environment variables to circleCI.
 
@@ -135,7 +135,7 @@ We could then start building our
 
 #### Build
 
-[![Build](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/1.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/1.png)
+[![Build](/assets/2019-10-01-get-to-production/1.png)](/assets/2019-10-01-get-to-production/1.png)
 
 `Build` might not be the greatest name for this stage, and there is an argument to say that this stage isnt actually necessary. The workshop was designed to be language agnostic and show a possible path to prod of an application, this stage simply installed the dependencies. 
 
@@ -143,49 +143,49 @@ We introduced the concept of caching. By caching our node_modules folder we redu
 
 #### Code quality gate
 
-[![Quality gate](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/2.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/2.png)
+[![Quality gate](/assets/2019-10-01-get-to-production/2.png)](/assets/2019-10-01-get-to-production/2.png)
 
 We then ran a simple code quality gate, these are usually pretty quick and ensure fast feedback. 
 
 #### Test automation
 
-[![Test](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/3.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/3.png)
+[![Test](/assets/2019-10-01-get-to-production/3.png)](/assets/2019-10-01-get-to-production/3.png)
 
 We then can fan-out. We run our application unit tests, whilst at the same time running our much more expensive e2e cypress tests.
 
 #### Publish
 
-[![Publish](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/4.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/4.png)
+[![Publish](/assets/2019-10-01-get-to-production/4.png)](/assets/2019-10-01-get-to-production/4.png)
 
 We can now create our deployable application.  
 
 #### Deploy to staging
 
-[![Staging](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/5.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/6.png)
+[![Staging](/assets/2019-10-01-get-to-production/5.png)](/assets/2019-10-01-get-to-production/5.png)
 
 Deploying our artifact to our staging environment using the script provided.
 
 #### Smoke tests and E2E tests
 
-[![Smoke](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/6.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/6.png)
+[![Smoke](/assets/2019-10-01-get-to-production/6.png)](/assets/2019-10-01-get-to-production/6.png)
 
 We then ping our application to make sure its up and run our Cypress suite against the newly deployed application.
 
 #### Manual approval
 
-[![Manual gate](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/7.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/7.png)
+[![Manual gate](/assets/2019-10-01-get-to-production/7.png)](/assets/2019-10-01-get-to-production/7.png)
 
 We then have a our manual gate. Our application does not currently have the ability to hide features not ready for release using feature toggles. Therefore to ensure that the decision to release a feature still remains a business decision and not a technical one we implement a manual approval stage. 
 
 #### Deploy to prod
 
-[![Production](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/8.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/9.png)
+[![Production](/assets/2019-10-01-get-to-production/8.png)](/assets/2019-10-01-get-to-production/8.png)
 
 We then deploy the same artifact that we deployed to staging to production, using the same script and deployment method.
 
 #### Check our application works
 
-[![Pipeline](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/pipeline.png)](https://raw.githubusercontent.com/mzworthington/hello-karta/master/pitch/pipeline/pipeline.png)
+[![Pipeline](/assets/2019-10-01-get-to-production/pipeline.png)](/assets/2019-10-01-get-to-production/pipeline.png)
 
 We finally check our application is up and running in the same way we checked that staging was up and running, using the same ping script.
 
