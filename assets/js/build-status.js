@@ -27,6 +27,11 @@ function monitorHref(repo) {
   return MONITOR_ORIGIN + "/#" + repo;
 }
 
+function repoHref(repo) {
+  if (!repo || repo.indexOf("/") === -1 || repo.indexOf(" ") !== -1) return "";
+  return "https://github.com/" + repo;
+}
+
 function siteHref(hostname) {
   if (!hostname || hostname.indexOf(".") === -1 || hostname.indexOf("/") !== -1 || hostname.indexOf(" ") !== -1) {
     return "";
@@ -48,6 +53,7 @@ export function presentStatus(data, nowSeconds) {
       state: repoState,
       statusLabel: repo.status_label || "Unknown",
       href: monitorHref(key),
+      repoHref: repoHref(key),
       siteHref: siteHref(site),
     };
   });
@@ -91,32 +97,56 @@ function renderPanel(panel, view) {
   }
   view.rows.forEach(function (row) {
     var shell = el(doc, "div", "build-status-panel__row");
-    var monitor = el(doc, "a", "build-status-panel__monitor");
-    monitor.href = row.href;
-    var copy = el(doc, "span", "build-status-panel__copy");
-    copy.append(el(doc, "span", "build-status-panel__name", row.title));
-    var rowState = el(doc, "span", "build-status-panel__state", row.statusLabel);
-    rowState.dataset.state = row.state;
-    var dot = el(doc, "span", "build-status-panel__dot");
-    dot.setAttribute("aria-hidden", "true");
-    rowState.prepend(dot);
-    monitor.append(copy, rowState);
-    shell.append(monitor);
+    var copy = el(doc, "div", "build-status-panel__copy");
+
+    var name;
+    if (row.repoHref) {
+      name = el(doc, "a", "build-status-panel__name", row.title);
+      name.href = row.repoHref;
+      name.target = "_blank";
+      name.rel = "noopener noreferrer";
+      name.setAttribute("aria-label", row.title + " GitHub repository");
+    } else {
+      name = el(doc, "span", "build-status-panel__name", row.title);
+    }
+    copy.append(name);
+
     if (row.siteHref) {
-      shell.className += " has-site";
       var site = el(doc, "a", "build-status-panel__detail", row.detail);
       site.href = row.siteHref;
-      shell.append(site);
+      site.target = "_blank";
+      site.rel = "noopener noreferrer";
+      site.setAttribute("aria-label", row.title + " live site (" + row.detail + ")");
+      copy.append(site);
     } else if (row.detail) {
       copy.append(el(doc, "span", "build-status-panel__detail", row.detail));
     }
+
+    var rowState = el(doc, "a", "build-status-panel__state", row.statusLabel);
+    rowState.href = row.href;
+    rowState.target = "_blank";
+    rowState.rel = "noopener noreferrer";
+    rowState.dataset.state = row.state;
+    rowState.setAttribute("aria-label", row.title + " CI status: " + row.statusLabel + " (open build monitor)");
+    var dot = el(doc, "span", "build-status-panel__dot");
+    dot.setAttribute("aria-hidden", "true");
+    rowState.prepend(dot);
+
+    shell.append(copy, rowState);
     var item = el(doc, "li");
     item.append(shell);
     list.append(item);
   });
 
-  var refresh = el(doc, "button", "build-status-panel__refresh", "Re-verify");
+  var refresh = el(doc, "button", "build-status-panel__refresh");
   refresh.type = "button";
+  refresh.title = "Re-verify build status";
+  refresh.setAttribute("aria-label", "Re-verify build status");
+  refresh.innerHTML =
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.67"/>' +
+    '<path d="M13.5 2.5v3h-3"/>' +
+    "</svg>";
   var foot = el(doc, "div", "build-status-panel__foot");
   foot.append(el(doc, "p", "build-status-panel__checked", view.checked), refresh);
   panel.append(head, list, foot);
@@ -164,7 +194,7 @@ export function bindBuildStatus(doc, fetchStatus) {
     request = ticket;
     if (refreshButton) {
       refreshButton.disabled = true;
-      refreshButton.textContent = "Checking…";
+      refreshButton.setAttribute("aria-busy", "true");
     }
     fetchStatus(STATUS_URL)
       .then(function (response) {

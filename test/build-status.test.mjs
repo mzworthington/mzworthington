@@ -121,6 +121,7 @@ test("the panel lists repos from the monitor agent snapshot", () => {
       state: row.state,
       statusLabel: row.statusLabel,
       href: row.href,
+      repoHref: row.repoHref,
       siteHref: row.siteHref,
     })),
     [
@@ -130,6 +131,7 @@ test("the panel lists repos from the monitor agent snapshot", () => {
         state: "PASS",
         statusLabel: "Passing",
         href: "https://monitor.mzworthington.co.uk/#mzworthington/archlens",
+        repoHref: "https://github.com/mzworthington/archlens",
         siteHref: "https://archlens.dev",
       },
       {
@@ -138,6 +140,7 @@ test("the panel lists repos from the monitor agent snapshot", () => {
         state: "FAIL",
         statusLabel: "Needs attention",
         href: "https://monitor.mzworthington.co.uk/#mzworthington/waykit",
+        repoHref: "https://github.com/mzworthington/waykit",
         siteHref: "https://waykit.dev",
       },
     ],
@@ -200,7 +203,7 @@ test("repo rows keep a full-width layout inside the status header", () => {
   assert.match(row, /justify-content:\s*space-between/);
 });
 
-test("the hostname link opens the site and the row opens the monitor", async () => {
+test("the repo name opens GitHub, the hostname opens the site, and the status pill opens the monitor", async () => {
   const fetchStatus = () =>
     Promise.resolve({
       ok: true,
@@ -232,12 +235,16 @@ test("the hostname link opens the site and the row opens the monitor", async () 
 
   assert.deepEqual(links, [
     {
-      className: "build-status-panel__monitor",
-      href: "https://monitor.mzworthington.co.uk/#mzworthington/archlens",
+      className: "build-status-panel__name",
+      href: "https://github.com/mzworthington/archlens",
     },
     {
       className: "build-status-panel__detail",
       href: "https://archlens.dev",
+    },
+    {
+      className: "build-status-panel__state",
+      href: "https://monitor.mzworthington.co.uk/#mzworthington/archlens",
     },
   ]);
 });

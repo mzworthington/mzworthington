@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": "../../../gpio-build-monitor"
+		},
+		{
+			"path": "../.."
+		}
+	]
+}
