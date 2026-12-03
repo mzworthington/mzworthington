@@ -2,7 +2,7 @@
 layout: post
 title: "Goals, Funded Bets, and Team Shape in One Board Pack"
 date: 2026-12-06 09:00:00 +0000
-category: guides
+category: open-source
 tags:
     - Engineering Leadership
     - Product Strategy

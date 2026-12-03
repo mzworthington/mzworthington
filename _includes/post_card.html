@@ -9,7 +9,7 @@
   {%- assign category_slug = post.categories | first -%}
 {%- endif -%}
 {%- assign category_label = category_slug | replace: "-", " " | capitalize -%}
-<li>
+<li{% if category_slug != blank %} data-category="{{ category_slug | escape }}"{% endif %}>
   <a href="{{ post.url | relative_url }}">
     {%- if category_label != blank -%}
       <p class="post-grid__category">{{ category_label }}</p>

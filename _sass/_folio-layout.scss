@@ -330,6 +330,51 @@
     }
   }
 
+  .blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .blog-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-color-01);
+    border-radius: 999px;
+    background-color: var(--background-color-dark);
+    color: var(--text-color);
+    font-family: var(--folio-sans, #{$base-font-family});
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+    &:hover:not(.is-active) {
+      border-color: var(--brand-color);
+      color: var(--brand-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--brand-color);
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      border-color: var(--brand-color);
+      background-color: var(--brand-color);
+      color: var(--background-color);
+    }
+  }
+
+  .blog-filter__count {
+    font-size: 0.78rem;
+    opacity: 0.8;
+  }
+
   // Blog / category post cards: date-ordered CSS grid
   .post-grid {
     display: grid;
@@ -338,6 +383,10 @@
     margin: 0;
     padding: 0;
     list-style: none;
+
+    >li[hidden] {
+      display: none;
+    }
 
     @media screen and (min-width: $on-medium) {
       grid-template-columns: repeat(2, minmax(0, 1fr));

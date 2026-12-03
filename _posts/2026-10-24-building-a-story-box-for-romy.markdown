@@ -68,6 +68,8 @@ The box has a charge port and a single button, and that button wakes the device 
 
 ## What went in the box
 
+I keep coming back to tactile, screen-free hardware for the same reason I value it in engineering platforms: low cognitive load and immediate, obvious feedback. All the complexity stays hidden - here, under a wooden lid - so the person using it never has to think about the system.
+
 The reader sits under a wooden lid. Wood is fine. A metal lid would block the tag. We have a bunch of different NFC tag styles: stickers, buttons and key rings. They are fixed to toys and books she already owns. The computer is a Raspberry Pi 4. Sound comes out of a powered speaker and an amp. A battery hat means the box can sit away from a socket, which matters when she wants to hold it. The card is partitioned, so a yanked plug is less likely to take the system down with the stories. Stories live on their own partition.
 
 The parts list and the wiring notes are in the repo: [hardware](https://github.com/mzworthington/RoMini/blob/main/docs/hardware.md).

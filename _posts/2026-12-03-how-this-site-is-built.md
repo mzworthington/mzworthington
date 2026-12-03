@@ -20,7 +20,7 @@ Years ago I ran an agency called siliconpanda. At the centre of the business was
 
 That architecture made complete sense for an agency product. It made far less sense once I moved on from siliconpanda, life got busy, and the writing slowed down. What remained was an aging multi-tenant platform, a stack of database bills, and a steady stream of Dependabot emails for a site with only stale posts.
 
-When I started writing again—after years leading engineering, QA, and platform teams where I saw first-hand how unbudgeted complexity turns into a "keep the lights on" tax—I tore the old setup down and rebuilt the site for its actual operating context. Four constraints governed the redesign: zero runtime databases, minimal dependencies, semantic HTML first, and no intrusive tracking. That led me to Jekyll, and over time the delivery and edge layer evolved into GitHub Actions, Cloudflare Pages, and Pulumi.
+When I started writing again - after years leading engineering, QA and platform teams where I saw first-hand how unbudgeted complexity turns into a "keep the lights on" tax - I tore the old setup down and rebuilt the site for its actual operating context. Four constraints governed the redesign: zero runtime databases, minimal dependencies, semantic HTML first, and no intrusive tracking. That led me to Jekyll, and over time the delivery and edge layer evolved into GitHub Actions, Cloudflare Pages and Pulumi.
 
 <!--more-->
 
@@ -47,13 +47,13 @@ flowchart LR
     E["infra/cloudflare (Pulumi)"] --> D
 ```
 
-The goal was to get the reliability of a production platform—a paved road with clear ownership and automated quality gates—without reintroducing operational toil:
+The goal was to get the reliability of a production platform - a paved road with clear ownership and automated quality gates - without reintroducing operational toil:
 
 - **Edge routing and redirects.** Moving posts under `/blog/<category>/` and canonicalising `www` to the apex domain required real HTTP 301s at the edge via `_redirects`, rather than HTML meta-refresh workarounds.
 - **Intentional caching without a JS bundler.** Static sites often hit stale-asset bugs when CSS or JavaScript changes in place. Rather than pulling in a frontend bundler or disabling caching, a small Jekyll build hook hashes compiled stylesheets and scripts with SHA-256 (`style.<hash>.css`). Because unchanged files keep the same hash across deploys, `_headers` can safely serve them as `immutable` for a year while keeping media on a 7-day revalidation window.
-- **Infrastructure as code, not dashboard clicks.** Pulumi provisions the Cloudflare Pages project, proxied DNS records, custom domains, Cloudflare Web Analytics, and scheduled Observatory checks. Changes go through pull requests and previews in GitHub Actions rather than manual edits in a control panel—the non-negotiable baseline for any platform team.
+- **Infrastructure as code, not dashboard clicks.** Pulumi provisions the Cloudflare Pages project, proxied DNS records, custom domains, Cloudflare Web Analytics and scheduled Observatory checks. Changes go through pull requests and previews in GitHub Actions rather than manual edits in a control panel - the non-negotiable baseline for any platform team.
 - **Local parity before deploy.** `wrangler.toml` lets me run the compiled `_site` directory locally against the same `_headers` and `_redirects` rules before pushing, eliminating "works on my machine" surprises at the edge.
-- **Layered quality gates without manual ceremony.** Template, CSS, and link assertions run in `node --test` via a pre-commit hook to shift defects left, backed by the GitHub Actions build and scheduled Observatory checks in production—the same [Waykit release-bar discipline](/blog/open-source/giving-coding-agents-a-release-bar) I expect across larger engineering and QA orgs.
+- **Layered quality gates without manual ceremony.** Template, CSS and link assertions run in `node --test` via a pre-commit hook to shift defects left, backed by the GitHub Actions build and scheduled Observatory checks in production - the same [Waykit release-bar discipline](/blog/open-source/giving-coding-agents-a-release-bar) I expect across larger engineering and QA orgs.
 
 ## Pay-for-What-You-Use Runtime
 
@@ -76,13 +76,13 @@ Shipping static HTML with minimal JavaScript shows up directly in [Lighthouse](h
 
 Two decisions show up clearly in those numbers:
 
-- **Eliminate render-blocking dependencies first.** Moving Google Fonts to an async `preload` dropped Largest Contentful Paint from `2.3–6.1 s` down to `0.8–1.1 s` across all four pages, while keeping accessibility, best practices, and SEO at a clean `100` across the board.
-- **Accept complexity only where it buys value.** Pages without client-side diagram rendering sit at `0–20 ms` Total Blocking Time, while diagram-heavy posts intentionally spend `150–260 ms` TBT to render Mermaid diagrams on initial load. On `giving-coding-agents-a-release-bar`, every other weighted metric—FCP (`0.8 s`), LCP (`0.8 s`), Speed Index (`0.8 s`), and CLS (`0`)—already hits `1.00`; the `95` is purely the cost of rendering four diagrams up front. I could push that to `100` by adding `IntersectionObserver` lazy rendering or pre-compiling SVGs in the build, but trading extra client or pipeline complexity for five synthetic points on a page that already paints in under a second is the wrong trade. Treating performance as an explicit budget—knowing _where_ you are spending it and why—beats chasing 100s blindly.
+- **Eliminate render-blocking dependencies first.** Moving Google Fonts to an async `preload` dropped Largest Contentful Paint from `2.3–6.1 s` down to `0.8–1.1 s` across all four pages, while keeping accessibility, best practices and SEO at a clean `100` across the board.
+- **Accept complexity only where it buys value.** Pages without client-side diagram rendering sit at `0–20 ms` Total Blocking Time, while diagram-heavy posts intentionally spend `150–260 ms` TBT to render Mermaid diagrams on initial load. On `giving-coding-agents-a-release-bar`, every other weighted metric - FCP (`0.8 s`), LCP (`0.8 s`), Speed Index (`0.8 s`) and CLS (`0`) - already hits `1.00`; the `95` is purely the cost of rendering four diagrams up front. I could push that to `100` by adding `IntersectionObserver` lazy rendering or pre-compiling SVGs in the build, but trading extra client or pipeline complexity for five synthetic points on a page that already paints in under a second is the wrong trade. Treating performance as an explicit budget - knowing _where_ you are spending it and why - beats chasing 100s blindly.
 
 ## Right-Sizing Is the Job
 
 The shift from siliconpanda's `.NET Core` CMS to a static site was not a rejection of rich platforms; it was a recognition that architecture only makes sense in context. Dogfooding a multi-tenant CMS was the right call when running an agency. Running that same machinery for a personal site was pure drag.
 
-The mechanics scale down, but the operating bar does not: clear ownership, reproducible tooling, zero click-ops, automated quality gates, and explicit performance budgets. A static site generator, a few Sass partials, edge rules in Git, and a GitHub Actions pipeline give me a platform that costs nothing to idle, enforces its own release bar on every change, and lets me spend my evenings writing code or articles instead of feeding infrastructure.
+The mechanics scale down, but the operating bar does not: clear ownership, reproducible tooling, zero click-ops, automated quality gates and explicit performance budgets. A static site generator, a few Sass partials, edge rules in Git and a GitHub Actions pipeline give me a platform that costs nothing to idle, enforces its own release bar on every change and lets me spend my evenings writing code or articles instead of feeding infrastructure.
 
 If you want to inspect the setup or borrow any of the patterns, the full source is in [mzworthington on GitHub](https://github.com/mzworthington/mzworthington).

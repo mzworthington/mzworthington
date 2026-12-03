@@ -77,7 +77,9 @@ I also decided that I wanted to decouple my laptop from my build server, in the 
 
 <hr/>
 
-## So I got to work 
+## So I got to work
+
+I gravitate toward tactile, screen-free devices and ambient alerts for the same reason I care about them in larger organisations: CI/CD pipelines, contract checks and operational visibility are enterprise risk management. Whether it is a personal repo or a global engineering platform, delivery slows down when people have to hunt through noisy dashboards and notifications. What you need is glanceable system health: low cognitive load, clear operational visibility and an immediate signal when something needs attention.
 
 | I bought some stuff                    | [![stuff](/assets/2021-01-28-i-built-a-build-monitor/stuff.webp)](/assets/2021-01-28-i-built-a-build-monitor/stuff.webp)     |
 | And I got my Pi up and running.           | [![pi](/assets/2021-01-28-i-built-a-build-monitor/start-pi.webp)](/assets/2021-01-28-i-built-a-build-monitor/start-pi.webp) |
