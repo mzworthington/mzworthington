@@ -446,6 +446,7 @@
 
   body.is-home > main {
     box-sizing: border-box;
+    width: 100%;
     max-width: 1160px;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 3rem);
