@@ -309,36 +309,32 @@
         display: none !important;
       }
 
-      > section {
+      > article {
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 0.35rem 0.45rem !important;
         border: 0.5pt solid #ccc !important;
         break-inside: avoid;
         page-break-inside: avoid;
 
-        article {
-          padding: 0.35rem 0.45rem !important;
-        }
-
-        article header {
+        header {
           text-align: left !important;
           margin: 0 !important;
         }
 
-        article header h5 {
+        header h5 {
           margin: 0 0 0.1rem !important;
           font-size: 9pt !important;
           font-weight: 700;
         }
 
-        article header p {
+        header p {
           margin: 0 0 0.15rem !important;
           font-size: 7.5pt !important;
           line-height: 1.25;
           color: #444;
         }
 
-        article > div {
+        > div {
           margin: 0 !important;
           font-size: 7.5pt !important;
           line-height: 1.3;

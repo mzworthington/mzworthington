@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+require "digest"
+require "fileutils"
+
+# Content-hash compiled CSS and JS assets after Jekyll writes _site so
+# Cloudflare Pages can serve them with long-lived immutable cache headers.
+Jekyll::Hooks.register :site, :post_write do |site|
+  dest = site.dest
+  mapping = {}
+
+  { "css" => "*.css", "js" => "*.js" }.each do |subdir, glob|
+    dir = File.join(dest, "assets", subdir)
+    next unless Dir.exist?(dir)
+
+    Dir.glob(File.join(dir, glob)).sort.each do |path|
+      next unless File.file?(path)
+
+      ext = File.extname(path)
+      stem = File.basename(path, ext)
+      digest = Digest::SHA256.file(path).hexdigest[0, 10]
+      hashed_name = "#{stem}.#{digest}#{ext}"
+      hashed_path = File.join(dir, hashed_name)
+
+      FileUtils.mv(path, hashed_path)
+      mapping["/assets/#{subdir}/#{stem}#{ext}"] = "/assets/#{subdir}/#{hashed_name}"
+    end
+  end
+
+  next if mapping.empty?
+
+  pattern = Regexp.union(mapping.keys)
+  Dir.glob(File.join(dest, "**", "*.html")).each do |html_path|
+    content = File.read(html_path, encoding: "UTF-8")
+    updated = content.gsub(pattern, mapping)
+    File.write(html_path, updated, encoding: "UTF-8") if updated != content
+  end
+end

@@ -78,14 +78,6 @@
     z-index: 0;
     pointer-events: none;
     background-color: var(--background-color);
-    background-image:
-      linear-gradient(90deg,
-        var(--background-color) 0%,
-        var(--background-color) 38%,
-        rgba(255, 255, 255, 0.88) 52%,
-        rgba(255, 255, 255, 0.35) 68%,
-        transparent 86%),
-      url("/assets/background.webp");
     background-repeat: no-repeat, no-repeat;
     background-position: center, right center;
     background-size: cover, cover;
@@ -119,9 +111,6 @@
 
     >main {
       background-color: var(--background-color);
-    }
-
-    article {
       margin-inline: auto;
     }
 
@@ -379,6 +368,7 @@
     }
 
     >li > a {
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       flex: 1 1 auto;
@@ -481,7 +471,7 @@
       }
     }
 
-    footer {
+    .post-grid__byline {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -514,7 +504,6 @@
     >nav {
       background-color: color-mix(in srgb, var(--background-color) 92%, transparent);
       border-bottom-color: var(--border-color-01);
-      box-shadow: 0 4px 12px rgba(15, 95, 99, 0.06);
     }
 
     >section>section {
@@ -557,7 +546,6 @@
         >nav {
           background-color: color-mix(in srgb, var(--background-color) 92%, transparent);
           border-bottom-color: var(--border-color-01);
-          box-shadow: 0 4px 12px rgba(15, 95, 99, 0.05);
         }
 
         article>div {
@@ -1068,12 +1056,6 @@
 
     body:not(.is-home)::before,
     body.is-home::before {
-      background-image:
-        linear-gradient(180deg,
-          rgba(255, 255, 255, 0.94) 0%,
-          rgba(255, 255, 255, 0.9) 48%,
-          rgba(255, 255, 255, 0.72) 100%),
-        url("/assets/background.webp");
       background-position: center, center 20%;
       background-size: cover, cover;
       opacity: 0.55;

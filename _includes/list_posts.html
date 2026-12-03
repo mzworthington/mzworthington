@@ -31,9 +31,7 @@
       <h2>
         <a href="{{ "/blog/" | relative_url }}">../</a>{{ category_name | replace: "-", " " | capitalize }}
       </h2>
-      <p>
-        {{ content }}
-      </p>
+      {{ content }}
     {% else %}
       <h2>
         <a aria-label="Go to '{{ pretty_category_name }}' landing page" href="{{ '/blog/' | append: category_name | append: '/' | relative_url }}">{{ pretty_category_name }}</a>

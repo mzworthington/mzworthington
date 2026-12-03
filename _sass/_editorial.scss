@@ -445,15 +445,12 @@
   }
 
   body.is-home > main {
-    background: var(--background-color);
-    padding-top: 0;
-  }
-
-  body.is-home article {
     box-sizing: border-box;
     max-width: 1160px;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 3rem);
+    background: var(--background-color);
+    padding-top: 0;
   }
 
   .home-masthead {
@@ -941,13 +938,17 @@
       color: var(--text-color);
 
       time {
-        color: var(--text-muted);
+        color: color-mix(in srgb, var(--text-color) 78%, var(--background-color));
       }
     }
 
     > nav a.is-active,
     .projects-panel > nav a.is-active {
       color: var(--brand-color);
+
+      time {
+        color: inherit;
+      }
     }
 
     > nav {

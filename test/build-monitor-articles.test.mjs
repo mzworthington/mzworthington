@@ -20,7 +20,7 @@ test("the build monitor card links part 1 and part 2", () => {
 });
 
 test("article links sit on one line under the project url", () => {
-  const start = template.indexOf('class="work-card__articles"');
+  const start = template.lastIndexOf('class="work-card__articles"');
   const articles = template.slice(start, template.indexOf("endfor", start));
   assert.ok(articles.includes("for article in project.articles"), "the article list is one row");
   assert.match(editorial, /\.work-card__articles\s*\{[^}]*flex-direction:\s*row/s);

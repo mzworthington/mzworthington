@@ -31,7 +31,7 @@
           {%- include tech_stack.html tech=post.tech -%}
         </div>
       {%- endif -%}
-      <footer>
+      <p class="post-grid__byline">
         <time datetime="{{ post.date | date_to_xmlschema }}">
           <svg class="post-meta__icon" data-meta="date" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
             <rect x="1.75" y="2.75" width="10.5" height="9.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -41,7 +41,7 @@
         </time>
         ·
         {%- include read_time.html content=post.content -%}
-      </footer>
+      </p>
     </div>
   </a>
 </li>

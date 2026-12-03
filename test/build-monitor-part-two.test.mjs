@@ -11,7 +11,7 @@ const partOne = readFileSync(
 test("part 1 and part 2 link to each other from the post header", () => {
   const layout = readFileSync(new URL("../_layouts/post.html", import.meta.url), "utf8");
   const partTwo = readFileSync(
-    new URL("../_posts/2026-11-30-i-built-a-build-monitor-part-2.markdown", import.meta.url),
+    new URL("../_posts/2026-11-07-i-built-a-build-monitor-part-2.markdown", import.meta.url),
     "utf8",
   );
   const meta = layout.indexOf('class="post-meta"');
@@ -33,7 +33,7 @@ test("the build monitor card and part 1 both open part 2", () => {
   assert.match(partOne, /\/blog\/guides\/i-built-a-build-monitor-part-2/);
 
   const partTwo = readFileSync(
-    new URL("../_posts/2026-11-30-i-built-a-build-monitor-part-2.markdown", import.meta.url),
+    new URL("../_posts/2026-11-07-i-built-a-build-monitor-part-2.markdown", import.meta.url),
     "utf8",
   );
   assert.match(partTwo, /\/blog\/guides\/i-built-a-build-monitor\)/);
@@ -46,7 +46,7 @@ test("the build monitor card and part 1 both open part 2", () => {
 
 test("part 2 shows the Android recovery notification", () => {
   const partTwo = readFileSync(
-    new URL("../_posts/2026-11-30-i-built-a-build-monitor-part-2.markdown", import.meta.url),
+    new URL("../_posts/2026-11-07-i-built-a-build-monitor-part-2.markdown", import.meta.url),
     "utf8",
   );
   assert.match(
@@ -58,7 +58,7 @@ test("part 2 shows the Android recovery notification", () => {
 
 test("part 2 explains CodeQL and SonarCloud with a flowchart and a sequence", () => {
   const partTwo = readFileSync(
-    new URL("../_posts/2026-11-30-i-built-a-build-monitor-part-2.markdown", import.meta.url),
+    new URL("../_posts/2026-11-07-i-built-a-build-monitor-part-2.markdown", import.meta.url),
     "utf8",
   );
   assert.match(partTwo, /^mermaid:\s*true$/m);

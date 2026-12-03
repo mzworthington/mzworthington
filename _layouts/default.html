@@ -2,17 +2,15 @@
 <html lang="{{ page.lang | default: site.lang | default: "en" }}" data-theme="folio">
 {%- comment -%}<title>{{ site.title }}</title>{%- endcomment -%}
 {%- include head.html -%}
-<body{% if page.layout == "home" %} class="is-home"{% elsif page.layout == "page" %} class="is-page"{% elsif page.layout == "post" or page.layout == "blog" or page.layout == "category" or page.layout == "open_source" %} class="is-writing"{% endif %}>
-   <div id="top"></div>
+<body{% if page.layout == "home" %} class="is-home"{% elsif page.layout == "page" %} class="is-page"{% elsif page.layout == "post" or page.layout == "blog" or page.layout == "category" or page.layout == "open_source" %} class="is-writing"{% endif %} id="top">
    {%- include header.html -%}
    <main>
       {{ content }}
    </main>
    {%- include footer.html -%}
    {%- include posthog.html -%}
-   {%- assign asset_v = site.time | date: "%s" -%}
-   <script src="{{ '/assets/js/theme.js' | relative_url | append: '?v=' | append: asset_v }}" defer></script>
-   <script type="module" src="{{ '/assets/js/build-status.js' | relative_url | append: '?v=' | append: asset_v }}"></script>
+   <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+   <script type="module" src="{{ '/assets/js/build-status.js' | relative_url }}"></script>
 </body>
 {%- include pwa.html -%}
 </html>

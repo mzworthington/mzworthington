@@ -10,7 +10,7 @@ test("post grid cards pin taxonomies and date to the card floor", () => {
   assert.ok(metaStart !== -1);
   const meta = card.slice(metaStart, card.indexOf("</div>", card.indexOf("post-grid__taxonomies")) + 6);
   assert.match(meta, /post-grid__taxonomies/);
-  assert.match(card.slice(metaStart), /<footer>/);
+  assert.match(card.slice(metaStart), /class="post-grid__byline"/);
 
   const grid = folio.slice(folio.indexOf(".post-grid {"), folio.indexOf("// Experience:"));
   const li = grid.slice(grid.indexOf(">li {"), grid.indexOf(">li > a {"));

@@ -223,7 +223,7 @@ if (typeof document !== "undefined") {
     if (panel && details && details.open && panel.querySelector(":scope > nav")) {
       var projectOffset = getProjectNavOffset(panel, getEmploymentStickyOffset());
       projectSection = getFocusedSectionAt(
-        panel.querySelectorAll(":scope > section[id]"),
+        panel.querySelectorAll(":scope > article[id]"),
         projectOffset
       );
     }

@@ -1,7 +1,6 @@
-<section class="experience-block" aria-labelledby="experience-heading">
+<section id="experience" class="experience-block" aria-labelledby="experience-heading">
   <h2 id="experience-heading">Experience</h2>
-  <section id="experience" aria-label="Experience">
-    <nav aria-label="Employment timeline">
+  <nav aria-label="Employment timeline">
       <ul>
         {% for job in site.data.experience %}
         {% assign slug = job.slug | default: job.name | slugify %}
@@ -87,40 +86,38 @@
 
             {% for project in job.projects %}
             {% assign project_slug = project.slug | default: project.name | slugify %}
-            <section id="experience-{{ slug }}-project-{{ project_slug }}" aria-labelledby="experience-{{ slug }}-project-{{ project_slug }}-heading" tabindex="-1">
-              <article>
-                <header>
-                  <h4 id="experience-{{ slug }}-project-{{ project_slug }}-heading">
-                    {% if project.link %}
-                    <a href="{{ project.link }}" {% if project.link contains 'http' %} rel="external" target="_blank"{% endif %}>{{ project.name }}</a>
-                    {% else %}
-                    {{ project.name }}
-                    {% endif %}
-                  </h4>
-                  {% if project.role or project.start %}
-                  <p>
-                    {% if project.role %}<span>{{ project.role }}</span>{% endif %}
-                    {% if project.start %}
-                    {% if project.role %} · {% endif %}
-                    <time datetime="{% if project.current %}{{ project.start }}{% else %}{{ project.start }}/{{ project.end }}{% endif %}">
-                      {% assign project_start_year = project.start | slice: 0, 4 %}
-                      {% if project.current %}
-                      {{ project_start_year }}–Present
-                      {% elsif project.end %}
-                      {{ project_start_year }}–{{ project.end | slice: 0, 4 }}
-                      {% else %}
-                      {{ project_start_year }}
-                      {% endif %}
-                    </time>
-                    {% endif %}
-                  </p>
+            <article id="experience-{{ slug }}-project-{{ project_slug }}" aria-labelledby="experience-{{ slug }}-project-{{ project_slug }}-heading" tabindex="-1">
+              <header>
+                <h4 id="experience-{{ slug }}-project-{{ project_slug }}-heading">
+                  {% if project.link %}
+                  <a href="{{ project.link }}" {% if project.link contains 'http' %} rel="external" target="_blank"{% endif %}>{{ project.name }}</a>
+                  {% else %}
+                  {{ project.name }}
                   {% endif %}
-                </header>
-                {% if project.description and project.description != blank %}
-                <div>{{ project.description | markdownify }}</div>
+                </h4>
+                {% if project.role or project.start %}
+                <p>
+                  {% if project.role %}<span>{{ project.role }}</span>{% endif %}
+                  {% if project.start %}
+                  {% if project.role %} · {% endif %}
+                  <time datetime="{% if project.current %}{{ project.start }}{% else %}{{ project.start }}/{{ project.end }}{% endif %}">
+                    {% assign project_start_year = project.start | slice: 0, 4 %}
+                    {% if project.current %}
+                    {{ project_start_year }}–Present
+                    {% elsif project.end %}
+                    {{ project_start_year }}–{{ project.end | slice: 0, 4 }}
+                    {% else %}
+                    {{ project_start_year }}
+                    {% endif %}
+                  </time>
+                  {% endif %}
+                </p>
                 {% endif %}
-              </article>
-            </section>
+              </header>
+              {% if project.description and project.description != blank %}
+              <div>{{ project.description | markdownify }}</div>
+              {% endif %}
+            </article>
             {% endfor %}
           </div>
         </details>
@@ -139,6 +136,5 @@
       </section>
       {% endfor %}
     </section>
-  </section>
 </section>
-<script type="module" src="{{ '/assets/js/experience.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="module" src="{{ '/assets/js/experience.js' | relative_url }}"></script>

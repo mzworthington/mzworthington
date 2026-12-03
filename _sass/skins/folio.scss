@@ -87,14 +87,14 @@ $table-border-color:    $folio-rule !default;
 
 // Syntax highlighting for light folio paper
 [data-theme="folio"] .highlight {
-  .c     { color: #6a767c; font-style: italic }
+  .c     { color: #5b676d; font-style: italic }
   .err   { color: #a33; background-color: #f8e4e4 }
   .k     { color: #0f5f63; font-weight: bold }
   .o     { font-weight: bold }
-  .cm    { color: #6a767c; font-style: italic }
-  .cp    { color: #6a767c; font-weight: bold }
-  .c1    { color: #6a767c; font-style: italic }
-  .cs    { color: #6a767c; font-weight: bold; font-style: italic }
+  .cm    { color: #5b676d; font-style: italic }
+  .cp    { color: #5b676d; font-weight: bold }
+  .c1    { color: #5b676d; font-style: italic }
+  .cs    { color: #5b676d; font-weight: bold; font-style: italic }
   .gd    { color: #1c2428; background-color: #f0c8c8 }
   .gd .x { color: #1c2428; background-color: #f5d4d4 }
   .ge    { font-style: italic }
@@ -102,7 +102,7 @@ $table-border-color:    $folio-rule !default;
   .gh    { color: #0f5f63 }
   .gi    { color: #1c2428; background-color: #cfe8d4 }
   .gi .x { color: #1c2428; background-color: #d8eedc }
-  .go    { color: #6a767c }
+  .go    { color: #5b676d }
   .gp    { color: #5b676d }
   .gs    { font-weight: bold }
   .gu    { color: #0f5f63 }
@@ -111,18 +111,18 @@ $table-border-color:    $folio-rule !default;
   .kd    { font-weight: bold }
   .kp    { font-weight: bold }
   .kr    { font-weight: bold }
-  .kt    { color: #8a6a28; font-weight: bold }
+  .kt    { color: #7d5f21; font-weight: bold }
   .m     { color: #9a5b2e }
   .s     { color: #2f6b3a }
   .na    { color: #0f5f63 }
   .nb    { color: #1c2428 }
-  .nc    { color: #8a6a28; font-weight: bold }
+  .nc    { color: #7d5f21; font-weight: bold }
   .no    { color: #0f5f63 }
   .ni    { color: #6a4a7a }
   .ne    { color: #a33; font-weight: bold }
   .nf    { color: #2a5a8a; font-weight: bold }
   .nn    { color: #0f5f63 }
-  .nt    { color: #8a6a28 }
+  .nt    { color: #7d5f21 }
   .nv    { color: #1c2428 }
   .ow    { font-weight: bold }
   .w     { color: #1c2428 }
@@ -142,7 +142,7 @@ $table-border-color:    $folio-rule !default;
   .s1    { color: #2f6b3a }
   .ss    { color: #2f6b3a }
   .bp    { color: #0f5f63 }
-  .vc    { color: #8a6a28 }
+  .vc    { color: #7d5f21 }
   .vg    { color: #1c2428 }
   .vi    { color: #1c2428 }
   .il    { color: #9a5b2e }

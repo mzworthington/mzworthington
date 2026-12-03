@@ -206,10 +206,6 @@ $nav-mist: var(--panel-mist, #{$background-color-light});
   >h2 {
     margin-top: 0;
   }
-
-  #experience {
-    margin-top: 0;
-  }
 }
 
 section#experience {
@@ -229,7 +225,6 @@ section#experience {
 
     >ul>li.is-active::before {
       background-color: $nav-accent;
-      border-color: $nav-accent;
       box-shadow: 0 0 0 3px rgb(15 118 110 / 0.18);
     }
 
@@ -404,7 +399,7 @@ section#experience {
             }
           }
 
-          >section {
+          >article {
             scroll-margin-top: 2.5rem;
 
             &:not(:last-child) {
@@ -413,37 +408,36 @@ section#experience {
               border-bottom: 1px dashed $nav-line;
             }
 
-            article {
-              header {
-                margin-bottom: math.div($spacing-unit, 2);
-                text-align: left;
+            header {
+              margin-bottom: math.div($spacing-unit, 2);
+              text-align: left;
 
-                h4 {
-                  font-family: $display-font-family;
-                  font-weight: 700;
-                  @include relative-font-size(1.05);
-                  margin-top: 0;
-                  margin-bottom: 0.25em;
+              h4 {
+                font-family: $display-font-family;
+                font-weight: 700;
+                @include relative-font-size(1.05);
+                margin-top: 0;
+                margin-bottom: 0.25em;
 
-                  a {
-                    color: $nav-ink;
-                    text-decoration: none;
+                a {
+                  color: $nav-ink;
+                  text-decoration: none;
 
-                    &:hover,
-                    &:focus-visible {
-                      color: $nav-accent;
-                    }
+                  &:hover,
+                  &:focus-visible {
+                    color: $nav-accent;
                   }
-                }
-
-                p {
-                  color: $nav-muted;
-                  font-size: $small-font-size;
-                  margin-bottom: 0;
                 }
               }
 
-              >div {
+              p {
+                color: $nav-muted;
+                font-size: $small-font-size;
+                margin-bottom: 0;
+              }
+            }
+
+            >div {
                 font-size: $small-font-size;
                 line-height: $base-line-height;
                 color: $nav-ink;
@@ -482,7 +476,6 @@ section#experience {
                   color: $nav-accent;
                 }
               }
-            }
           }
         }
       }
@@ -513,7 +506,7 @@ section#experience {
       }
     }
 
-    >section {
+    >article {
       scroll-margin-top: calc(#{$project-sticky-nav-height} + 0.5rem);
     }
   }
@@ -533,7 +526,7 @@ section#experience {
           var(--employment-sticky-nav-height, #{$mobile-sticky-nav-height}));
       }
 
-      >section {
+      >article {
         scroll-margin-top: calc(var(--employment-sticky-nav-height, #{$mobile-sticky-nav-height}) + #{$project-sticky-nav-height} + 0.5rem);
       }
     }

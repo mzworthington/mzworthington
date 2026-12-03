@@ -2,8 +2,9 @@
 # Staged infra/cloudflare/hosting.yaml: same walker as edge-dns CI, plus typecheck.
 set -eu
 
+root=$(git rev-parse --show-toplevel)
+
 if git diff --cached --name-only | grep -qx 'infra/cloudflare/hosting.yaml'; then
-  root=$(git rev-parse --show-toplevel)
   edge=${EDGE_DNS_ROOT:-$root/../edge-dns}
   script=$edge/scripts/product-hosting-pre-commit.sh
   if [ ! -f "$script" ]; then
@@ -11,4 +12,13 @@ if git diff --cached --name-only | grep -qx 'infra/cloudflare/hosting.yaml'; the
     exit 1
   fi
   bash "$script"
+fi
+
+if command -v node >/dev/null 2>&1; then
+  node --test "$root"/test/*.test.*
+elif command -v mise >/dev/null 2>&1; then
+  mise exec -- node --test "$root"/test/*.test.*
+else
+  echo "Missing node to run tests" >&2
+  exit 1
 fi

@@ -62,6 +62,23 @@ footer {
     }
   }
 
+  .footer-colophon {
+    margin: 0.65rem 0 0;
+    color: var(--text-muted, #{$brand-color});
+    font-size: 0.85rem;
+    text-align: center;
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.18em;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--link-base-color, #{$link-base-color});
+      }
+    }
+  }
+
   .footer-legal {
     margin: 0.65rem 0 0;
     text-align: center;
