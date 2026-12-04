@@ -5,11 +5,10 @@ description: "How I built RoMini: a laser-cut birch NFC story box running Python
 date: 2026-10-24 09:00:00 +0100
 category: open-source
 tags:
-  - Side projects
-  - Hardware
+  - ElevenLabs
+  - Gemini
   - Open source
   - Screen-free
-  - Bedtime stories
 image: /assets/2026-10-24-building-a-story-box-for-romy/box.webp
 tech:
   - Raspberry Pi

@@ -5,19 +5,19 @@ description: "Why static wiki diagrams rot, and how ArchLens generates a declara
 date: 2026-11-21 09:00:00 +0000
 category: open-source
 tags:
-    - Software Architecture
-    - Architecture as Code
-    - Developer Tools
-    - Coding Agents
+  - Software Architecture
+  - Architecture as Code
+  - Developer Tools
+  - Tree Sitter
 image: /assets/2026-11-21-making-software-architecture-a-living-picture/canvas.jpg
 code: https://github.com/mzworthington/archlens
 demo: https://archlens.dev
 tech:
-    - TypeScript
-    - Go
-    - Tree-sitter
-    - React
-    - Blueprint Spec
+  - TypeScript
+  - Go
+  - Tree-sitter
+  - React
+  - Blueprint Spec
 mermaid: true
 ---
 
@@ -60,18 +60,21 @@ At its core, ArchLens is a canvas, a CLI, and a few lenses for reading a codebas
 Rather than asking engineers to draw boxes from scratch, ArchLens generates a structured model from source code and git history, then layers analytical lenses on top. From there you can edit the diagram directly in the canvas, collaborate on it with your peers and save it next to your code as a `BlueprintSpec` or export it to Mermaid. Three design choices shaped the tool from the beginning:
 
 ### 1. Browser-sandboxed and deterministic
+
 Architecture tooling fails adoption tests the moment it demands uploading proprietary source code to a backend analysis server or relies on opaque heuristics that return a different diagram every time you run it. At [archlens.dev](https://archlens.dev), parsing runs in your browser without sending your source code to a server; if you prefer running scans offline from your terminal or in CI, you can run the CLI locally. Either way, deterministic static analysis means the same commit always produces the same structural baseline.
 
 ### 2. BlueprintSpec as plain-text Architecture as Code
+
 Visual exploration is essential when you are tracing a dependency chain, but diagrams still need to survive code review and version control. ArchLens centres on `BlueprintSpec`, a declarative YAML representation of your system hierarchy, boundaries, relationships, and architectural annotations. Because the blueprint lives in Git alongside your application code, architectural changes can be diffed, reviewed, and validated in pull requests like any other engineering artefact.
 
 ### 3. Multi-lens analysis rather than static box-counting
+
 A static dependency graph tells you what imports what, which is only a third of the story. Real architectural risk hides where structure collides with change frequency and failure modes. ArchLens layers focused analytical lenses over the core structural graph:
 
-* **Static and complexity analysis:** Multi-language Tree-sitter parsing extracts modules, boundaries, call graphs and syntax-tree complexity scores without requiring a heavy language server setup. For C# and .NET repositories, it also resolves `.csproj` `<ProjectReference>` edges, cross-namespace `using` dependencies and outbound HTTP calls (`fetch`, Axios and `HttpClient` verbs).
-* **TraceLens (Git intelligence):** Mines commit history to surface temporal coupling (files that always change together even when no direct import exists), churn hotspots and single-owner knowledge bottlenecks.
-* **ChaosLens (Fault simulation):** Uses a Go/WASM Monte Carlo engine (with a TypeScript fallback) so you can select a node or dependency edge and simulate blast radius, identifying cascading failure paths before a downstream timeout tests them in production.
-* **AdviceLens (Actionable recommendations):** Evaluates the model against architectural heuristics to flag concrete issues such as cyclic dependencies, leaky domain boundaries, or overloaded shared libraries.
+- **Static and complexity analysis:** Multi-language Tree-sitter parsing extracts modules, boundaries, call graphs and syntax-tree complexity scores without requiring a heavy language server setup. For C# and .NET repositories, it also resolves `.csproj` `<ProjectReference>` edges, cross-namespace `using` dependencies and outbound HTTP calls (`fetch`, Axios and `HttpClient` verbs).
+- **TraceLens (Git intelligence):** Mines commit history to surface temporal coupling (files that always change together even when no direct import exists), churn hotspots and single-owner knowledge bottlenecks.
+- **ChaosLens (Fault simulation):** Uses a Go/WASM Monte Carlo engine (with a TypeScript fallback) so you can select a node or dependency edge and simulate blast radius, identifying cascading failure paths before a downstream timeout tests them in production.
+- **AdviceLens (Actionable recommendations):** Evaluates the model against architectural heuristics to flag concrete issues such as cyclic dependencies, leaky domain boundaries, or overloaded shared libraries.
 
 ```mermaid
 flowchart BT
@@ -151,6 +154,7 @@ timeline
 ```
 
 ### Wave 1: The CLI, Core Canvas, and Analytical Lenses (July 2026)
+
 July was about proving the core loop: scan a local repository, generate a `BlueprintSpec`, and render an interactive map in the browser. Tree-sitter parsing, the C4 canvas, ChaosLens fault simulation, and AdviceLens recommendations all landed that month, along with a GitHub Pages deploy so others could try the canvas without installing anything.
 
 [![ArchLens CLI prompting through a local repository scan](/assets/2026-11-21-making-software-architecture-a-living-picture/cli.gif)](/assets/2026-11-21-making-software-architecture-a-living-picture/cli.gif)
@@ -158,16 +162,18 @@ July was about proving the core loop: scan a local repository, generate a `Bluep
 Early on, one-way generation proved insufficient. If you generated a diagram from code, tweaked layout groupings or added architectural context, and then re-scanned after a few commits, your manual context would either be overwritten or fall out of sync. A major chunk of early engineering went into bidirectional blueprint synchronisation, ensuring structural updates from the codebase merged cleanly with curated architectural metadata.
 
 ### Wave 2: Collaboration Friction and CI Hardening (August to September 2026)
+
 Once the core engine worked, the next friction was sharing the map with other engineers and keeping rapid agent-assisted changes from degrading code quality. That wave focused on workspace UX, collaboration, and engineering hygiene:
 
-* **Canvas and samples polish:** Workspace panels, blank-canvas entry, layout spacing, and a shared samples estate made the hosted app feel like a product rather than a local experiment.
-* **Static analysis and dependency discipline:** Integrating SonarCloud quality gates, strict schema validation, and automated dependency updates kept the repository stable while shipping multiple changes a day.
-* **Zero-install ZIP scanning and TraceLens in the browser:** Asking a colleague to install a CLI before they can look at a repository creates unnecessary friction. Compiling the parser pipeline for the browser meant anyone could drop in a ZIP archive and inspect structure, complexity, and git churn without local setup.
-* **Live multiplayer rooms:** Architecture reviews usually happen with one person sharing their screen. Multiplayer rooms brought live cursors and collaborative comments onto the canvas so engineers could inspect nodes together in real time.
+- **Canvas and samples polish:** Workspace panels, blank-canvas entry, layout spacing, and a shared samples estate made the hosted app feel like a product rather than a local experiment.
+- **Static analysis and dependency discipline:** Integrating SonarCloud quality gates, strict schema validation, and automated dependency updates kept the repository stable while shipping multiple changes a day.
+- **Zero-install ZIP scanning and TraceLens in the browser:** Asking a colleague to install a CLI before they can look at a repository creates unnecessary friction. Compiling the parser pipeline for the browser meant anyone could drop in a ZIP archive and inspect structure, complexity, and git churn without local setup.
+- **Live multiplayer rooms:** Architecture reviews usually happen with one person sharing their screen. Multiplayer rooms brought live cursors and collaborative comments onto the canvas so engineers could inspect nodes together in real time.
 
 [![Live multiplayer cursors on the ArchLens canvas during a review](/assets/2026-11-21-making-software-architecture-a-living-picture/collab-cursors.jpg)](/assets/2026-11-21-making-software-architecture-a-living-picture/collab-cursors.jpg)
 
 ### Wave 3: Nested Zooms, Docs Discipline, and Editor Fit (October to November 2026)
+
 The next wave hardened the docs surface, then shipped the day-to-day capabilities teams actually needed:
 
 1. **Nested child zooms directly from any canvas node:** Real production systems are too dense to inspect on a single flat graph. Nested child zooms allow you to start at a high-level system context and drill directly into containers, services, and internal modules from any node without losing your mental model of where you are in the hierarchy.
