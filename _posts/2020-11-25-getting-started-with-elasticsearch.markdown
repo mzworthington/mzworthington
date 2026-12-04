@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Getting started with elastic search
+description: "An introductory workshop on Elasticsearch architecture, Lucene indexing and data modelling with a C# and .NET Core example."
 date:   2020-11-25 00:00:00 +0000
 category: workshops
 tags:

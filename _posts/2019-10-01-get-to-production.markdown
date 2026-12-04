@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Get to production
+description: "Notes from my Karta conference talk and workshop on CI/CD basics, fast feedback loops and deploying an app with pipelines as code."
 date:   2019-10-01 00:00:00 +0000
 category: workshops
 tags: 

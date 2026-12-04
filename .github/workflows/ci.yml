@@ -11,6 +11,14 @@ on:
         description: Deploy build to Cloudflare Pages after CI (main only)
         type: boolean
         default: true
+      devto_post_path:
+        description: Optional Jekyll post path to sync to Dev.to (e.g. _posts/2026-11-21-making-software-architecture-a-living-picture.md)
+        required: false
+        type: string
+      devto_publish:
+        description: Publish Dev.to article immediately (false creates/updates as draft)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,3 +90,34 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ steps.cloudflare-account.outputs.id }}
           command: pages deploy _site --project-name=${{ steps.cloudflare-account.outputs.pages-project }} --branch=main
+
+  publish-devto:
+    if: >
+      needs.build.result == 'success' &&
+      (needs.deploy.result == 'success' || needs.deploy.result == 'skipped') &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Determine posts to sync
+        id: posts
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "files=${{ inputs.devto_post_path }}" >> "$GITHUB_OUTPUT"
+          else
+            changed=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '_posts/' | tr '\n' ' ')
+            echo "files=${changed}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to Dev.to
+        if: steps.posts.outputs.files != ''
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          DEVTO_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.devto_publish || 'false' }}
+        run: ruby .github/scripts/publish_devto.rb ${{ steps.posts.outputs.files }}

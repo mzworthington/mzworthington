@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Making Software Architecture a Living Picture"
+description: "Why static wiki diagrams rot, and how ArchLens generates a declarative BlueprintSpec, git-churn map and blast-radius simulation from your repo."
 date: 2026-11-21 09:00:00 +0000
 category: open-source
 tags:
@@ -56,10 +57,10 @@ Moving back into hands-on engineering leadership roles, overseeing platform, dev
 
 At its core, ArchLens is a canvas, a CLI, and a few lenses for reading a codebase as architecture so you can understand it, analyse it, and share the map.
 
-Rather than asking engineers to draw boxes from scratch, ArchLens starts with the source code and git history you already have, then turns them into a structured architectural model you can explore interactively or inspect in CI. Three design choices shaped the tool from the beginning:
+Rather than asking engineers to draw boxes from scratch, ArchLens generates a structured model from source code and git history, then layers analytical lenses on top. From there you can edit the diagram directly in the canvas, collaborate on it with your peers and save it next to your code as a `BlueprintSpec` or export it to Mermaid. Three design choices shaped the tool from the beginning:
 
-### 1. Local-first and deterministic
-Architecture tooling fails adoption tests the moment it demands uploading proprietary source code to a third-party cloud or relies on opaque heuristics that return a different diagram every time you run it. ArchLens runs locally via its CLI or directly inside your browser sandbox, using deterministic static analysis so the same commit always produces the same structural baseline.
+### 1. Browser-sandboxed and deterministic
+Architecture tooling fails adoption tests the moment it demands uploading proprietary source code to a backend analysis server or relies on opaque heuristics that return a different diagram every time you run it. At [archlens.dev](https://archlens.dev), parsing runs in your browser without sending your source code to a server; if you prefer running scans offline from your terminal or in CI, you can run the CLI locally. Either way, deterministic static analysis means the same commit always produces the same structural baseline.
 
 ### 2. BlueprintSpec as plain-text Architecture as Code
 Visual exploration is essential when you are tracing a dependency chain, but diagrams still need to survive code review and version control. ArchLens centres on `BlueprintSpec`, a declarative YAML representation of your system hierarchy, boundaries, relationships, and architectural annotations. Because the blueprint lives in Git alongside your application code, architectural changes can be diffed, reviewed, and validated in pull requests like any other engineering artefact.
@@ -67,9 +68,9 @@ Visual exploration is essential when you are tracing a dependency chain, but dia
 ### 3. Multi-lens analysis rather than static box-counting
 A static dependency graph tells you what imports what, which is only a third of the story. Real architectural risk hides where structure collides with change frequency and failure modes. ArchLens layers focused analytical lenses over the core structural graph:
 
-* **Static and complexity analysis:** Multi-language Tree-sitter parsing extracts modules, boundaries, call graphs, and syntax-tree complexity scores without requiring a heavy language server setup.
-* **TraceLens (Git intelligence):** Mines commit history to surface temporal coupling (files that always change together even when no direct import exists), churn hotspots, and single-owner knowledge bottlenecks.
-* **ChaosLens (Fault simulation):** Lets you select a node or dependency edge and simulate blast radius, identifying cascading failure paths before a downstream timeout tests them in production.
+* **Static and complexity analysis:** Multi-language Tree-sitter parsing extracts modules, boundaries, call graphs and syntax-tree complexity scores without requiring a heavy language server setup. For C# and .NET repositories, it also resolves `.csproj` `<ProjectReference>` edges, cross-namespace `using` dependencies and outbound HTTP calls (`fetch`, Axios and `HttpClient` verbs).
+* **TraceLens (Git intelligence):** Mines commit history to surface temporal coupling (files that always change together even when no direct import exists), churn hotspots and single-owner knowledge bottlenecks.
+* **ChaosLens (Fault simulation):** Uses a Go/WASM Monte Carlo engine (with a TypeScript fallback) so you can select a node or dependency edge and simulate blast radius, identifying cascading failure paths before a downstream timeout tests them in production.
 * **AdviceLens (Actionable recommendations):** Evaluates the model against architectural heuristics to flag concrete issues such as cyclic dependencies, leaky domain boundaries, or overloaded shared libraries.
 
 ```mermaid
@@ -181,4 +182,4 @@ Software architecture only creates value when it helps teams make better decisio
 
 By keeping the model declarative in `BlueprintSpec`, grounding analysis in real code and git history, and making the canvas collaborative without locking your data into a proprietary format, ArchLens aims to make Architecture as Code practical for day-to-day engineering teams. Whether you are onboarding onto an unfamiliar codebase, untangling a legacy monolith, or stress-testing a service boundary before a high-traffic launch, the map should stay as current as the last commit.
 
-If you want to see how your own repositories look through that lens, try scanning a project at [archlens.dev](https://archlens.dev), or inspect the agent skills and evaluation lifecycle behind how it was built at [waykit.dev](https://waykit.dev).
+If you want to see how your own repositories look through that lens, try scanning a project at [archlens.dev](https://archlens.dev), explore the source and star the repo at [github.com/mzworthington/archlens](https://github.com/mzworthington/archlens) (or open an issue if you hit a missing language or framework pattern), or inspect the agent skills and evaluation lifecycle behind how it was built at [waykit.dev](https://waykit.dev).

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  I built a build monitor
+description: "How I built a physical CI/CD build monitor on a Raspberry Pi with Python and GPIO LEDs inside a photo frame."
 date:   2021-01-28 00:00:00 +0000
 category: guides  
 tags:

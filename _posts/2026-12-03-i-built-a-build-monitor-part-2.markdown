@@ -1,6 +1,7 @@
 ---
 layout: post
 title: I built a build monitor, part 2
+description: "Extending the Raspberry Pi build monitor with a Cloudflare web status page, PWA alerts, SwiftBar menu bar and CodeQL/SonarCloud checks."
 date: 2026-12-03 09:00:00 +0000
 category: guides
 tags:

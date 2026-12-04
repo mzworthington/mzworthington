@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Goals, Funded Bets, and Team Shape in One Board Pack"
+description: "How SteerCo links strategic goals, funded bets, team shape and empirical evidence into one board-pack workspace."
 date: 2026-12-06 09:00:00 +0000
 category: open-source
 tags:

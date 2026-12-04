@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Why Most Internal Developer Platforms Stall"
+description: "Why internal developer portals stall after the launch demo, and how to run a Backstage IDP as a living internal product."
 date: 2026-10-11 09:00:00 +0000
 category: guides
 tags:

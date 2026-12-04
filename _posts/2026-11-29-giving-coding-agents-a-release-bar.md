@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Giving Coding Agents a Release Bar
+description: "Why fat instruction files fail on production codebases, and how Waykit gives coding agents specs, TDD gates and evaluation loops."
 date: 2026-11-29 09:00:00 +0000
 category: open-source
 tags:

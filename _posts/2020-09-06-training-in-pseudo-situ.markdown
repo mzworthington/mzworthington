@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Training in pseudo situ
+description: "A nine-week training course outline for onboarding junior engineers into real autonomous teams, from inception to delivery."
 date:   2020-09-06 00:00:00 +0000
 category: guides
 tags: 

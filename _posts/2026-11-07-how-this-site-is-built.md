@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "How This Site Is Built"
+description: "Why I replaced a multi-tenant .NET Core CMS with Jekyll, GitHub Actions, Cloudflare Pages and Pulumi for low-maintenance publishing."
 date: 2026-11-07 09:00:00 +0000
 category: guides
 tags:

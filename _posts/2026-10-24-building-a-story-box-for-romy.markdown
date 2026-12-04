@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Building a story box for Romy
+description: "How I built RoMini: a laser-cut birch NFC story box running Python, FastAPI and mpv on a Raspberry Pi 4, with a local story studio powered by Gemini and ElevenLabs."
 date: 2026-10-24 09:00:00 +0100
 category: open-source
 tags:
@@ -91,7 +92,7 @@ flowchart TB
 
 The box came together on the bench before it was a thing she could put a toy on. A Pi, the NFC reader, a speaker and a lot of wiring that does not belong in her room.
 
-Most of the player was written before that wiring existed. On a laptop the same software pretends to be the box: fake reader, fake buttons, real library. I could paste a tag ID, check that a story starts, stops and remembers its place, and only then move those rules onto the Pi.
+Most of the player (Python, FastAPI and mpv) was written before that wiring existed. On a laptop the same software pretends to be the box: fake reader, fake buttons, real library. I could paste a tag ID, check that a story starts, stops and remembers its place, and only then move those rules onto the Pi.
 
 [![The laptop stand-in](/assets/2026-10-24-building-a-story-box-for-romy/harness.webp){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/harness.webp)
 
@@ -174,6 +175,6 @@ Making that story uses the network only when we ask: once for Gemini to draft, o
 
 The code is [on GitHub](https://github.com/mzworthington/RoMini). Start with the [parts and wiring](https://github.com/mzworthington/RoMini/blob/main/docs/hardware.md) if you are building a box, the [wooden cube](https://github.com/mzworthington/RoMini/blob/main/docs/fabrication.md) if you want the sheet [Cutting Edge CNC](https://cuttingedgecnc.co.uk/) laser-cut for us, or [play with the demo dashboard](https://romini.party) if you want the screens without a box. The notes for those pages stay [in the repo](https://github.com/mzworthington/RoMini/blob/main/docs/dashboard.md). How the player is put together, including the laptop that pretends to be a Pi, is [the architecture note](https://github.com/mzworthington/RoMini/blob/main/docs/architecture.md).
 
-She taps a thing she already loves on a wooden box, and she gets a story. Sometimes that is one of us, recorded. Sometimes it was written that afternoon, about her and the people around her, and a voice that is neither of ours reads it to her.
+She taps a thing she already loves on a wooden box, and she gets a story. Sometimes that is one of us, recorded. Sometimes it was written that afternoon, about her and the people around her, and a voice that is neither of ours reads it to her. If you have built something similar (or have a better way to handle ruggedised enclosures and Pi power management), compare notes or open an issue on GitHub.
 
 [![A walk through the parent pages](/assets/2026-10-24-building-a-story-box-for-romy/dashboard-tour.gif){:style="object-fit:contain;height:auto;max-height:none"}](/assets/2026-10-24-building-a-story-box-for-romy/dashboard-tour.gif)
