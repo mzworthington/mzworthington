@@ -21,6 +21,9 @@ layout: default
       {%- if site.social_links.github -%}
       <li><a href="https://github.com/{{ site.social_links.github | cgi_escape | escape }}">github.com/{{ site.social_links.github | escape }}</a></li>
       {%- endif -%}
+      {%- if site.social_links.devto -%}
+      <li><a href="https://dev.to/{{ site.social_links.devto | cgi_escape | escape }}">dev.to/{{ site.social_links.devto | escape }}</a></li>
+      {%- endif -%}
     </ul>
   </header>
     <aside class="executive-ledger">

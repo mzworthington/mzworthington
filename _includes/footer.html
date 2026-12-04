@@ -11,6 +11,9 @@
      {%- if site.social_links.github -%}
      <li><a href="https://github.com/{{ site.social_links.github | cgi_escape | escape }}" rel="noreferrer" target="_blank">github.com/{{ site.social_links.github | escape }}</a></li>
      {%- endif -%}
+     {%- if site.social_links.devto -%}
+     <li><a href="https://dev.to/{{ site.social_links.devto | cgi_escape | escape }}" rel="noreferrer" target="_blank">dev.to/{{ site.social_links.devto | escape }}</a></li>
+     {%- endif -%}
   </ul>
   {%- if page.layout == "home" -%}
   <p class="print-cv no-print">
