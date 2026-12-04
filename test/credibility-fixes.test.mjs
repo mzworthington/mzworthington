@@ -43,12 +43,6 @@ test("empty bootstrapping-software-delivery category is excluded from sitemap an
   assert.match(head, /name="robots"\s+content="noindex"/);
 });
 
-test("older technical posts display an age notice", () => {
-  const postLayout = readFileSync(new URL("../_layouts/post.html", import.meta.url), "utf8");
-  assert.match(postLayout, /class="post-age-notice"/);
-  assert.match(postLayout, /post_age_years\s*>=\s*4/);
-});
-
 test("every post asset link exists and uses the post slug folder", () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const postsDir = path.join(root, "_posts");

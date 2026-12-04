@@ -40,14 +40,6 @@ layout: default
        {%- if page.continued -%}<a href="{{ page.continued | relative_url }}">Part 2</a>{%- endif -%}
      </p>
      {%- endif -%}
-     {%- assign post_year = page.date | date: "%Y" | plus: 0 -%}
-     {%- assign current_year = site.time | date: "%Y" | plus: 0 -%}
-     {%- assign post_age_years = current_year | minus: post_year -%}
-     {%- if post_age_years >= 4 -%}
-     <p class="post-age-notice" role="note">
-       Published in {{ post_year }}. Tooling, versions, and practices described here may have changed since then.
-     </p>
-     {%- endif -%}
   </header>
   {%- if page.section_nav -%}
   {%- include section_nav.html html=content -%}

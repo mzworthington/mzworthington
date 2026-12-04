@@ -106,8 +106,7 @@ def publish_post(path, api_key, publish, existing_articles)
     'title' => title,
     'body_markdown' => clean_body_for_devto(body),
     'canonical_url' => canonical_url,
-    'tags' => normalise_tags(fm['tags']),
-    'published' => publish
+    'tags' => normalise_tags(fm['tags'])
   }
   article_payload['description'] = fm['description'].to_s if fm['description']
   image = fm['image']
@@ -117,14 +116,17 @@ def publish_post(path, api_key, publish, existing_articles)
 
   existing_id = find_existing_article_id(existing_articles, canonical_url, title)
   if existing_id
+    article_payload['published'] = true if publish
     result = api_request('PUT', "/articles/#{existing_id}", api_key, { 'article' => article_payload })
     action = 'Updated'
   else
+    article_payload['published'] = publish
     result = api_request('POST', '/articles', api_key, { 'article' => article_payload })
     action = 'Created'
   end
 
-  puts "#{action} Dev.to article for #{path} (published=#{publish}): #{result['url']}"
+  published_state = existing_id && !publish ? 'unchanged' : publish
+  puts "#{action} Dev.to article for #{path} (published=#{published_state}): #{result['url']}"
 end
 
 if __FILE__ == $PROGRAM_NAME
