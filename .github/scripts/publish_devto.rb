@@ -5,14 +5,13 @@ require 'date'
 require 'json'
 require 'net/http'
 require 'pathname'
-require 'time'
 require 'uri'
 require 'yaml'
 
 SITE_URL = 'https://mzworthington.co.uk'
 API_BASE = 'https://dev.to/api'
 KRAMDOWN_IAL_RE = /\{:[^}]+\}/
-FILENAME_RE = /^(\d{4}-\d{2}-\d{2})-(.+)\.(?:md|markdown)$/
+FILENAME_RE = /^\d{4}-\d{2}-\d{2}-(.+)\.(?:md|markdown)$/
 
 def parse_front_matter(text)
   return [{}, text] unless text.start_with?("---\n")
@@ -45,29 +44,11 @@ end
 
 def build_canonical_url(path, fm)
   match = FILENAME_RE.match(path.basename.to_s)
-  slug = match ? match[2] : path.basename(path.extname).to_s
+  slug = match ? match[1] : path.basename(path.extname).to_s
   category = fm['category'] || fm['categories'] || ''
   category = category.first if category.is_a?(Array)
   cat_slug = category.to_s.gsub(%r{^/+|/+$}, '')
   cat_slug.empty? ? "#{SITE_URL}/blog/#{slug}" : "#{SITE_URL}/blog/#{cat_slug}/#{slug}"
-end
-
-def extract_published_at(path, fm)
-  raw_date = fm['date']
-  time = case raw_date
-         when Time
-           raw_date
-         when Date
-           Time.utc(raw_date.year, raw_date.month, raw_date.day)
-         when String
-           Time.parse(raw_date) unless raw_date.strip.empty?
-         end
-
-  if time.nil? && (match = FILENAME_RE.match(path.basename.to_s))
-    time = Time.parse("#{match[1]}T00:00:00Z")
-  end
-
-  time&.utc&.iso8601
 end
 
 def api_request(method, endpoint, api_key, payload = nil)
@@ -125,10 +106,9 @@ def publish_post(path, api_key, publish, existing_articles)
     'title' => title,
     'body_markdown' => clean_body_for_devto(body),
     'canonical_url' => canonical_url,
-    'tags' => normalise_tags(fm['tags'])
+    'tags' => normalise_tags(fm['tags']),
+    'published' => publish
   }
-  published_at = extract_published_at(path, fm)
-  article_payload['published_at'] = published_at if published_at
   article_payload['description'] = fm['description'].to_s if fm['description']
   image = fm['image']
   if image.is_a?(String) && !image.empty? && !image.downcase.end_with?('.svg')
@@ -137,11 +117,9 @@ def publish_post(path, api_key, publish, existing_articles)
 
   existing_id = find_existing_article_id(existing_articles, canonical_url, title)
   if existing_id
-    article_payload['published'] = true if publish
     result = api_request('PUT', "/articles/#{existing_id}", api_key, { 'article' => article_payload })
     action = 'Updated'
   else
-    article_payload['published'] = publish
     result = api_request('POST', '/articles', api_key, { 'article' => article_payload })
     action = 'Created'
   end
@@ -156,7 +134,7 @@ if __FILE__ == $PROGRAM_NAME
     exit 1
   end
 
-  publish = ENV.fetch('DEVTO_PUBLISH', 'true').downcase == 'true'
+  publish = ENV.fetch('DEVTO_PUBLISH', 'false').downcase == 'true'
   raw_args = ARGV.reject { |arg| arg.strip.empty? }
   paths = if raw_args == ['all']
             Dir.glob('_posts/*.{md,markdown}').sort.map { |arg| Pathname.new(arg) }

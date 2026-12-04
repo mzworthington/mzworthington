@@ -18,7 +18,7 @@ on:
       devto_publish:
         description: Publish Dev.to article immediately (false creates/updates as draft)
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -119,5 +119,5 @@ jobs:
         if: steps.posts.outputs.files != ''
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          DEVTO_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.devto_publish) || 'true' }}
+          DEVTO_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.devto_publish) || 'false' }}
         run: ruby .github/scripts/publish_devto.rb ${{ steps.posts.outputs.files }}
