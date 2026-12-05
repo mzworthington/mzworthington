@@ -209,12 +209,12 @@ Try the workspace and read the full [product guide](https://steerco.mzworthingto
 - [Domain-Driven Design](https://www.domainlanguage.com/ddd/) - Eric Evans
 - [Team Topologies (2nd Edition)](https://teamtopologies.com/book) - Matthew Skelton and Manuel Pais
 - [Working Backwards](https://workingbackwards.com) - Colin Bryar and Bill Carr
-- [Making Work Visible](https://itrevolution.com/product/making-work-visible-second-edition/) - Dominica DeGrandis
+- [Making Work Visible](https://itrevolution.com/product/making-work-visible/) - Dominica DeGrandis
 - [The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel)) - Eliyahu M. Goldratt and Jeff Cox
 - [The Lean Startup](https://theleanstartup.com) - Eric Ries
-- [An Elegant Puzzle](https://lethain.com/elegant-puzzle) and [Staff Engineer](https://staffeng.com/book) - Will Larson
-- [Good Strategy Bad Strategy](https://www.penguinrandomhouse.com/books/307886/good-strategy-bad-strategy-by-richard-rumelt/) - Richard Rumelt
+- [An Elegant Puzzle](https://lethain.com/elegant-puzzle/) and [Staff Engineer](https://staffeng.com/book/) - Will Larson
+- [Good Strategy Bad Strategy](https://www.penguinrandomhouse.com/books/208668/good-strategy-bad-strategy-by-richard-rumelt/) - Richard Rumelt
 - [Project to Product](https://projecttoproduct.org) - Mik Kersten
-- [Thinking in Bets](https://www.annieduke.com) - Annie Duke
+- [Thinking in Bets](https://www.annieduke.com/thinking-in-bets/) - Annie Duke
 - [Accelerate](https://itrevolution.com/product/accelerate) - Nicole Forsgren, Jez Humble and Gene Kim
-- [Empowered and Transformed](https://www.svpg.com) - Marty Cagan
+- [Empowered](https://www.svpg.com/books/empowered-ordinary-people-extraordinary-products/) and [Transformed](https://www.svpg.com/books/transformed-moving-to-the-product-operating-model/) - Marty Cagan
