@@ -208,7 +208,7 @@ Try the workspace and read the full [product guide](https://steerco.mzworthingto
 - [EDGE: Value-Driven Digital Transformation](https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_EDGE_en.pdf) - Jim Highsmith, Linda Luu and David Robinson
 - [Domain-Driven Design](https://www.domainlanguage.com/ddd/) - Eric Evans
 - [Team Topologies (2nd Edition)](https://teamtopologies.com/book) - Matthew Skelton and Manuel Pais
-- [Working Backwards](https://workingbackwards.com) - Colin Bryar and Bill Carr
+- [Working Backwards](https://www.amazon.co.uk/Working-Backwards-Insights-Stories-Secrets/dp/1529033845) - Colin Bryar and Bill Carr
 - [Making Work Visible](https://itrevolution.com/product/making-work-visible/) - Dominica DeGrandis
 - [The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel)) - Eliyahu M. Goldratt and Jeff Cox
 - [The Lean Startup](https://theleanstartup.com) - Eric Ries
