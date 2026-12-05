@@ -5,10 +5,10 @@ description: "How SteerCo links strategic goals, funded bets, team shape and emp
 date: 2026-12-05 09:00:00 +0000
 category: open-source
 tags:
-  - Engineering Leadership
+  - Leadership
+  - Engineering Management
   - Product Strategy
   - Team Topologies
-  - Governance
 image: /assets/2026-12-05-goals-funded-bets-and-team-shape-in-one-board-pack/steering-overview.png
 code: https://github.com/mzworthington/steerco
 demo: https://steerco.mzworthington.co.uk
@@ -164,7 +164,7 @@ If DDD draws the problem-space fences, Team Topologies (including the 2nd editio
 - **Platform groupings and scope:** Rather than treating "platform" as one monolithic team, platforms can be scoped to the whole organisation, a vertical of related streams or a single stream-aligned team - and scaled as multi-team **platform groupings** when load demands it.
 - **Three interaction modes:** Relationships between teams are explicit - **X-as-a-Service**, **Collaboration** or **Facilitation** - with interaction spans tracked across the steering period in the **Timeline** view.
 - **Three lenses on one slice:** Domain (what), stream (flow) and stream-aligned team (who) point at the same slice of value rather than a reporting chain.
-- **Cognitive load as a first-class signal:** Calm mismatch cues surface platform overload, oversized teams (drawing on Will Larson's _An Elegant Puzzle_ sizing cues - around 8 healthy vs ~15 oversized) and shared streams as prompts about flow drag, not HR headcount policing.
+- **Cognitive load as a first-class signal:** Calm mismatch cues surface platform overload, oversized teams (roughly 8 healthy vs ~15 oversized) and shared streams as prompts about flow drag, not HR headcount policing.
 
 Engineering Directors and VPs still own line management, budgets and careers, and that HR structure stays off the canvas. In SteerCo, leaders sit outside the stream: they keep strategy, team shape and evidence aligned, sense cognitive load, spot fracture planes, sponsor platform and enabling teams when shared drag appears, and drive the **Inverse Conway Maneuver** - reshaping teams and interaction modes so the desired architecture can emerge, backed by _Accelerate_'s empirical finding that loosely coupled teams and architectures move faster and more reliably together.
 
@@ -210,11 +210,11 @@ Try the workspace and read the full [product guide](https://steerco.mzworthingto
 - [Team Topologies (2nd Edition)](https://teamtopologies.com/book) - Matthew Skelton and Manuel Pais
 - [Working Backwards](https://workingbackwards.com) - Colin Bryar and Bill Carr
 - [Making Work Visible](https://itrevolution.com/product/making-work-visible-second-edition/) - Dominica DeGrandis
-- [The Goal](https://www.goldratt.com) - Eliyahu M. Goldratt and Jeff Cox
+- [The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel)) - Eliyahu M. Goldratt and Jeff Cox
 - [The Lean Startup](https://theleanstartup.com) - Eric Ries
-- [An Elegant Puzzle, Staff Engineer and The Engineering Executive's Primer](https://lethain.com) - Will Larson
+- [An Elegant Puzzle](https://lethain.com/elegant-puzzle) and [Staff Engineer](https://staffeng.com/book) - Will Larson
 - [Good Strategy Bad Strategy](https://www.penguinrandomhouse.com/books/307886/good-strategy-bad-strategy-by-richard-rumelt/) - Richard Rumelt
 - [Project to Product](https://projecttoproduct.org) - Mik Kersten
 - [Thinking in Bets](https://www.annieduke.com) - Annie Duke
-- [Accelerate](https://itrevolution.com) - Nicole Forsgren, Jez Humble and Gene Kim
+- [Accelerate](https://itrevolution.com/product/accelerate) - Nicole Forsgren, Jez Humble and Gene Kim
 - [Empowered and Transformed](https://www.svpg.com) - Marty Cagan
