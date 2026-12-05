@@ -5,6 +5,7 @@ require 'date'
 require 'json'
 require 'net/http'
 require 'pathname'
+require 'time'
 require 'uri'
 require 'yaml'
 
@@ -88,16 +89,41 @@ def api_request(method, endpoint, api_key, payload = nil)
   end
 end
 
-def find_existing_article_id(articles, canonical_url, title)
+def find_existing_article(articles, canonical_url, title)
   return nil unless articles.is_a?(Array)
 
-  match = articles.find do |article|
+  articles.find do |article|
     article.is_a?(Hash) && (article['canonical_url'] == canonical_url || article['title'] == title)
   end
-  match && match['id']&.to_i
 end
 
-def publish_post(path, api_key, publish, existing_articles)
+def parse_post_date(path, fm)
+  raw_date = fm['date']
+  case raw_date
+  when Time
+    raw_date.utc
+  when Date
+    Time.utc(raw_date.year, raw_date.month, raw_date.day)
+  when String
+    stripped = raw_date.strip
+    stripped.empty? ? nil : Time.parse(stripped).utc
+  else
+    match = /^(\d{4})-(\d{2})-(\d{2})-/.match(path.basename.to_s)
+    match ? Time.utc(match[1].to_i, match[2].to_i, match[3].to_i) : nil
+  end
+rescue ArgumentError
+  nil
+end
+
+def resolve_publish_settings(post_time, publish, existing_article, now = Time.now.utc)
+  return [true, post_time.utc.iso8601] if post_time && post_time > now
+  return [true, nil] if publish
+  return [nil, nil] if existing_article && existing_article['published'] == true
+
+  [false, nil]
+end
+
+def publish_post(path, api_key, publish, existing_articles, now: Time.now.utc)
   fm, body = parse_front_matter(path.read(encoding: 'utf-8'))
   title = (fm['title'] || path.basename(path.extname)).to_s
   canonical_url = build_canonical_url(path, fm)
@@ -114,19 +140,25 @@ def publish_post(path, api_key, publish, existing_articles)
     article_payload['main_image'] = image.start_with?('/') ? "#{SITE_URL}#{image}" : image
   end
 
-  existing_id = find_existing_article_id(existing_articles, canonical_url, title)
+  post_time = parse_post_date(path, fm)
+  existing_article = find_existing_article(existing_articles, canonical_url, title)
+  published_flag, published_at = resolve_publish_settings(post_time, publish, existing_article, now)
+
+  article_payload['published'] = published_flag unless published_flag.nil?
+  article_payload['published_at'] = published_at unless published_at.nil?
+
+  existing_id = existing_article && existing_article['id']&.to_i
   if existing_id
-    article_payload['published'] = true if publish
     result = api_request('PUT', "/articles/#{existing_id}", api_key, { 'article' => article_payload })
     action = 'Updated'
   else
-    article_payload['published'] = publish
     result = api_request('POST', '/articles', api_key, { 'article' => article_payload })
     action = 'Created'
   end
 
-  published_state = existing_id && !publish ? 'unchanged' : publish
-  puts "#{action} Dev.to article for #{path} (published=#{published_state}): #{result['url']}"
+  published_state = published_flag.nil? ? 'unchanged' : published_flag
+  schedule_info = published_at ? ", published_at=#{published_at}" : ''
+  puts "#{action} Dev.to article for #{path} (published=#{published_state}#{schedule_info}): #{result['url']}"
 end
 
 if __FILE__ == $PROGRAM_NAME

@@ -18,6 +18,8 @@ Jekyll::Hooks.register :site, :post_write do |site|
 
       ext = File.extname(path)
       stem = File.basename(path, ext)
+      next if stem.match?(/\.[0-9a-f]{10}\z/)
+
       digest = Digest::SHA256.file(path).hexdigest[0, 10]
       hashed_name = "#{stem}.#{digest}#{ext}"
       hashed_path = File.join(dir, hashed_name)
@@ -30,9 +32,13 @@ Jekyll::Hooks.register :site, :post_write do |site|
   next if mapping.empty?
 
   pattern = Regexp.union(mapping.keys)
-  Dir.glob(File.join(dest, "**", "*.html")).each do |html_path|
-    content = File.read(html_path, encoding: "UTF-8")
+  targets = Dir.glob(File.join(dest, "**", "*.html"))
+  sw_path = File.join(dest, "service-worker.js")
+  targets << sw_path if File.file?(sw_path)
+
+  targets.each do |target_path|
+    content = File.read(target_path, encoding: "UTF-8")
     updated = content.gsub(pattern, mapping)
-    File.write(html_path, updated, encoding: "UTF-8") if updated != content
+    File.write(target_path, updated, encoding: "UTF-8") if updated != content
   end
 end
