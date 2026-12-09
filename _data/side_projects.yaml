@@ -76,6 +76,15 @@ projects:
       - title: I built a build monitor, part 2
         link: /blog/guides/i-built-a-build-monitor-part-2
 
+  - title: thameslink-ticker
+    description: |
+      Dark-by-default LED matrix doorway display for the Thameslink commute, driven by a Raspberry Pi Pico 2 W and a Rust Cloudflare Worker.
+    link: https://github.com/mzworthington/thameslink-ticker
+    logo: /assets/projects/thameslink-ticker.svg
+    article:
+      title: "Dark Means Good: Building a Commute Display"
+      link: /blog/open-source/dark-means-good
+
   - title: React on Cloudflare
     description: |
       Hosting, docs, and CI already wired, so day one is product work, not plumbing.

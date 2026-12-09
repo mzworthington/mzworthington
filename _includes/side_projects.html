@@ -1,4 +1,5 @@
 {%- assign side_projects_data = site.data.side_projects -%}
+{%- assign published_post_urls = site.posts | map: "url" -%}
 {%- if side_projects_data.groups or side_projects_data.projects -%}
 <section class="open-source" aria-labelledby="{% if include.standalone %}open-source-page-heading{% else %}open-source-heading{% endif %}">
   {%- if include.standalone -%}
@@ -77,12 +78,16 @@
         {%- assign article_link = article.link | strip -%}
         {%- assign article_title = article.title | strip -%}
         {%- if article_link.size > 0 and article_title.size > 0 -%}
+        {%- if article_link contains '://' or published_post_urls contains article_link -%}
         <a href="{% if article_link contains '://' %}{{ article_link | escape }}{% else %}{{ article_link | relative_url }}{% endif %}"{% if article_link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ article_title | escape }}</a>
+        {%- endif -%}
         {%- endif -%}
         {%- endfor -%}
         </span>
         {%- elsif group_article_link.size > 0 and group_article_title.size > 0 -%}
+        {%- if group_article_link contains '://' or published_post_urls contains group_article_link -%}
         <a href="{% if group_article_link contains '://' %}{{ group_article_link | escape }}{% else %}{{ group_article_link | relative_url }}{% endif %}"{% if group_article_link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ group_article_title | escape }}</a>
+        {%- endif -%}
         {%- endif -%}
       </p>
       {%- endif -%}
@@ -122,12 +127,16 @@
         {%- assign article_link = article.link | strip -%}
         {%- assign article_title = article.title | strip -%}
         {%- if article_link.size > 0 and article_title.size > 0 -%}
+        {%- if article_link contains '://' or published_post_urls contains article_link -%}
         <a href="{% if article_link contains '://' %}{{ article_link | escape }}{% else %}{{ article_link | relative_url }}{% endif %}"{% if article_link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ article_title | escape }}</a>
+        {%- endif -%}
         {%- endif -%}
         {%- endfor -%}
         </span>
         {%- elsif article_link.size > 0 and article_title.size > 0 -%}
+        {%- if article_link contains '://' or published_post_urls contains article_link -%}
         <a href="{% if article_link contains '://' %}{{ article_link | escape }}{% else %}{{ article_link | relative_url }}{% endif %}"{% if article_link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ article_title | escape }}</a>
+        {%- endif -%}
         {%- endif -%}
       </p>
       {%- endif -%}

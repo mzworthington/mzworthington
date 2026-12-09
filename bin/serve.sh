@@ -14,4 +14,4 @@ if [[ ! -f Gemfile.lock ]]; then
   exit 1
 fi
 
-exec mise exec -- bundle exec jekyll serve --livereload "$@"
+exec mise exec -- bundle exec jekyll serve --livereload --drafts "$@"
