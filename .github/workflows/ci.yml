@@ -111,7 +111,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "files=${{ inputs.devto_post_path }}" >> "$GITHUB_OUTPUT"
           else
-            changed=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '_posts/' | tr '\n' ' ')
+            changed=$(git diff --name-only --diff-filter=AMR HEAD~1 HEAD -- '_posts/' | tr '\n' ' ')
             echo "files=${changed}" >> "$GITHUB_OUTPUT"
           fi
 

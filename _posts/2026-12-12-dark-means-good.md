@@ -53,13 +53,11 @@ Good alerting is **quiet by default**: stay silent when healthy, speak clearly w
 
 To keep the display calm, the build follows two principles and one operator mental model.
 
-### Principle 1: Quiet Outside 05:00 to 08:00 (Weekdays)
+### Principle 1: Time-Boxed to When It Matters (Mon–Fri 05:00–08:00)
 
-The matrix does not run all day. The Cloudflare Worker checks UK civil time and marks the feed inactive outside **Monday to Friday, 05:00 to 08:00**, skipping upstream API calls so the Pico keeps every LED off - no standby glow, no faint pixels and no ambient light bleeding into the hallway at night or over the weekend.
+A display lighting up at midday when nobody is home, or on a Saturday when I have no intention of getting on a train, is just noise. The Cloudflare Worker checks the time and marks the feed inactive outside **Monday to Friday, 05:00 to 08:00**, skipping upstream API calls so the Pico keeps every LED off - no standby glow, no manual switch and no power wasted when nobody is commuting.
 
-There is no manual switch to remember before bed and no dashboard burning power while nobody is commuting.
-
-### Principle 2: Threshold-Triggered Escalation
+### Principle 2: Quiet by Default (Actionable Thresholds Only)
 
 Light appears on the matrix only when live rail or weather data crosses a threshold that changes my morning decision:
 
