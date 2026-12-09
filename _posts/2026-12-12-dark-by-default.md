@@ -8,10 +8,8 @@ tags:
   - Alerting
   - Embedded Systems
   - Rust
-# TODO IMAGES!
-# image:
+image: /assets/2026-12-12-dark-by-default/workbench-cancelled.jpg
 code: https://github.com/mzworthington/thameslink-ticker
-prior: /guides/i-built-a-build-monitor-part-2
 tech:
   - Rust
   - Embassy
@@ -25,11 +23,11 @@ Checking train times on your phone before leaving for the station has an annoyin
 
 I wanted to see whether the Thameslink service from Haywards Heath to London Bridge was disrupted without touching a phone screen.
 
-I built **thameslink-ticker** ([github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker)): a 64×32 RGB LED matrix driven by a Raspberry Pi Pico 2 W and a stateless Rust API on Cloudflare Workers. It sits by the front door and follows one strict rule: **dark by default**.
+I built **thameslink-ticker** ([github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker)): a 64×32 RGB LED matrix driven by a Raspberry Pi Pico 2 W and a stateless Rust API on Cloudflare Workers. It sits by the front door and follows the **quiet by default** principle - staying **dark when healthy**. Because it is an LED matrix, "dark by default" felt more fitting: when nothing needs my attention, not a single pixel lights up.
 
-<!-- TODO Image -->
+![Overhead view of the Raspberry Pi Pico 2 W on a breadboard driving the 64x32 RGB LED matrix, showing a live cancelled service (18:19 CANC), NEXT 18:31 and 9C cloudy weather inside a 2 px crimson border](/assets/2026-12-12-dark-by-default/workbench-cancelled.jpg)
 
-_(Note: The workbench photos in this post were captured with the firmware compiled with `--features always-display`, which bypasses the normal silence thresholds and forces an always-on readout to verify typography, colours and layout geometry.)_
+_(Note: The photos in this post were captured with `--features always-display`, which bypasses the normal silence thresholds)_
 
 ---
 
@@ -45,9 +43,9 @@ When teams flood chat channels with low-severity warnings, pipe every informatio
 2. **Cognitive load creeps into off-hours.** Every badge, chime and glowing indicator pulls attention away from deep work or personal recovery, even when every service is inside its SLOs.
 3. **Teams confuse visibility with observability.** A screen full of numbers does not tell an operator whether a system is healthy in two seconds. Observability answers a narrower question: _is user-facing behaviour degraded enough that a human needs to act right now?_
 
-Good alerting follows a strict contract: **stay silent when healthy, speak clearly when an actionable threshold is breached and tell the operator what changed**.
+Good alerting is **quiet by default**: stay silent when healthy, speak clearly when an actionable threshold is breached and tell the operator what changed.
 
-`thameslink-ticker` applies that same rule to a hallway wall.
+`thameslink-ticker` translates that rule literally to an LED matrix - **dark when healthy**, lit only when a commute threshold is crossed.
 
 ---
 
@@ -55,15 +53,15 @@ Good alerting follows a strict contract: **stay silent when healthy, speak clear
 
 To keep the display calm, silence is enforced at two levels: **schedule** and **state**.
 
-### 1. Quiet Outside 06:45 to 09:15 (Weekdays)
+### 1. Quiet Outside 05:00 to 08:00 (Weekdays)
 
-The matrix does not run all day. The Cloudflare Worker checks UK civil time and marks the feed inactive outside **Monday to Friday, 06:45 to 09:15**, skipping upstream API calls so the Pico keeps every LED off - no standby glow, no faint pixels and no ambient light bleeding into the hallway at night or over the weekend.
+The matrix does not run all day. The Cloudflare Worker checks UK civil time and marks the feed inactive outside **Monday to Friday, 05:00 to 08:00**, skipping upstream API calls so the Pico keeps every LED off - no standby glow, no faint pixels and no ambient light bleeding into the hallway at night or over the weekend.
 
 There is no manual switch to remember before bed and no dashboard burning power while nobody is commuting.
 
 ### 2. Dark When Commute Conditions Are Normal
 
-Even inside the 06:45–09:15 window, the matrix stays completely black (`#000000`) when trains are running on time and the weather is unremarkable.
+Even inside the 05:00–08:00 window, the matrix stays completely black (`#000000`) when trains are running on time and the weather is unremarkable.
 
 If I walk past the hallway with my coffee and the board is blank, everything is on time. There is no green tick to decode, no scrolling timetable to squint at and no phone screen to unlock - dark means go.
 
@@ -77,7 +75,7 @@ Light appears on the matrix only when live rail or weather data crosses a thresh
 
 ```mermaid
 flowchart TD
-    Wake[Poll Edge Worker] --> Window{Mon-Fri 06:45-09:15 UK?}
+    Wake[Poll Edge Worker] --> Window{Mon-Fri 05:00-08:00 UK?}
     Window -->|No| Off[Matrix Dark: Zero LEDs Lit]
     Window -->|Yes| Eval{Evaluate Commute Thresholds}
     Eval -->|Delay < 5 mins and Weather Normal| Dark[Stay Dark: Healthy Baseline]
@@ -85,7 +83,7 @@ flowchart TD
     Eval -->|Delay >= 15 mins, Cancelled or Weather Alert| Red[Crimson Border: Reroute or Work From Home]
 ```
 
-<!-- TODO image -->
+![Close-up of the 64x32 RGB LED matrix displaying a 2 px crimson border, 18:19 CANC, NEXT 18:31 and a 9C cloud icon](/assets/2026-12-12-dark-by-default/matrix-cancelled-closeup.jpg)
 
 ---
 
@@ -147,13 +145,13 @@ On the hardware side, a **Raspberry Pi Pico 2 W** drives the **Adafruit 64×32 R
 
 Splitting networking from matrix refresh across physical cores prevents a classic embedded display glitch. HUB75 panels rely on rapid, uniform row multiplexing; if a TLS handshake stalls the refresh loop for even a few milliseconds, one row lingers brighter than the rest and creates visible horizontal flicker. With Core 1 isolated from network interrupts, the panel stays rock-steady regardless of what Core 0 is doing.
 
-<!-- TODO workbench image -->
+![Close-up of the 64x32 RGB LED matrix in always-display mode showing 16:42 OK, BENCH DBG and 9C cloudy weather](/assets/2026-12-12-dark-by-default/matrix-bench-ok.jpg)
 
 ---
 
 ## Secrets, Diagnostics and Next Hardware Steps
 
-Personal hardware projects often cut corners on operational hygiene - committing Wi-Fi passwords, leaving endpoints unauthenticated or letting a silent network drop look identical to "all clear". `thameslink-ticker` handles those from the start:
+Keeping the display trustworthy in daily use comes down to three details:
 
 - **Declarative infrastructure with Pulumi:** Worker routes, bindings and custom domain configuration live in **Pulumi**, keeping edge changes repeatable in Git.
 - **Zero secrets in Git:** Upstream RDM credentials live in Cloudflare Worker secrets, while the Worker endpoint is gated behind a Bearer token managed in Bitwarden Secrets Manager (`bws`) and injected at build time.
@@ -164,4 +162,6 @@ The software side is now running on the workbench: the Cloudflare Worker filters
 - **Permanent soldering:** Move off temporary breadboard jumpers onto a soldered protoboard with strain-relieved HUB75 and 5 V connections.
 - **Building the frame:** Enclose the 64×32 matrix, Pico 2 W and power jack in a wall-mounted frame with concealed cable routing.
 
-Inspect the Rust worker, Pulumi infrastructure and Embassy firmware on GitHub at [github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker).
+![Raspberry Pi Pico 2 W wired on a breadboard with HUB75 jumper cables to the LED matrix](/assets/2026-12-12-dark-by-default/pico-breadboard.jpg)
+
+If you want to build your own - whether for a different rail corridor, a CI pipeline or anything else you check too often - the Rust worker, Pulumi infrastructure and Embassy firmware are all on GitHub at [github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker). Clone it, swap the upstream feed and try designing your next tool to be **dark by default**: low noise, lower cognitive load and only lit when it actually needs you.
