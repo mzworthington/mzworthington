@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Dark by Default: Building a Commute Display"
+title: "Dark Means Good: Building a Commute Display"
 date: 2026-12-12 09:00:00 +0000
 category: open-source
 tags:
@@ -8,7 +8,7 @@ tags:
   - Alerting
   - Embedded Systems
   - Rust
-image: /assets/2026-12-12-dark-by-default/workbench-cancelled.jpg
+image: /assets/2026-12-12-dark-means-good/workbench-cancelled.jpg
 code: https://github.com/mzworthington/thameslink-ticker
 tech:
   - Rust
@@ -25,7 +25,7 @@ I wanted to see whether the Thameslink service from Haywards Heath to London Bri
 
 I built **thameslink-ticker** ([github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker)): a 64×32 RGB LED matrix driven by a Raspberry Pi Pico 2 W and a stateless Rust API on Cloudflare Workers. It sits by the front door and follows the **quiet by default** principle - staying **dark when healthy**. Because it is an LED matrix, "dark by default" felt more fitting: when nothing needs my attention, not a single pixel lights up.
 
-![Overhead view of the Raspberry Pi Pico 2 W on a breadboard driving the 64x32 RGB LED matrix, showing a live cancelled service (18:19 CANC), NEXT 18:31 and 9C cloudy weather inside a 2 px crimson border](/assets/2026-12-12-dark-by-default/workbench-cancelled.jpg)
+![Overhead view of the Raspberry Pi Pico 2 W on a breadboard driving the 64x32 RGB LED matrix, showing a live cancelled service (18:19 CANC), NEXT 18:31 and 9C cloudy weather inside a 2 px crimson border](/assets/2026-12-12-dark-means-good/workbench-cancelled.jpg)
 
 _(Note: The photos in this post were captured with `--features always-display`, which bypasses the normal silence thresholds)_
 
@@ -33,9 +33,9 @@ _(Note: The photos in this post were captured with `--features always-display`, 
 
 ## Why Dark-by-Default Matters
 
-Most status displays - whether mounted on an office wall or sitting on a desk at home - fail because they demand attention when nothing is wrong. They glow green all day, scroll digital clocks, cycle through weather icons and train your eyes to ignore them. Once a display becomes background visual noise, you stop looking at it, which means you miss the one morning when it actually has something urgent to say.
+Most status displays - whether mounted on an office wall or sitting on a desk at home - fail because they demand attention when nothing is wrong. They glow green all day, scroll digital clocks, cycle through weather icons and train your eyes to ignore them. Once a display becomes background visual noise, you stop looking at it, which means you miss the one morning when it actually has something urgent to say. I hit the same rule with CI in [I Built a Build Monitor](/blog/guides/i-built-a-build-monitor/) and [Part 2](/blog/guides/i-built-a-build-monitor-part-2/): a wall display works best when it stays quiet until something breaks.
 
-Leading engineering teaches the same lesson at production scale. Alert fatigue is one of the fastest ways to erode operational resilience.
+Leading engineering teams teaches the same lesson at production scale: noisy systems break flow and train people to stop trusting alerts.
 
 When teams flood chat channels with low-severity warnings, pipe every informational log into an alert feed or fill walls with permanently green dashboards, three failure modes follow:
 
@@ -49,29 +49,29 @@ Good alerting is **quiet by default**: stay silent when healthy, speak clearly w
 
 ---
 
-## Off Outside Commute Hours, Quiet When Healthy
+## Two Principles, One Mental Model
 
-To keep the display calm, silence is enforced at two levels: **schedule** and **state**.
+To keep the display calm, the build follows two principles and one operator mental model.
 
-### 1. Quiet Outside 05:00 to 08:00 (Weekdays)
+### Principle 1: Quiet Outside 05:00 to 08:00 (Weekdays)
 
 The matrix does not run all day. The Cloudflare Worker checks UK civil time and marks the feed inactive outside **Monday to Friday, 05:00 to 08:00**, skipping upstream API calls so the Pico keeps every LED off - no standby glow, no faint pixels and no ambient light bleeding into the hallway at night or over the weekend.
 
 There is no manual switch to remember before bed and no dashboard burning power while nobody is commuting.
 
-### 2. Dark When Commute Conditions Are Normal
-
-Even inside the 05:00–08:00 window, the matrix stays completely black (`#000000`) when trains are running on time and the weather is unremarkable.
-
-If I walk past the hallway with my coffee and the board is blank, everything is on time. There is no green tick to decode, no scrolling timetable to squint at and no phone screen to unlock - dark means go.
-
-### 3. Threshold-Triggered Escalation
+### Principle 2: Threshold-Triggered Escalation
 
 Light appears on the matrix only when live rail or weather data crosses a threshold that changes my morning decision:
 
 - **Under 5 minutes delay (Dark):** Ignored. Minor timetable drift happens every morning on the Brighton Main Line and does not change when I leave the house.
 - **5 to 14 minutes delay (Amber):** Lights a 1 px amber border alongside the delay, weather cue and next departing service. That gives me an early nudge while finishing coffee to leave five minutes sooner.
 - **15 minutes or more delay, cancellations or severe weather (Crimson):** Switches to a 2 px crimson border. If a signal failure hits between Haywards Heath and London Bridge, a train is cancelled, or rain or frost triggers a weather alert, I see it before putting my coat on and can reroute or work from home instead of standing on a cold platform.
+
+### The Mental Model: Dark Means Good
+
+Inside the 05:00–08:00 window, the matrix stays completely black (`#000000`) when trains are running on time and the weather is unremarkable.
+
+If I walk past the hallway with my coffee and the board is blank, everything is on time. There is no green tick to decode, no scrolling timetable to squint at and no phone screen to unlock - **dark means good**.
 
 ```mermaid
 flowchart TD
@@ -83,7 +83,7 @@ flowchart TD
     Eval -->|Delay >= 15 mins, Cancelled or Weather Alert| Red[Crimson Border: Reroute or Work From Home]
 ```
 
-![Close-up of the 64x32 RGB LED matrix displaying a 2 px crimson border, 18:19 CANC, NEXT 18:31 and a 9C cloud icon](/assets/2026-12-12-dark-by-default/matrix-cancelled-closeup.jpg)
+![Close-up of the 64x32 RGB LED matrix displaying a 2 px crimson border, 18:19 CANC, NEXT 18:31 and a 9C cloud icon](/assets/2026-12-12-dark-means-good/matrix-cancelled-closeup.jpg)
 
 ---
 
@@ -132,7 +132,7 @@ Querying raw station departures without filtering lets a disruption on the Victo
 At the edge, a stateless Rust service on **Cloudflare Workers** handles all noise reduction:
 
 1. **Corridor filtering:** Queries the **National Rail / Rail Data Marketplace (RDM) Live Departure Board** (`GetDepBoardWithDetails`) for services from Haywards Heath (`HHE`) calling at London Bridge (`LBG`), keeping only Thameslink (`TL`) services and discarding unrelated branch traffic.
-2. **Delay and cancellation calculation:** Compares booked departure times against live expected times and cancellation flags across the next upcoming services.
+2. **Delay and cancellation calculation:** Compares booked departure times against live expected times and cancellation flags across upcoming services.
 3. **Weather correlation:** Queries **Open-Meteo** for Haywards Heath and London Bridge so forecast rain (`>= 50%` and `>= 0.4 mm`) or morning frost (`<= 2 °C`) surfaces as a concise weather band alongside the train status.
 4. **Compact embedded contract:** Evaluates all rules in Rust and serialises a minimal JSON payload so parsing stays allocation-free (`heapless` + `serde-json-core`) on the microcontroller.
 
@@ -145,7 +145,7 @@ On the hardware side, a **Raspberry Pi Pico 2 W** drives the **Adafruit 64×32 R
 
 Splitting networking from matrix refresh across physical cores prevents a classic embedded display glitch. HUB75 panels rely on rapid, uniform row multiplexing; if a TLS handshake stalls the refresh loop for even a few milliseconds, one row lingers brighter than the rest and creates visible horizontal flicker. With Core 1 isolated from network interrupts, the panel stays rock-steady regardless of what Core 0 is doing.
 
-![Close-up of the 64x32 RGB LED matrix in always-display mode showing 16:42 OK, BENCH DBG and 9C cloudy weather](/assets/2026-12-12-dark-by-default/matrix-bench-ok.jpg)
+![Close-up of the 64x32 RGB LED matrix in always-display mode showing 16:42 OK, BENCH DBG and 9C cloudy weather](/assets/2026-12-12-dark-means-good/matrix-bench-ok.jpg)
 
 ---
 
@@ -157,11 +157,11 @@ Keeping the display trustworthy in daily use comes down to three details:
 - **Zero secrets in Git:** Upstream RDM credentials live in Cloudflare Worker secrets, while the Worker endpoint is gated behind a Bearer token managed in Bitwarden Secrets Manager (`bws`) and injected at build time.
 - **On-demand diagnostic check:** Because a healthy board is blank, pressing the tactile button on `GP15` flashes `ALL CLEAR` (if the last edge poll succeeded) or `AUTH/NET` (if Wi-Fi, TLS or auth failed) for two seconds, then restores the previous frame.
 
-The software side is now running on the workbench: the Cloudflare Worker filters live RDM and Open-Meteo feeds, the dual-core Embassy firmware drives the 64×32 panel cleanly and `always-display` mode lets me test both train and weather layouts on demand. Two physical steps remain before it goes on the hallway wall:
+The software is running on the workbench now. Two hardware jobs remain before it goes on the hallway wall:
 
 - **Permanent soldering:** Move off temporary breadboard jumpers onto a soldered protoboard with strain-relieved HUB75 and 5 V connections.
 - **Building the frame:** Enclose the 64×32 matrix, Pico 2 W and power jack in a wall-mounted frame with concealed cable routing.
 
-![Raspberry Pi Pico 2 W wired on a breadboard with HUB75 jumper cables to the LED matrix](/assets/2026-12-12-dark-by-default/pico-breadboard.jpg)
+![Raspberry Pi Pico 2 W wired on a breadboard with HUB75 jumper cables to the LED matrix](/assets/2026-12-12-dark-means-good/pico-breadboard.jpg)
 
 If you want to build your own - whether for a different rail corridor, a CI pipeline or anything else you check too often - the Rust worker, Pulumi infrastructure and Embassy firmware are all on GitHub at [github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker). Clone it, swap the upstream feed and try designing your next tool to be **dark by default**: low noise, lower cognitive load and only lit when it actually needs you.
