@@ -12,7 +12,7 @@ tech:
   - VueJS
   - Heroku
 code: https://github.com/mzworthington/hello-karta/tree/complete
-image: /assets/2019-10-01-get-to-production/circle.webp
+image: /assets/2019-10-01-get-to-production/cover.jpg
 published: true
 ---
 

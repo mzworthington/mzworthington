@@ -9,7 +9,7 @@ tags:
     - Tech
     - CI/CD 
     - Path to Production
-image: /assets/2021-01-28-i-built-a-build-monitor/lonely.gif
+image: /assets/2021-01-28-i-built-a-build-monitor/cover.jpg
 code: https://github.com/mzworthington/gpio-build-monitor
 continued: /blog/guides/i-built-a-build-monitor-part-2
 tech:

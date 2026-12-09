@@ -11,10 +11,19 @@
 {%- assign category_label = category_slug | replace: "-", " " | capitalize -%}
 <li{% if category_slug != blank %} data-category="{{ category_slug | escape }}"{% endif %}>
   <a href="{{ post.url | relative_url }}">
-    {%- if category_label != blank -%}
-      <p class="post-grid__category">{{ category_label }}</p>
-    {%- endif -%}
-    <h3>{{ post.title | escape }}</h3>
+    <div class="post-grid__head">
+      <div class="post-grid__head-text">
+        {%- if category_label != blank -%}
+          <p class="post-grid__category">{{ category_label }}</p>
+        {%- endif -%}
+        <h3>{{ post.title | escape }}</h3>
+      </div>
+      {%- if post.image and post.image != blank and post.image != '/assets/og-folio-v3.png' -%}
+        <div class="post-grid__media">
+          <img class="post-grid__img" src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async">
+        </div>
+      {%- endif -%}
+    </div>
     {%- if post.excerpt and post.excerpt != blank -%}
       <p class="post-grid__excerpt">{{ post.excerpt | strip_html }}</p>
     {%- endif -%}

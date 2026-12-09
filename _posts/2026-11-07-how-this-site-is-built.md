@@ -14,6 +14,7 @@ tech:
   - GitHub Actions
   - Pulumi
 code: https://github.com/mzworthington/mzworthington
+image: /assets/2026-11-07-how-this-site-is-built/cover.jpg
 mermaid: true
 ---
 

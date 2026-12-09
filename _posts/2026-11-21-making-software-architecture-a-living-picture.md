@@ -9,7 +9,7 @@ tags:
   - Architecture as Code
   - Developer Tools
   - Tree Sitter
-image: /assets/2026-11-21-making-software-architecture-a-living-picture/canvas.jpg
+image: /assets/2026-11-21-making-software-architecture-a-living-picture/cover.jpg
 code: https://github.com/mzworthington/archlens
 demo: https://archlens.dev
 tech:

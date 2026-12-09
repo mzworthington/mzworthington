@@ -2,7 +2,8 @@
 layout: default
 ---
 <article itemscope itemtype="http://schema.org/BlogPosting">
-  <header>
+  <header{% if page.image and page.hero_image != false %} class="post-header--split"{% endif %}>
+    <div class="post-header__intro">
      {%- if page.category -%}
      {% assign category_name = page.category | default: "" %}
      {% assign pretty_category_name = category_name | replace: "-", " " | capitalize %}
@@ -40,6 +41,14 @@ layout: default
        {%- if page.continued -%}<a href="{{ page.continued | relative_url }}">Part 2</a>{%- endif -%}
      </p>
      {%- endif -%}
+    </div>
+    {%- if page.image and page.image != '/assets/og-folio-v3.png' and page.hero_image != false -%}
+    <figure class="post-hero">
+      <button type="button" class="post-hero__trigger" aria-label="View full-size image">
+        <img class="post-hero__img" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" loading="eager" decoding="async">
+      </button>
+    </figure>
+    {%- endif -%}
   </header>
   {%- if page.section_nav -%}
   {%- include section_nav.html html=content -%}
