@@ -23,7 +23,7 @@ Checking train times on your phone before leaving for the station has an annoyin
 
 I wanted to see whether the Thameslink service from Haywards Heath to London Bridge was disrupted without touching a phone screen.
 
-I built **thameslink-ticker** ([github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker)): a 64×32 RGB LED matrix driven by a Raspberry Pi Pico 2 W and a stateless Rust API on Cloudflare Workers. It sits by the front door and follows the **quiet by default** principle - staying **dark when healthy**. Because it is an LED matrix, "dark by default" felt more fitting: when nothing needs my attention, not a single pixel lights up.
+I built **thameslink-ticker** ([github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker)): a 64×32 RGB LED matrix driven by a Raspberry Pi Pico 2 W and a stateless Rust API on Cloudflare Workers. It sits by the front door and follows two principles - **quiet by default** and **dark when healthy** - summed up by one rule: **dark means good**. When nothing needs my attention, not a single pixel lights up.
 
 ![Overhead view of the Raspberry Pi Pico 2 W on a breadboard driving the 64x32 RGB LED matrix, showing a live cancelled service (18:19 CANC), NEXT 18:31 and 9C cloudy weather inside a 2 px crimson border](/assets/2026-12-12-dark-means-good/workbench-cancelled.jpg)
 
@@ -31,7 +31,7 @@ _(Note: The photos in this post were captured with `--features always-display`, 
 
 ---
 
-## Why Dark-by-Default Matters
+## Why Dark Means Good
 
 Most status displays - whether mounted on an office wall or sitting on a desk at home - fail because they demand attention when nothing is wrong. They glow green all day, scroll digital clocks, cycle through weather icons and train your eyes to ignore them. Once a display becomes background visual noise, you stop looking at it, which means you miss the one morning when it actually has something urgent to say. I hit the same rule with CI in [I Built a Build Monitor](/blog/guides/i-built-a-build-monitor/) and [Part 2](/blog/guides/i-built-a-build-monitor-part-2/): a wall display works best when it stays quiet until something breaks.
 
@@ -49,27 +49,29 @@ Good alerting is **quiet by default**: stay silent when healthy, speak clearly w
 
 ---
 
-## Two Principles, One Mental Model
 
-To keep the display calm, the build follows two principles and one operator mental model.
+## Principles
 
-### Principle 1: Time-Boxed to When It Matters (Mon–Fri 05:00–08:00)
+To keep the display calm, the build follows two principles - **quiet by default** and **dark when healthy** - which combine into one operator mental model: **dark means good**.
+
+### Quiet by Default (Time-Boxed & Actionable Thresholds Only)
 
 A display lighting up at midday when nobody is home, or on a Saturday when I have no intention of getting on a train, is just noise. The Cloudflare Worker checks the time and marks the feed inactive outside **Monday to Friday, 05:00 to 08:00**, skipping upstream API calls so the Pico keeps every LED off - no standby glow, no manual switch and no power wasted when nobody is commuting.
 
-### Principle 2: Quiet by Default (Actionable Thresholds Only)
-
-Light appears on the matrix only when live rail or weather data crosses a threshold that changes my morning decision:
+Inside that window, light appears on the matrix only when live rail or weather data crosses a threshold that changes my morning decision:
 
 - **Under 5 minutes delay (Dark):** Ignored. Minor timetable drift happens every morning on the Brighton Main Line and does not change when I leave the house.
 - **5 to 14 minutes delay (Amber):** Lights a 1 px amber border alongside the delay, weather cue and next departing service. That gives me an early nudge while finishing coffee to leave five minutes sooner.
 - **15 minutes or more delay, cancellations or severe weather (Crimson):** Switches to a 2 px crimson border. If a signal failure hits between Haywards Heath and London Bridge, a train is cancelled, or rain or frost triggers a weather alert, I see it before putting my coat on and can reroute or work from home instead of standing on a cold platform.
 
-### The Mental Model: Dark Means Good
 
-Inside the 05:00–08:00 window, the matrix stays completely black (`#000000`) when trains are running on time and the weather is unremarkable.
+### Dark When Healthy
 
-If I walk past the hallway with my coffee and the board is blank, everything is on time. There is no green tick to decode, no scrolling timetable to squint at and no phone screen to unlock - **dark means good**.
+Inside the 05:00–08:00 window, the matrix stays completely black (`#000000`) when trains are running on time and the weather is unremarkable. There is no "all good" green banner, no scrolling clock and no ambient status glow.
+
+### Dark Means Good
+
+Put **quiet by default** and **dark when healthy** together and the daily habit becomes effortless: if I walk past the hallway with my coffee and the board is blank, everything is on time. There is no green tick to decode, no scrolling timetable to squint at and no phone screen to unlock - **dark means good**.
 
 ```mermaid
 flowchart TD
@@ -162,4 +164,4 @@ The software is running on the workbench now. Two hardware jobs remain before it
 
 ![Raspberry Pi Pico 2 W wired on a breadboard with HUB75 jumper cables to the LED matrix](/assets/2026-12-12-dark-means-good/pico-breadboard.jpg)
 
-If you want to build your own - whether for a different rail corridor, a CI pipeline or anything else you check too often - the Rust worker, Pulumi infrastructure and Embassy firmware are all on GitHub at [github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker). Clone it, swap the upstream feed and try designing your next tool to be **dark by default**: low noise, lower cognitive load and only lit when it actually needs you.
+If you want to build your own - whether for a different rail corridor, a CI pipeline or anything else you check too often - the Rust worker, Pulumi infrastructure and Embassy firmware are all on GitHub at [github.com/mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker). Clone it, swap the upstream feed and try designing your next tool around **dark means good**: quiet by default, dark when healthy and only lit when it actually needs you.
