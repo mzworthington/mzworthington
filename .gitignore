@@ -38,3 +38,5 @@ infra/cloudflare/Pulumi.*.yaml
 
 # Waykit session MCP profile name (names only)
 .wk-mcp-profile.stamp
+
+lighthouse/
