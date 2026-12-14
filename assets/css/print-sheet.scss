@@ -1,0 +1,5 @@
+---
+# Separate print stylesheet so screen first paint is not blocked by CV print rules.
+---
+
+@use "print";

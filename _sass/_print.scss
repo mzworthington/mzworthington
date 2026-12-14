@@ -438,19 +438,6 @@
   }
 }
 
-.print-contact {
-  display: none;
-}
-
-.open-source__print-note {
-  display: none;
-}
-
-// Project sub-timeline: screen shows year range; print shows start month/year
-.project-date__start {
-  display: none;
-}
-
 @media print {
   .project-date__range {
     display: none !important;

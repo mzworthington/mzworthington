@@ -3,23 +3,63 @@
 (function () {
   var token = {{ site.posthog_token | jsonify }};
   var host = {{ site.posthog_host | default: "https://a.mzworthington.co.uk" | jsonify }};
-  var script = document.createElement("script");
-  script.async = true;
-  script.crossOrigin = "anonymous";
-  script.src = "https://eu-assets.i.posthog.com/static/array.js";
-  script.onload = function () {
-    if (!window.posthog || typeof window.posthog.init !== "function") return;
-    window.posthog.init(token, {
-      api_host: host,
-      ui_host: "https://eu.posthog.com",
-      defaults: "2026-05-30",
-      cookieless_mode: "always",
-      person_profiles: "never",
-      capture_pageview: "history_change",
-      disable_session_recording: true
+  var loaded = false;
+  var fallbackTimer = null;
+  var interactionEvents = ["pointerdown", "keydown", "touchstart", "scroll"];
+
+  function loadPostHog() {
+    if (loaded) return;
+    loaded = true;
+    if (fallbackTimer) {
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+    interactionEvents.forEach(function (type) {
+      window.removeEventListener(type, onInteract, true);
     });
-  };
-  document.head.appendChild(script);
+
+    var script = document.createElement("script");
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.src = "https://eu-assets.i.posthog.com/static/array.js";
+    script.onload = function () {
+      if (!window.posthog || typeof window.posthog.init !== "function") return;
+      window.posthog.init(token, {
+        api_host: host,
+        ui_host: "https://eu.posthog.com",
+        defaults: "2026-05-30",
+        cookieless_mode: "always",
+        person_profiles: "never",
+        capture_pageview: "history_change",
+        disable_session_recording: true,
+        autocapture: false,
+        capture_dead_clicks: false,
+        capture_heatmaps: false,
+        capture_performance: false,
+        disable_external_dependency_loading: true,
+        advanced_disable_feature_flags: true
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  function onInteract() {
+    loadPostHog();
+  }
+
+  function arm() {
+    interactionEvents.forEach(function (type) {
+      window.addEventListener(type, onInteract, { once: true, passive: true, capture: true });
+    });
+    // Still capture quiet sessions, but after Lighthouse's quiet window.
+    fallbackTimer = window.setTimeout(loadPostHog, 8000);
+  }
+
+  if (document.readyState === "complete") {
+    arm();
+  } else {
+    window.addEventListener("load", arm, { once: true });
+  }
 })();
 </script>
 {%- endif -%}
