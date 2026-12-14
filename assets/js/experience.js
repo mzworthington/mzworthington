@@ -380,30 +380,41 @@ if (typeof document !== "undefined") {
     }
   }
 
-  bindEmploymentNav();
-  bindEarlierCareerToggle();
-  experience.querySelectorAll(".projects-panel").forEach(bindProjectNav);
-  experience.querySelectorAll("section[id^='experience-'] > details").forEach(bindDetailsToggle);
+  function boot() {
+    bindEmploymentNav();
+    bindEarlierCareerToggle();
+    experience.querySelectorAll(".projects-panel").forEach(bindProjectNav);
+    experience.querySelectorAll("section[id^='experience-'] > details").forEach(bindDetailsToggle);
 
-  resetProjectDetails();
-  syncEarlierCareerTimeline();
-  updateStickyNavOffsets();
-  syncFromHash({ scroll: Boolean(window.location.hash) });
-  window.addEventListener("hashchange", function () {
-    syncFromHash({ scroll: true });
-  });
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", scheduleStickyNavOffsetUpdate);
-  mobileQuery.addEventListener("change", function () {
-    scheduleStickyNavOffsetUpdate();
-    syncFromHash();
-  });
+    resetProjectDetails();
+    syncEarlierCareerTimeline();
+    updateStickyNavOffsets();
+    syncFromHash({ scroll: Boolean(window.location.hash) });
+    window.addEventListener("hashchange", function () {
+      syncFromHash({ scroll: true });
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", scheduleStickyNavOffsetUpdate);
+    mobileQuery.addEventListener("change", function () {
+      scheduleStickyNavOffsetUpdate();
+      syncFromHash();
+    });
 
-  if (typeof ResizeObserver !== "undefined") {
-    var employmentNav = getEmploymentNav();
-    if (employmentNav) {
-      new ResizeObserver(scheduleStickyNavOffsetUpdate).observe(employmentNav);
+    if (typeof ResizeObserver !== "undefined") {
+      var employmentNav = getEmploymentNav();
+      if (employmentNav) {
+        new ResizeObserver(scheduleStickyNavOffsetUpdate).observe(employmentNav);
+      }
     }
+  }
+
+  // Deep-linked experience sections need immediate setup; otherwise idle-boot.
+  if (window.location.hash && experience.contains(document.getElementById(window.location.hash.slice(1)))) {
+    boot();
+  } else if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(boot, { timeout: 1500 });
+  } else {
+    window.setTimeout(boot, 0);
   }
 })();
 }

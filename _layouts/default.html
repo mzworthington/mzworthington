@@ -15,8 +15,12 @@
    {%- include posthog.html -%}
    <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
    <script type="module" src="{{ '/assets/js/build-status.js' | relative_url }}"></script>
+   {%- if page.layout == "post" or page.layout == "blog" or page.layout == "category" or page.layout == "page" -%}
    <script type="module" src="{{ '/assets/js/image-modal.js' | relative_url }}"></script>
+   {%- endif -%}
+   {%- if page.permalink == "/lighthouse/" -%}
    <script type="module" src="{{ '/assets/js/lighthouse-badge.js' | relative_url }}"></script>
+   {%- endif -%}
 </body>
 {%- include pwa.html -%}
 </html>

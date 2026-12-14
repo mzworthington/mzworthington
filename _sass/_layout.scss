@@ -828,3 +828,10 @@ article {
     background-color: transparent
   }
 }
+
+// Screen-only hides for print helpers (print overrides live in print-sheet.css).
+.print-contact,
+.open-source__print-note,
+.project-date__start {
+  display: none;
+}

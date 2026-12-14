@@ -1,7 +1,25 @@
 <script>
-  if ("serviceWorker" in navigator) {
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+
+  function register() {
     navigator.serviceWorker.register("/service-worker.js").catch(function () {
       // Service worker unavailable in local dev or private browsing.
     });
   }
+
+  function schedule() {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(register, { timeout: 4000 });
+      return;
+    }
+    window.setTimeout(register, 1500);
+  }
+
+  if (document.readyState === "complete") {
+    schedule();
+  } else {
+    window.addEventListener("load", schedule, { once: true });
+  }
+})();
 </script>
