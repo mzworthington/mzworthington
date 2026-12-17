@@ -52,7 +52,7 @@ If leadership still counts PRs merged, this loop looks like success.
  
 A leader's job is not to find a way to review more. It is to decide where judgement lives.
  
-Much of it has lived in pull requests, applied one diff at a time by whoever had a spare hour. More of it now belongs in the controls every change passes through: the tests, boundary rules, permissions, tier definitions and rollout safeguards. A senior engineer who improves a control makes that judgement once and applies it to every change that follows. Their job shifts from approving most diffs to owning the system that judges them, and reviewing closely where it cannot. It starts with [cleaning the estate](#clean-the-estate-starting-now), so that those controls protect only what you still need.
+Much of it has lived in pull requests, applied one diff at a time by whoever had a spare hour. More of it now belongs in the controls every change passes through: the tests, boundary rules, permissions, tier definitions and rollout safeguards. A senior engineer who improves a control makes that judgement once and applies it to every change that follows. Their job shifts from approving most diffs to owning the system that judges them, and to reviewing closely where that system cannot. It starts with [cleaning the estate](#clean-the-estate-starting-now), so that those controls protect only what you still need.
  
 The catch is that a flawed control repeats its mistake just as faithfully. So controls need named owners, their own review when they change, and regular attempts to break them.
  
@@ -104,6 +104,8 @@ If every change needs a person, review capacity still caps delivery, and under p
 | Full review | Data migrations, authentication and permissions, service accounts, network rules, dependencies and lockfiles, agent instructions such as `AGENTS.md`, runbooks and specs, MCP servers and other agent-callable tools, money, public contracts, infrastructure | Agent review and approval from an accountable owner, plus a design note if the change is significant |
  
 A module joins the approved list when its owner can show that it sits behind tested interfaces, its changes are easy to revert and its failures are visible. The pipeline cannot judge those qualities on each change, but it can check the list. Where categories overlap, the stricter tier wins, so a new dependency inside an approved module still gets full review.
+
+Added tests stay in lighter review because a passing test can agree with code that is wrong.
  
 Documentation deserves care. A file that steers an agent or an operator changes behaviour, whatever its extension.
  
