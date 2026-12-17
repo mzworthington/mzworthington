@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap"
-description: "Coding agents removed what rationed demand on engineering judgement. Leaders now have to decide where that judgement lives."
+description: "The cost of writing code used to ration demand on engineering judgement. Agents removed that cost, so leaders have to decide where judgement lives."
 date: 2026-12-19 09:00:00 +0000
 category: leadership
 tags:
@@ -23,9 +23,9 @@ It is tempting to say the bottleneck has moved to code review. I think that is o
  
 Faros AI's [April 2026 telemetry study](https://www.faros.ai/blog/ai-acceleration-whiplash-takeaways) of 22,000 developers compared low and high AI adoption within organisations. Task throughput per developer rose 34%, but median time in review rose 441%, bugs per developer rose 54% and incidents per merged PR rose 243%.
  
-Its [September follow-up](https://www.faros.ai/blog/ai-speed-trap-takeaways), which looks at teams deepening their AI use over the previous 12 months, is more mixed. Deployment frequency recovered and the rise in incidents per PR slowed sharply, to 14.5%. But average PR size was up 72%, PRs merged without any review were up 76%, time in QA was up 301% and monthly incidents were up 125%. Each change may be getting safer relative to the first shock, while the system as a whole carries more risk.
- 
-This is correlational data from a vendor that sells engineering analytics. Treat the exact numbers with care and the direction seriously.
+Its [September follow-up](https://www.faros.ai/blog/ai-speed-trap-takeaways), which looks at teams deepening their AI use over the previous 12 months, is more mixed. Deployment frequency recovered and the increase in incidents per pull request slowed to 14.5%. But average PR size was up 72%, PRs merged without any review were up 76%, time in QA was up 301% and monthly incidents were up 125%. Each change may be getting safer relative to the first shock, while the system as a whole carries more risk.
+
+This is correlational data from a vendor that sells engineering analytics. Treat the exact figures with care and the direction seriously.
  
 [DORA's 2025 report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) also found AI adoption associated with higher throughput and lower stability, with the gains concentrated in teams that had loosely coupled architectures and fast feedback.
  
@@ -33,7 +33,7 @@ Do not rely on how fast it feels. In [METR's early-2025 trial](https://metr.org/
  
 ## Why more code can mean less progress
  
-Review is not reading. A reviewer has to work out what a change was meant to do, what it might break and whether it should exist at all. A human author brings context to that conversation. With agent output, I find much of it has to be rebuilt from the diff.
+Review is not reading. A reviewer has to work out what a change was meant to do, what it might break and whether it should exist at all. A human author brings context to that conversation. With agent output, I find much of that context has to be rebuilt from the diff.
  
 When that work piles up, people skim or skip it. Weak review lets architectural drift and defects through, and the rework lands back in the same queue.
  
@@ -105,8 +105,6 @@ If every change needs a person, review capacity still caps delivery, and under p
  
 A module joins the approved list when its owner can show that it sits behind tested interfaces, its changes are easy to revert and its failures are visible. The pipeline cannot judge those qualities on each change, but it can check the list. Where categories overlap, the stricter tier wins, so a new dependency inside an approved module still gets full review.
  
-The principle: skip human review only when there is no meaningful judgement left to make, or the change cannot reach anything that matters. Formatting counts when the pipeline confirms the syntax tree or build output is identical. Generated files count when the pipeline can reproduce them exactly from an approved source. Doc edits cover typos and copy, not instructions, commands, configuration examples, legal wording or security guidance. Added tests get a person because a passing test can agree with code that is wrong.
- 
 Documentation deserves care. A file that steers an agent or an operator changes behaviour, whatever its extension.
  
 Tooling counts as isolated only if it runs in its own environment with no production credentials, no sensitive data and no network route to internal services, and the pipeline enforces all three. **A low-risk tier has to be proved, not declared.**
@@ -127,11 +125,9 @@ Three rules make tiering work:
  
 Tiers should move in both directions. As a starting point, consider moving a category or module down only after at least 30 consecutive merges with no revert or escaped defect, and then only with its owner's approval. A clean run is not proof of safety: 30 clean merges are still consistent with a failure rate of around 10%, so ask for more where the risk is higher. One serious escaped defect moves it back to full review until the gap in the controls is closed. Tune those thresholds to your own volume and risk.
  
-To check that it is working, review at least one in ten unreviewed merges after the fact, and track reverts and escaped defects by tier.
+To check that it is working, review at least one in ten unreviewed merges after the fact, and track reverts and escaped defects by tier. Be honest about capacity. If most of your changes still land in full review, tiering has not solved your problem. 
  
-Be honest about capacity. If most of your changes still land in full review, tiering has not solved your problem. Sort your last 50 merged pull requests into the three tiers before you promise anyone a speed-up.
- 
-Paths are a crude proxy for risk. A harmless-looking change can alter behaviour something else depends on, and only a test will catch it. A team therefore earns the first tier through the quality of its checks. If your tests are weak, you should not have that tier yet.
+The pipeline judges risk by which files a change touches. A one-line edit in an ordinary file can still change a result something else depends on, and only a test will catch that. Skip human review only when your checks would catch it. If they would not, you do not have that tier yet.
  
 ### 5. Let production judge, within your risk appetite
  
@@ -156,12 +152,10 @@ In the first two tiers, anything that deploys to production should roll out prog
  
 ### 6. Measure flow and stability
  
-Steer with time to first review, review queue age, lead time to production, change-failure rate and recovery time. Count the PRs merged without review too.
+Flow is how long a change waits: time to first review, review queue age and lead time to production. Stability is whether it holds: change-failure rate and recovery time. Count the pull requests merged without review too.
  
-Pair speed measures with quality ones such as revert rate and escaped defects. Targeting review queue age on its own invites rubber-stamping. No metric detects that directly, so watch for proxies: approvals that are implausibly fast for the size of the diff, falling comments per hundred lines, and defects traced to reviewed PRs. Compare against your own baseline, and never turn these into individual scorecards.
- 
-<!-- ADD YOUR EXAMPLE: a boundary rule that caught something, a plan review that changed direction, or a gate that failed. -->
- 
+Pair them with revert rate and escaped defects. Targeting review queue age on its own invites rubber-stamping. No metric detects that directly, so watch for proxies: approvals that are implausibly fast for the size of the diff, falling comments per hundred lines, and defects traced to reviewed PRs. Compare against your own baseline, and never turn these into individual scorecards.
+
 ## Clean the estate, starting now
  
 New controls on a cluttered estate protect things nobody should be running. Unused endpoints, forgotten tools, stale credentials and over-broad permissions were always debt. Agents on both sides, writing our code and probing our systems, make that debt more dangerous.
@@ -200,11 +194,8 @@ The risk is correlated error. A reviewer that shares the author's blind spots ca
  
 Scale this to the cost of being wrong. A two-person team building a throwaway prototype needs very little of it. A long-lived system with real users needs much more.
  
-- **This week:** sort your last 50 merged pull requests into the three tiers. Agree a diff-size guideline and an ownership norm, and put both in your agent configuration. Start the estate clean-up with anything exposed, privileged and unused.
+- **This week:** sort your last 50 or so merged pull requests into the three tiers. Agree a diff-size guideline and an ownership norm, and put both in your agent configuration. Start the estate clean-up with anything exposed, privileged and unused.
 - **This month:** move your most important boundary rules into CI, try design notes on significant changes and name an owner for each control. Classify changes into tiers, but keep everything in human review while you check the classification.
 - **This quarter:** baseline your flow and stability measures. Release one well-tested category from human review, with progressive rollout if it deploys to production, and check the results as a team before releasing another.
  
 Start with your two or three biggest risks. Better AI verification may ease some of this, so revisit each control as the evidence changes.
- 
-Coding agents have made it cheap to produce an answer. Deciding whether it is the right one is still the job, and it always was.
- 
