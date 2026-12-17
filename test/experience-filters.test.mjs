@@ -37,6 +37,19 @@ test("earlier career roles expand into the timeline with full details and tech",
   assert.match(script, /timeline-earlier-toggle/);
 });
 
+test("off-screen roles skip layout until interaction or the lighthouse quiet window", () => {
+  const scss = readFileSync(new URL("../_sass/_experience.scss", import.meta.url), "utf8");
+  const print = readFileSync(new URL("../_sass/_print.scss", import.meta.url), "utf8");
+  assert.match(scss, />section>section,\s*\.earlier-career\s*\{[^}]*content-visibility:\s*auto;/s);
+  assert.match(scss, /contain-intrinsic-size:\s*auto\s+36rem;/);
+  assert.match(print, /section#experience \.earlier-career\s*\{[^}]*content-visibility:\s*visible;/s);
+  assert.match(script, /setTimeout\(onInteract,\s*8000\)/);
+  assert.match(script, /addEventListener\("load", arm/);
+  assert.match(script, /pointerdown/);
+  assert.match(script, /window\.location\.hash && experience\.contains/);
+  assert.doesNotMatch(script, /requestIdleCallback\(boot/);
+});
+
 test("experience heading sits above both the timeline and employment history", () => {
   const scss = readFileSync(new URL("../_sass/_experience.scss", import.meta.url), "utf8");
   assert.match(scss, />h2\s*\{\s*grid-column:\s*1\s*\/\s*-1;\s*grid-row:\s*1;\s*\}/);

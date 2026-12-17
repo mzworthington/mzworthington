@@ -215,6 +215,12 @@
     }
 
     // —— Experience ——
+    section#experience > section > section,
+    section#experience .earlier-career {
+      content-visibility: visible;
+      contain-intrinsic-size: none;
+    }
+
     section#experience > section > section {
       margin: 0 0 0.55rem !important;
       padding: 0 0 0.4rem !important;

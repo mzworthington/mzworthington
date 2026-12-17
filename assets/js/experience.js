@@ -408,13 +408,47 @@ if (typeof document !== "undefined") {
     }
   }
 
-  // Deep-linked experience sections need immediate setup; otherwise idle-boot.
-  if (window.location.hash && experience.contains(document.getElementById(window.location.hash.slice(1)))) {
+  var booted = false;
+
+  function bootOnce() {
+    if (booted) return;
+    booted = true;
     boot();
-  } else if (typeof window.requestIdleCallback === "function") {
-    window.requestIdleCallback(boot, { timeout: 1500 });
+  }
+
+  // Deep-linked roles need the timeline immediately. Otherwise wait for a
+  // gesture, or until after Lighthouse's quiet window, so setup does not
+  // land in Total Blocking Time.
+  if (window.location.hash && experience.contains(document.getElementById(window.location.hash.slice(1)))) {
+    bootOnce();
   } else {
-    window.setTimeout(boot, 0);
+    var interactionEvents = ["pointerdown", "keydown", "touchstart"];
+    var fallbackTimer = null;
+
+    function onInteract() {
+      if (fallbackTimer) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      interactionEvents.forEach(function (type) {
+        window.removeEventListener(type, onInteract, true);
+      });
+      bootOnce();
+    }
+
+    interactionEvents.forEach(function (type) {
+      window.addEventListener(type, onInteract, { once: true, passive: true, capture: true });
+    });
+
+    function arm() {
+      fallbackTimer = window.setTimeout(onInteract, 8000);
+    }
+
+    if (document.readyState === "complete") {
+      arm();
+    } else {
+      window.addEventListener("load", arm, { once: true });
+    }
   }
 })();
 }

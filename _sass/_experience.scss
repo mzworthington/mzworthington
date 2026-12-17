@@ -236,6 +236,15 @@ section#experience {
   margin-top: 0;
   color: $nav-ink;
 
+  // Roles sit below the fold. Skip their style and layout until they near
+  // the viewport so font fallback and the first paint stay off the career tree.
+  // The sticky timeline nav is a sibling, so it is not contained.
+  >section>section,
+  .earlier-career {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 36rem;
+  }
+
   >nav {
     margin-bottom: $spacing-unit;
 
