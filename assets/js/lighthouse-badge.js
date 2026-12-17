@@ -1,11 +1,24 @@
-const link = document.querySelector("[data-lighthouse-link]");
-const summaryEl = document.querySelector("[data-lighthouse-summary]");
-const metaEl = document.querySelector("[data-lighthouse-meta]");
-const timeEl = document.querySelector("[data-lighthouse-time]");
-const emptyEl = document.querySelector("[data-lighthouse-empty]");
-const frameEl = document.querySelector("[data-lighthouse-frame]");
+export function showLighthouseReport(frame) {
+  frame.addEventListener("load", () => {
+    // Lighthouse forces `.lh-dark` when every core score is 100 (fireworks)
+    // and when the OS prefers dark. The folio page is light, so drop it
+    // before the frame is shown.
+    frame.contentDocument?.querySelector(".lh-root")?.classList.remove("lh-dark");
+    frame.hidden = false;
+  });
+  frame.src = "/lighthouse/report.html";
+}
 
-if (link || summaryEl || frameEl) {
+function boot() {
+  const link = document.querySelector("[data-lighthouse-link]");
+  const summaryEl = document.querySelector("[data-lighthouse-summary]");
+  const metaEl = document.querySelector("[data-lighthouse-meta]");
+  const timeEl = document.querySelector("[data-lighthouse-time]");
+  const emptyEl = document.querySelector("[data-lighthouse-empty]");
+  const frameEl = document.querySelector("[data-lighthouse-frame]");
+
+  if (!link && !summaryEl && !frameEl) return;
+
   fetch("/lighthouse/summary.json", { headers: { Accept: "application/json" } })
     .then((res) => (res.ok ? res.json() : null))
     .then((summary) => {
@@ -45,10 +58,9 @@ if (link || summaryEl || frameEl) {
         emptyEl.hidden = true;
       }
 
-      if (frameEl) {
-        frameEl.src = "/lighthouse/report.html";
-        frameEl.hidden = false;
-      }
+      if (frameEl) showLighthouseReport(frameEl);
     })
     .catch(() => {});
 }
+
+if (typeof document !== "undefined") boot();
