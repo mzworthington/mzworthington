@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "The Bottleneck Moved: Leading Engineering When Code Is Cheap"
-description: "Coding agents made code cheap, so review is now the constraint. Four shifts to protect flow, stability and senior engineers' attention."
+title: "Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap"
+description: "Coding agents removed what rationed demand on engineering judgement. Leaders now have to decide where that judgement lives."
 date: 2026-12-19 09:00:00 +0000
 category: leadership
 tags:
@@ -12,188 +12,199 @@ tags:
 image: /assets/2026-12-19-leading-engineering-when-code-is-cheap/cover.jpeg
 mermaid: true
 ---
-
-Coding agents did not remove the constraint on delivery. They moved it one step downstream, to human attention.
-
-The evidence is still maturing, but the direction is consistent. Faros AI's telemetry on more than 10,000 developers across 1,255 teams found that high-adoption teams completed 21% more tasks and merged 98% more pull requests, yet review time rose 91%, average PR size grew 154%, bugs per developer rose 9%, and organisation-level delivery metrics did not improve ([Faros AI, 2025](https://www.faros.ai/blog/ai-productivity-paradox-report-2025)). That is vendor data and correlational, but it matches what many engineering leaders report: more code, bigger diffs, queues that keep growing.
-
-DORA's picture has shifted over time. Its 2024 report linked a 25% increase in AI adoption to roughly 1.5% lower delivery throughput and 7.2% lower delivery stability ([TechTarget's summary](https://www.techtarget.com/searchsoftwarequality/news/366631712/Google-DORA-Software-delivery-caught-up-to-AI-coding-tools)). The 2025 report found adoption now associated with higher throughput, but still with lower stability ([DORA, 2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)). Faster is not the same as safer, and the gains concentrate in teams with loosely coupled architectures and fast feedback loops.
-
-Perception is also unreliable. In METR's randomised trial of experienced open-source developers, tasks took 19% longer with early-2025 AI tools, while the developers believed they had been 20% faster ([METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). That study was small and used older tools, so I cite it only for the gap between felt speed and measured speed. A dashboard that counts output will report success either way.
-
-When generating code becomes nearly free, **human attention, review bandwidth and architectural coherence** become the scarce resources. Leading engineering in that environment means redesigning how work flows, not celebrating higher typing speed.
-
----
-
-## Why "Faster Coding" Stalls Delivery
-
-Adding agent throughput to a traditional PR workflow exposes three failure modes quickly.
-
-1. **Review saturation.** Human comprehension does not scale linearly with token output. When one engineer opens four large agent-generated PRs in a morning, reviewers either burn out or start rubber-stamping changes they barely skimmed.
-2. **Silent architectural drift.** Every individual PR can pass local tests while system boundaries quietly rot. By default, agents optimise for making the current ticket pass, not for preserving the shape of the codebase six months from now, unless the harness tells them otherwise.
-3. **Output theatre.** If leadership still tracks PRs merged or lines changed, teams are rewarded for generating inventory rather than shipping working outcomes. Unreviewed and half-understood code is inventory, not value.
-
-Review cost does not scale linearly with line count, because review is not reading. When a human writes code, the reviewer inherits context from the author: the reasoning behind the change, the shape of their usual mistakes, a track record that calibrates how hard to look. With agent output, the reviewer has to reconstruct all of that from the diff alone, then check it against their own model of the system. Cost per line goes up at exactly the moment the number of lines goes up.
-
-These failure modes reinforce each other. A saturated queue produces rubber-stamping, rubber-stamping lets drift through, and drift creates rework that lands back in the same queue.
-
+ 
+Coding agents did not create a new constraint on delivery. They exposed the old one.
+ 
+Knowing what to build, keeping boundaries clean and deciding whether something actually works were always the hard parts. What protected us was the cost of writing code. A developer could only produce so much in a day, which quietly rationed how much everyone else had to understand, question and approve. Agents have removed that ration. Judgement is no scarcer than before, but the demand on it has exploded.
+ 
+It is tempting to say the bottleneck has moved to code review. I think that is only where it has become visible. A queue of pull requests is a queue of undecided questions: is this the right problem, is this the right design, and what happens if we are wrong? Teams that answer those badly were doing so before agents arrived. They were just doing it slowly enough to absorb the consequences. Buying more review capacity, human or automated, helps only if those questions get answered better and earlier.
+ 
+## What the evidence says
+ 
+Faros AI's [April 2026 telemetry study](https://www.faros.ai/blog/ai-acceleration-whiplash-takeaways) of 22,000 developers compared low and high AI adoption within organisations. Task throughput per developer rose 34%, but median time in review rose 441%, bugs per developer rose 54% and incidents per merged PR rose 243%.
+ 
+Its [September follow-up](https://www.faros.ai/blog/ai-speed-trap-takeaways), which looks at teams deepening their AI use over the previous 12 months, is more mixed. Deployment frequency recovered and the rise in incidents per PR slowed sharply, to 14.5%. But average PR size was up 72%, PRs merged without any review were up 76%, time in QA was up 301% and monthly incidents were up 125%. Each change may be getting safer relative to the first shock, while the system as a whole carries more risk.
+ 
+This is correlational data from a vendor that sells engineering analytics. Treat the exact numbers with care and the direction seriously.
+ 
+[DORA's 2025 report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) also found AI adoption associated with higher throughput and lower stability, with the gains concentrated in teams that had loosely coupled architectures and fast feedback.
+ 
+Do not rely on how fast it feels. In [METR's early-2025 trial](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), experienced developers took 19% longer with AI while believing they had been 20% faster. METR's [2026 update](https://metr.org/blog/2026-02-24-uplift-update/) says developers are likely getting more speed-up now, though selection effects make the new estimate unreliable. The slowdown may be history. The need to measure rather than guess is not.
+ 
+## Why more code can mean less progress
+ 
+Review is not reading. A reviewer has to work out what a change was meant to do, what it might break and whether it should exist at all. A human author brings context to that conversation. With agent output, I find much of it has to be rebuilt from the diff.
+ 
+When that work piles up, people skim or skip it. Weak review lets architectural drift and defects through, and the rework lands back in the same queue.
+ 
 ```mermaid
-flowchart TD
-  A[Coding agents: high code output] -->|more PRs| B[PR review queue saturated]
-  B -->|less scrutiny| C[Rubber-stamped reviews]
-  B -->|waiting time| D[Longer lead time to production]
-  C -->|boundaries erode| E[Architectural drift and regressions]
-  E -->|defects escape| F[Rework and incidents]
-  F -->|more rework| B
-  F -->|slower recovery| D
+flowchart LR
+  A[More agent output] --> B[More demand on judgement]
+  B --> C[Review skimmed or skipped]
+  C --> D[Drift and defects]
+  D --> E[Rework]
+  E --> B
 ```
-
-Typing was never the binding constraint. Knowing what to build, keeping boundaries clean and verifying behaviour under real conditions were. Agents now help with parts of all three, but accountability for them is still human, and so is the review cost. A developer who could only write so many careful lines a day was implicitly rate-limiting everyone who had to understand those lines. Remove that limit and the cost shows up in review, not in the editor.
-
----
-
-## Four Shifts for Engineering Leaders
-
-If you want higher throughput without trading away reliability or burning out your strongest engineers, four operating shifts matter most.
-
-### 1. Automate everything a machine can judge, including your boundaries
-
-Three things determine how much your harness catches before a human opens the PR: automated rules, readable conventions and repository shape.
-
-Stop asking senior engineers to spend human attention on things a pipeline can check deterministically. Formatting, lint, static analysis, security scans, contract tests and coverage gates belong in automated checks that run before a human ever opens the diff. A strong test suite is the cheapest scalable form of verification you have, so if you can only invest in one thing, invest there.
-
-The same logic applies to architecture, which is where most teams stop too early. Much of "does this respect our boundaries?" can be encoded as executable rules, often called architectural fitness functions (a term from _Building Evolutionary Architectures_ by Ford, Parsons and Kua):
-
-- Dependency rules that fail the build when a module imports something it should not (ArchUnit, import-linter, dependency-cruiser and similar tools).
-- Visibility constraints so internal packages cannot be reached from outside their module.
-- CODEOWNERS (a GitHub and GitLab feature; other platforms have equivalents) on boundary directories, so changes to public interfaces and shared schemas automatically route to the people accountable for them.
-- Contract tests between services, so an agent cannot quietly change an API shape that someone else depends on.
-
-This matters because boundary review is exactly what saturated humans stop doing. If your only defence against drift is a tired reviewer, you do not have a defence. Encode the rules the agent must not break, and the harness will catch violations at the speed the agent produces them.
-
-DORA's 2025 research points the same way: teams in loosely coupled architectures with fast feedback loops saw gains, while those in tightly coupled systems with slow processes saw little or none.
-
-#### Make conventions readable by agents
-
-Drift is cheaper to prevent than to review. Keeping docs, diagrams and policy as code was always good hygiene for humans, and it becomes essential with agents. Agents cannot read tribal knowledge or stale wikis. They can read repo-level instruction files, versioned Markdown, architecture specs, good test fixtures and a few exemplar modules they can imitate. A concrete starting point is an `AGENTS.md` (or your tool's equivalent) that states the diff-size limit, the boundaries that must not be crossed and where the exemplar modules live.
-
-Dedicated repositories for ways of working, baseline defaults and cross-functional requirements take this further. You can scope them per product, per team or per domain, or across engineering and disciplines such as security, data and product. Every convention you write down once in a shared, reviewable place is a class of review comment you stop writing repeatedly.
-
-#### Repository shape matters more than it used to
-
-An agent working inside one repository cannot see the callers or shared contracts that live in another, so cross-repo changes need coordination that a single workspace gives you for free. Nx makes this argument, and sells tooling for it, so weigh it accordingly ([Nx on monorepo vs polyrepo](https://nx.dev/docs/concepts/decisions/monorepo-vs-polyrepo)). It is a tendency, not a law: polyrepos can work well with strong contract tests and cross-repo context tooling, and they remain the right call when access control or team independence dominates.
-
-My default is to scope repositories around a product, so related services, contracts and boundary checks live together, and to split out only when there is a clear reason. One repository should not have to mean one deployable. The test is simple: can the agent, and the checks, see everything a change can break?
-
-That leaves human review for what machines still miss: **does this solve the right problem, and is the design actually good?**
-
-_Further reading: I wrote about the repository-level mechanics for enforcing specs, TDD and evaluation gates in [Giving Coding Agents a Release Bar](/blog/open-source/giving-coding-agents-a-release-bar/)._
-
-### 2. Move review upstream: approve intent before code exists
-
-"Review intent" only works if intent is written down somewhere reviewable. The practical answer is to move a meaningful share of review from the diff to the plan.
-
-Before an agent writes a significant change, have the author (the human who owns the work) produce a short artifact:
-
-- A one-page design note or ADR covering the problem, the approach, the alternatives rejected and the boundaries that will and will not be touched.
-- An acceptance-criteria checklist that defines done in observable behaviour, ideally as tests written first.
-- A scope statement listing the files or modules in play, so out-of-scope edits are visible immediately.
-
-A colleague reviews the plan in a few minutes, while it is still cheap to change. The agent then implements against it, and the PR review becomes a comparison: does the diff match the approved intent, and do the checks pass? Reviewers stop reverse-engineering what the change was meant to do, which is the slowest and most error-prone part of reading a large agent diff.
-
-| Stage         | Traditional PR flow                                 | Upstream-intent flow                                  |
-| ------------- | --------------------------------------------------- | ----------------------------------------------------- |
-| Before coding | Implicit in the ticket                              | Short plan, scope and test cases reviewed             |
-| During build  | Agent optimises for green local tests               | Agent implements against approved plan and rules      |
-| In PR review  | Reviewer reverse-engineers intent from a large diff | Reviewer checks diff against plan and automated gates |
-
-This is not big design up front, and it fails if it turns into that. Three guardrails keep it honest:
-
-- **Plans are cheap to revise.** If the agent discovers mid-build that the plan was wrong, the author updates the note and tells the reviewer. Divergence is expected and made visible, not forbidden.
-- **Plan review has to be cheaper than diff review to be worth it.** It usually is: it happens earlier, covers a page rather than a thousand lines, and answers one question (is this the right approach?) instead of several. If plan reviews start taking as long as diff reviews, the notes are too long.
-- **The author must understand the plan.** Agents can draft design notes too. The ownership norm below applies: if the author cannot defend the note in review, they do not own the change.
-
-For trivial changes, skip this. The point is a proportionate gate: the bigger the blast radius, the more intent you review before any code is written.
-
+ 
+If leadership still counts PRs merged, this loop looks like success.
+ 
+## Decide where judgement lives
+ 
+A leader's job is not to find a way to review more. It is to decide where judgement lives.
+ 
+Much of it has lived in pull requests, applied one diff at a time by whoever had a spare hour. More of it now belongs in the controls every change passes through: the tests, boundary rules, permissions, tier definitions and rollout safeguards. A senior engineer who improves a control makes that judgement once and applies it to every change that follows. Their job shifts from approving most diffs to owning the system that judges them, and reviewing closely where it cannot. It starts with [cleaning the estate](#clean-the-estate-starting-now), so that those controls protect only what you still need.
+ 
+The catch is that a flawed control repeats its mistake just as faithfully. So controls need named owners, their own review when they change, and regular attempts to break them.
+ 
+## Six shifts
+ 
+### 1. Automate what a machine can judge
+ 
+Human judgement should not be spent on anything a pipeline can check deterministically: formatting, lint, static analysis, security scans, contract tests and coverage. If you can invest in only one thing, invest in a strong test suite.
+ 
+Go further and encode your architecture. _Building Evolutionary Architectures_ calls these checks fitness functions:
+ 
+- Dependency rules that fail the build on a forbidden import (ArchUnit, import-linter, dependency-cruiser).
+- Visibility constraints that keep internal packages internal.
+- Contract tests, so an agent cannot quietly change an API someone depends on.
+- CODEOWNERS on public interfaces and shared schemas, to route changes to the people accountable.
+ 
+Write your conventions where agents can read them, such as an `AGENTS.md` that states the diff-size limit, the boundaries not to cross and the modules worth imitating. Every convention written down once is a review comment you stop repeating.
+ 
+Make sure agents and checks can see everything a change could break. I default to scoping repositories around a product, though polyrepos work well with strong contract tests and cross-repo context.
+ 
+### 2. Review intent before code exists
+ 
+Before a significant change, the human who owns it writes a short note: the problem, the approach, the alternatives rejected, the boundaries in play and what done looks like, ideally as tests. A change is significant if it is hard to reverse, alters a boundary or spans several modules. A colleague challenges the note while changing course is still cheap. PR review then asks a narrower question: does the diff match the agreed intent, and do the checks pass?
+ 
+| Stage | Traditional PR flow | Upstream-intent flow |
+| --- | --- | --- |
+| Before coding | Intent implicit in the ticket | Short plan, scope and test cases reviewed |
+| During build | Agent optimises for green tests | Agent works to an agreed plan and rules |
+| In review | Reviewer reverse-engineers intent | Reviewer checks diff against plan and gates |
+ 
+This is not big design up front. Plans can change mid-build, provided the change is visible. Trivial work skips the step.
+ 
+Plan review also costs senior time, and a good plan does not guarantee a good implementation. Trial it and check whether total review effort falls. If it only adds a second queue, shorten the notes or narrow which changes need one.
+ 
 ### 3. Shrink the blast radius
-
-Large diffs break both flow and safety. A 1,200-line agent PR is almost impossible to review well and risky to deploy, even when every test is green.
-
-Set an explicit norm around **small, reversible vertical slices**. Smaller changes move through review in minutes, isolate failures and let teams roll back a bad assumption in one step instead of through a panic revert. This is also the most consistently supported advice here: DORA's AI Capabilities Model names working in small batches as a practice that amplifies the benefit of AI, precisely because AI can generate large blocks of code that are hard to review and test ([DORA AI Capabilities Model](https://cloud.google.com/blog/products/ai-machine-learning/from-adoption-to-impact-putting-the-dora-ai-capabilities-model-to-work)).
-
-A few practical notes:
-
-- **Feature flags are a tool, not a default.** They let you ship incomplete work safely and roll back with a config change, but they carry costs: flag debt, combinatorial test states and surprising interactions between flags. Give every flag an owner and an expiry date, and make removal part of the definition of done. Many small changes do not need a flag at all, since purely additive or dark-launched code can often ship without one, depending on your deployment model.
-- **Small PRs can overload reviewers in a different way.** Twenty tiny PRs with no context are as hard to follow as one giant one. Use a parent plan or epic that explains the sequence, and stacked PRs where changes depend on each other, so reviewers keep the big picture. Stacked-PR tooling varies by platform, so check what yours supports.
-- **Put the limit in the agent's instructions.** A diff-size guideline in the repo's agent configuration (for example, a target of a few hundred changed lines, with larger work split into stages) prevents the problem at the source instead of in review.
-
-### 4. Measure flow and stability, not typing speed
-
-When code is cheap, output metrics lie. Measuring how much code a team generates only tells you how fast your review queue is filling up.
-
-Steer with flow and stability signals instead:
-
-- **Time to first review:** how long a PR waits before anyone looks at it. This diagnoses review capacity.
-- **Review WIP age:** how long pull requests sit waiting for feedback or merge. This diagnoses flow. The two fail differently, so track both.
-- **Lead time to production:** time from first commit to live traffic, not from prompt to PR. If approved intent is part of your flow, decide whether the clock starts at plan approval or first commit, and say which, so teams cannot game the boundary.
-- **Change-failure rate and recovery time:** whether higher throughput is holding steady in production or creating hidden rework.
-
-Compare these against your own pre-agent baseline rather than industry benchmarks, and keep three cautions in mind. First, any metric you target can be gamed, and pressure to cut review WIP age is exactly what produces rubber-stamping. Pair it with a quality counter-signal such as revert rate, post-merge defect rate or escaped bugs, and watch the pair together. Second, none of these metrics detects rubber-stamping directly. Watch proxies: approval time relative to diff size, comments per hundred lines and post-merge defects traced to reviewed PRs. A review that takes forty seconds on a four-hundred-line diff is a signal, not a success. Third, these are instruments for steering the system, not for grading individuals. The moment they become personal scorecards, people optimise the number instead of the outcome.
-
-If PR volume is up while lead time and change-failure rate are climbing, you are filling the review queue faster than you are shipping.
-
----
-
-## Questions Every Team Will Ask
-
-### Can agents review agents?
-
-Yes, and it is worth doing, within limits. An AI reviewer is a good first pass on bounded questions: does the diff match the approved plan, are new branches tested, are there obvious bugs? It reduces the load on humans.
-
-Its weakness is correlated error. Research on LLM judges shows models tend to favour their own output ([Do LLM Evaluators Prefer Themselves?](https://arxiv.org/html/2504.03846v3)), and a 2026 preprint found that the same action can be rated more favourably when it is implicitly attributed to the rating model ([Self-Attribution Bias](https://arxiv.org/html/2603.04582v1)). A reviewer built on the same model as the author can therefore approve the same mistake. The evidence is mixed and much of it is preprint, and some studies find little self-preference in narrower settings, so treat this as a reason for caution rather than a proven law.
-
-In practice:
-
-- Use a different model, or a separately prompted reviewer with access to the spec and not just the diff.
-- Run deterministic checks before any model opinion.
-- Keep a human approval for anything touching boundaries, data or money.
-
-Checking a diff against a written plan is where AI review is strongest. Judging whether the design is good is where it is weakest. Treat it as another automated check in the pipeline, ahead of the human, and never as the final approval on anything that matters.
-
-### Who owns the code when an agent writes it?
-
-The person who directed the agent and opened the PR owns it, exactly as they would own code they typed themselves. "The agent wrote it" is not an explanation in a post-incident review. Stating this norm explicitly also fixes a quiet incentive problem: nobody should be able to ship what they have not understood and then disown it.
-
-### How do junior engineers grow?
-
-If seniors review and agents write, juniors risk never building the judgment that review requires. DORA's 2025 research flagged the erosion of the traditional apprenticeship path as a risk, which is why this needs to be deliberate rather than left to chance. Protect the learning path: have juniors write the design note before the agent codes, explain the generated diff in their own words in the PR description and take on review of small, well-scoped changes. The skill that matters most now is evaluating code you did not write, so teach it on purpose.
-
----
-
-## What Would Change This Advice
-
-Part of this is a transitional problem. If AI-assisted review and verification improve fast enough, some of the human bottleneck will ease, and some of the shift to upstream review may relax. I would watch two things: whether independent AI review catches real defects at a rate that justifies reducing human review on low-risk changes, and whether your own review WIP age and change-failure rate stay flat after you remove a control.
-
-The controls here also cost something to build. Start with your two or three highest-risk boundaries and your slowest checks, not everything at once.
-
----
-
-## Where This Advice Does Not Apply
-
-A two-person team shipping a prototype does not need a plan-review gate or fitness functions, and for throwaway code, speed may genuinely be the right trade. The further you move toward long-lived systems, many contributors and real users, the more of this applies. Scale the controls to the cost of being wrong.
-
----
-
-## A Starter Plan
-
-If you want to act on this without a reorganisation:
-
-- **This week:** agree a diff-size guideline and an ownership norm. Write both into your agent configuration and contribution guide.
-- **This month:** move mechanical checks and your most important boundary rules into CI, and introduce a short design note for any change above a size threshold.
-- **This quarter:** baseline time to first review, review WIP age, lead time and change-failure rate, pair each with a quality counter-signal and review them as a team every few weeks.
-
----
-
-## Protect the Scarce Resource
-
-Good engineering leadership has always been about protecting flow, clarity and ownership. Coding agents do not change that job; they raise the stakes on it. Attention is the budget you are actually managing, so spend it where only humans can: on intent, on design and on the boundaries that keep the system understandable.
+ 
+A 1,200-line agent PR is hard to review and risky to deploy, even with green tests. Make small, reversible slices the norm and put the size limit in the agent's instructions. DORA's [AI Capabilities Model](https://cloud.google.com/blog/products/ai-machine-learning/from-adoption-to-impact-putting-the-dora-ai-capabilities-model-to-work) identifies small batches as a practice that amplifies the benefit of AI.
+ 
+Twenty tiny PRs with no context are no better than one giant one, so link them to a parent plan. Feature flags help ship incomplete work safely, but give each an owner and an expiry date.
+ 
+### 4. Make human review the exception you design for
+ 
+If every change needs a person, review capacity still caps delivery, and under pressure the choice of what to skim gets made by whoever is most tired. Decide it in advance instead.
+ 
+| Tier | What belongs here | What it needs to merge |
+| --- | --- | --- |
+| No human review | Verified formatting, reproducible generated files, minor edits to human-facing docs, isolated tooling (see below) | All checks pass |
+| Lighter review | Added tests, and changes inside modules on an approved list | Checks, agent review and a quick human look at intent and diff |
+| Full review | Data migrations, authentication and permissions, service accounts, network rules, dependencies and lockfiles, agent instructions such as `AGENTS.md`, runbooks and specs, MCP servers and other agent-callable tools, money, public contracts, infrastructure | Agent review and approval from an accountable owner, plus a design note if the change is significant |
+ 
+A module joins the approved list when its owner can show that it sits behind tested interfaces, its changes are easy to revert and its failures are visible. The pipeline cannot judge those qualities on each change, but it can check the list. Where categories overlap, the stricter tier wins, so a new dependency inside an approved module still gets full review.
+ 
+The principle: skip human review only when there is no meaningful judgement left to make, or the change cannot reach anything that matters. Formatting counts when the pipeline confirms the syntax tree or build output is identical. Generated files count when the pipeline can reproduce them exactly from an approved source. Doc edits cover typos and copy, not instructions, commands, configuration examples, legal wording or security guidance. Added tests get a person because a passing test can agree with code that is wrong.
+ 
+Documentation deserves care. A file that steers an agent or an operator changes behaviour, whatever its extension.
+ 
+Tooling counts as isolated only if it runs in its own environment with no production credentials, no sensitive data and no network route to internal services, and the pipeline enforces all three. **A low-risk tier has to be proved, not declared.**
+ 
+PostHog shows why "internal" is not enough. In [an attack between 6 and 8 December 2026](https://posthog.com/blog/posthog-attack-dec-2026), a bug in its MCP server let an attacker send requests to internal services, including a deprecated endpoint with a SQL injection flaw. Further weaknesses gave the attacker elevated access. The attacker viewed the names and email addresses of 321 customers, and took 329 AI provider keys that had been stored in plain text in data such as LLM traces and queries. PostHog does not attribute the attack to agent-written code or weak review. The lessons are about reach and exposure:
+ 
+- **Deny internal traffic by default.** PostHog now allows each service, including its MCP server, to connect only to what it needs.
+- **Limit what each service can do.** The compromised service could read every database table.
+- **Remove what you no longer use.** A deprecated endpoint is still part of your attack surface.
+- **Keep secrets out of logs and traces.** Stored in plain text, the logs become a secret store. PostHog says it is now removing keys from AI data before storing it.
+- **Make failure visible.** An AI-driven log tool raised the alert, but some services and internal traffic had no logs.
+ 
+Three rules make tiering work:
+ 
+1. **The pipeline assigns the tier, not the author.** It goes by the paths and kinds of change touched. Anyone can move a change up a tier.
+2. **Unclassified means full review.** A change earns its way into a lower tier.
+3. **The gates protect themselves.** Weakening a test, editing CI or changing the tier rules always gets full review.
+ 
+Tiers should move in both directions. As a starting point, consider moving a category or module down only after at least 30 consecutive merges with no revert or escaped defect, and then only with its owner's approval. A clean run is not proof of safety: 30 clean merges are still consistent with a failure rate of around 10%, so ask for more where the risk is higher. One serious escaped defect moves it back to full review until the gap in the controls is closed. Tune those thresholds to your own volume and risk.
+ 
+To check that it is working, review at least one in ten unreviewed merges after the fact, and track reverts and escaped defects by tier.
+ 
+Be honest about capacity. If most of your changes still land in full review, tiering has not solved your problem. Sort your last 50 merged pull requests into the three tiers before you promise anyone a speed-up.
+ 
+Paths are a crude proxy for risk. A harmless-looking change can alter behaviour something else depends on, and only a test will catch it. A team therefore earns the first tier through the quality of its checks. If your tests are weak, you should not have that tier yet.
+ 
+### 5. Let production judge, within your risk appetite
+ 
+No reviewer can predict everything from a diff. Some judgement belongs after merge, provided a bad change reaches few people and can be withdrawn quickly.
+ 
+- **Canary releases** send a change to a small share of traffic and compare errors, latency and key business measures with the current version.
+- **Automatic rollback** withdraws it when those measures cross thresholds agreed in advance.
+- **Feature flags and kill switches** separate deploying from releasing, and turn behaviour off without a redeploy.
+- **Shadow traffic** runs new code against real requests without serving its responses. Side effects such as writes, emails and payments must be stubbed.
+ 
+How far to lean on these depends on two things. Risk appetite: what harm, to how many people, for how long, is acceptable for this service? A recommendations panel and a payments ledger deserve different answers. And code maturity: can you trust your signals?
+ 
+| If your codebase has | Then |
+| --- | --- |
+| Weak tests and little observability | Keep human review and build these first |
+| Good tests, useful alerts, manual rollback | Canary with a person watching |
+| Trusted tests, clear service objectives, rehearsed rollback | Automate promotion and rollback for suitable tiers |
+ 
+Canaries have blind spots. Low-traffic paths may produce too little signal, slow data corruption can surface weeks later, and rolling back code does not recover leaked data or unsend a payment. Where harm cannot be reversed, judge before release.
+ 
+In the first two tiers, anything that deploys to production should roll out progressively with automatic rollback. If you cannot do that for a change, keep it in full review. Use the same safeguards for full-review changes wherever possible, as an addition to approval rather than a replacement.
+ 
+### 6. Measure flow and stability
+ 
+Steer with time to first review, review queue age, lead time to production, change-failure rate and recovery time. Count the PRs merged without review too.
+ 
+Pair speed measures with quality ones such as revert rate and escaped defects. Targeting review queue age on its own invites rubber-stamping. No metric detects that directly, so watch for proxies: approvals that are implausibly fast for the size of the diff, falling comments per hundred lines, and defects traced to reviewed PRs. Compare against your own baseline, and never turn these into individual scorecards.
+ 
+<!-- ADD YOUR EXAMPLE: a boundary rule that caught something, a plan review that changed direction, or a gate that failed. -->
+ 
+## Clean the estate, starting now
+ 
+New controls on a cluttered estate protect things nobody should be running. Unused endpoints, forgotten tools, stale credentials and over-broad permissions were always debt. Agents on both sides, writing our code and probing our systems, make that debt more dangerous.
+ 
+Start immediately, with whatever is reachable and privileged:
+ 
+- Delete unused endpoints, services, tools, feature flags and dependencies.
+- Revoke stale credentials and cut permissions back to what each service needs.
+- Give everything that remains an owner.
+- Trace the paths *between* things: what can call what, using which identity.
+ 
+That last one matters because no single pull request shows it. PostHog's attacker crossed an MCP server, a deprecated endpoint and a flawed access check. Make tracing these paths a regular exercise, not a one-off.
+ 
+This is also how teams earn the focus to write better code: less to understand, less to patch and less for a change to break. Removal carries its own risk, so check usage, delete in small steps and keep a way back.
+ 
+## Keep your judges close to the code
+ 
+A senior engineer who stops reading code will slowly lose the knowledge that made their controls good. Fewer approvals should not mean less contact. Some things worth trying:
+ 
+- Rotate ownership of controls, so understanding does not sit with one person.
+- Use the sampled merges as a learning session, not just an audit.
+- Have seniors still build and debug in the riskiest parts of the system.
+- After an escaped defect, ask which judgement was missing and where it should live.
+ 
+## Three questions teams will ask
+ 
+**Can agents review agents?** Yes, as a first pass. They are useful for bounded questions: does the diff match the plan, are new branches tested, are there obvious bugs? Faros's September data associates heavy use of agentic review with faster first reviews and lower change-failure rates, although unreviewed merges kept rising.
+ 
+The risk is correlated error. A reviewer that shares the author's blind spots can approve the same mistake, and research suggests models can [favour their own output](https://arxiv.org/html/2504.03846v3). The evidence is still mixed, but it is cheap to be careful: use a different model or a separately prompted reviewer, give it the spec as well as the diff, and run deterministic checks first.
+ 
+**Who owns agent-written code?** The person who directed the agent and opened the PR. "The agent wrote it" is not an explanation in a post-incident review.
+ 
+**How do juniors develop judgement?** Deliberately. Have them write the design note before the agent codes, explain the diff in their own words and review small, well-scoped changes.
+ 
+## Where to start
+ 
+Scale this to the cost of being wrong. A two-person team building a throwaway prototype needs very little of it. A long-lived system with real users needs much more.
+ 
+- **This week:** sort your last 50 merged pull requests into the three tiers. Agree a diff-size guideline and an ownership norm, and put both in your agent configuration. Start the estate clean-up with anything exposed, privileged and unused.
+- **This month:** move your most important boundary rules into CI, try design notes on significant changes and name an owner for each control. Classify changes into tiers, but keep everything in human review while you check the classification.
+- **This quarter:** baseline your flow and stability measures. Release one well-tested category from human review, with progressive rollout if it deploys to production, and check the results as a team before releasing another.
+ 
+Start with your two or three biggest risks. Better AI verification may ease some of this, so revisit each control as the evidence changes.
+ 
+Coding agents have made it cheap to produce an answer. Deciding whether it is the right one is still the job, and it always was.
+ 

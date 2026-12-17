@@ -14,4 +14,6 @@ if [[ ! -f Gemfile.lock ]]; then
   exit 1
 fi
 
-exec mise exec -- bundle exec jekyll serve --livereload --drafts "$@"
+# Local preview includes drafts and posts dated after today.
+# Production builds omit both flags, so scheduled posts stay hidden until their date.
+exec mise exec -- bundle exec jekyll serve --livereload --drafts --future "$@"
