@@ -587,7 +587,7 @@
   // Experience: editorial list rules (teal vertical bars)
   section#experience {
     >nav {
-      background-color: color-mix(in srgb, var(--background-color) 92%, transparent);
+      background-color: var(--background-color);
       border-bottom-color: var(--border-color-01);
     }
 
@@ -629,7 +629,7 @@
 
       .projects-panel {
         >nav {
-          background-color: color-mix(in srgb, var(--background-color) 92%, transparent);
+          background-color: var(--background-color);
           border-bottom-color: var(--border-color-01);
         }
 

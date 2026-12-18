@@ -50,6 +50,21 @@ test("off-screen roles skip layout until interaction or the lighthouse quiet win
   assert.doesNotMatch(script, /requestIdleCallback\(boot/);
 });
 
+test("experience timeline bars hide the text scrolling underneath", () => {
+  const folio = readFileSync(new URL("../_sass/_folio-layout.scss", import.meta.url), "utf8");
+  const experience = folio.match(/section#experience\s*\{([\s\S]*?)\n  footer \{/);
+  assert.ok(experience, "folio styles the experience section");
+  assert.doesNotMatch(experience[1], /color-mix\([^)]*transparent\)/);
+  assert.match(
+    experience[1],
+    />nav\s*\{[^}]*background-color:\s*var\(--background-color\)/s,
+  );
+  assert.match(
+    experience[1],
+    /\.projects-panel\s*\{[^}]*?>nav\s*\{[^}]*background-color:\s*var\(--background-color\)/s,
+  );
+});
+
 test("experience heading sits above both the timeline and employment history", () => {
   const scss = readFileSync(new URL("../_sass/_experience.scss", import.meta.url), "utf8");
   assert.match(scss, />h2\s*\{\s*grid-column:\s*1\s*\/\s*-1;\s*grid-row:\s*1;\s*\}/);
