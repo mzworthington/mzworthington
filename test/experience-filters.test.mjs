@@ -65,6 +65,49 @@ test("experience timeline bars hide the text scrolling underneath", () => {
   );
 });
 
+test("timeline role suffix toggles its projects and collapse returns to the role", () => {
+  assert.match(template, /class="timeline-tree__toggle"/);
+  assert.match(template, /aria-expanded="false"/);
+  assert.match(
+    template,
+    /class="timeline-tree__count">\{\{ job\.projects\.size \}\}<\/span>/,
+  );
+  assert.doesNotMatch(template, /<details class="timeline-tree">/);
+  assert.doesNotMatch(
+    template,
+    /class="timeline-tree__toggle"[\s\S]{0,120}>Projects</,
+  );
+  assert.match(script, /function setJobProjectsOpen\(/);
+  assert.match(script, /setJobProjectsOpen\(jobSection, open, true\)/);
+  assert.match(script, /if \(snap\) scrollToJobSection\(jobSection\)/);
+});
+
+test("opening a role's projects snaps to that role title", () => {
+  assert.match(script, /if \(snap\) scrollToJobSection\(jobSection\)/);
+  assert.match(script, /setJobProjectsOpen\(jobSection, open, true\)/);
+  assert.match(script, /snapJobProjects = true/);
+  assert.match(script, /setJobProjectsOpen\(jobSection, details\.open, snap\)/);
+});
+
+test("role scrolls clear the sticky site header", () => {
+  const offset = script.slice(script.indexOf("function getEmploymentStickyOffset"));
+  const body = offset.slice(0, offset.indexOf("function getProjectNavOffset"));
+  assert.match(body, /querySelector\("\.site-header"\)/);
+  assert.match(body, /getBoundingClientRect\(\)\.bottom/);
+});
+
+test("desktop timeline nests projects under the role and drops the second bar", () => {
+  const scss = readFileSync(new URL("../_sass/_experience.scss", import.meta.url), "utf8");
+  assert.match(template, /class="timeline-tree"/);
+  assert.match(
+    template,
+    /class="timeline-tree"[\s\S]*href="#experience-\{\{ slug \}\}-project-\{\{ project_slug \}\}"/,
+  );
+  const desktop = scss.slice(scss.indexOf("@media screen and (min-width: $broadsheet-desktop)"));
+  assert.match(desktop, /\.timeline-tree\s*\{[^}]*display:\s*flex/s);
+  assert.match(desktop, /\.projects-panel\s*>\s*nav\s*\{[^}]*display:\s*none/s);
+});
+
 test("experience heading sits above both the timeline and employment history", () => {
   const scss = readFileSync(new URL("../_sass/_experience.scss", import.meta.url), "utf8");
   assert.match(scss, />h2\s*\{\s*grid-column:\s*1\s*\/\s*-1;\s*grid-row:\s*1;\s*\}/);

@@ -21,6 +21,19 @@
             {% endif %}
             {{ job.name }}
           </a>
+          {% if job.projects.size > 1 %}
+          <button type="button" class="timeline-tree__toggle" aria-expanded="false" aria-controls="timeline-{{ slug }}-projects" aria-label="Projects">
+            <span class="timeline-tree__count">{{ job.projects.size }}</span>
+          </button>
+          <ul id="timeline-{{ slug }}-projects" class="timeline-tree" hidden>
+            {% for project in job.projects %}
+            {% assign project_slug = project.slug | default: project.name | slugify %}
+            <li>
+              <a href="#experience-{{ slug }}-project-{{ project_slug }}">{{ project.name }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
         </li>
         {% endunless %}
         {% endfor %}

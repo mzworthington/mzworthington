@@ -94,6 +94,11 @@ if (typeof document !== "undefined") {
       return employmentNav.getBoundingClientRect().bottom + 8;
     }
 
+    var header = document.querySelector(".site-header");
+    if (header) {
+      return Math.ceil(header.getBoundingClientRect().bottom) + 8;
+    }
+
     return 40;
   }
 
@@ -138,9 +143,20 @@ if (typeof document !== "undefined") {
   function scrollNavTimelineToActive(nav) {
     if (!nav) return;
 
-    var activeItem = nav.querySelector("ul > li.is-active");
+    var activeItems = nav.querySelectorAll("li.is-active");
+    var activeItem = activeItems.length ? activeItems[activeItems.length - 1] : null;
     var list = nav.querySelector("ul");
     if (!activeItem || !list) return;
+
+    if (nav.scrollHeight > nav.clientHeight + 4) {
+      var navRect = nav.getBoundingClientRect();
+      var itemRect = activeItem.getBoundingClientRect();
+      if (itemRect.top < navRect.top + 8 || itemRect.bottom > navRect.bottom - 8) {
+        var nextTop =
+          itemRect.top - navRect.top + nav.scrollTop - nav.clientHeight / 2 + itemRect.height / 2;
+        nav.scrollTo({ top: Math.max(0, nextTop), behavior: "smooth" });
+      }
+    }
 
     var listRect = list.getBoundingClientRect();
     var itemRect = activeItem.getBoundingClientRect();
@@ -204,6 +220,16 @@ if (typeof document !== "undefined") {
     }
   }
 
+  function jobSectionForProject(projectSection) {
+    var panel = projectSection && projectSection.closest(".projects-panel");
+    return panel && panel.closest("section[id^='experience-']");
+  }
+
+  function openTimelineBranch(projectSection) {
+    var jobSection = jobSectionForProject(projectSection);
+    if (jobSection) setJobProjectsOpen(jobSection, true, false);
+  }
+
   function setActiveProject(panel, projectSection, options) {
     var jobSection = panel.closest("section[id^='experience-']");
     var details = jobSection && jobSection.querySelector(":scope > details");
@@ -212,12 +238,15 @@ if (typeof document !== "undefined") {
       details.open = true;
     }
 
+    openTimelineBranch(projectSection);
     applyActiveState(jobSection, projectSection, panel, options);
   }
 
   function getActiveState() {
     var jobLink = experience.querySelector(":scope > nav > ul > li > a.is-active");
-    var projectLink = experience.querySelector(".projects-panel > nav a.is-active");
+    var projectLink = experience.querySelector(
+      ".timeline-tree a.is-active, .projects-panel > nav a.is-active"
+    );
 
     return {
       jobId: jobLink ? jobLink.getAttribute("href") : null,
@@ -306,7 +335,19 @@ if (typeof document !== "undefined") {
       var jobId = link.getAttribute("href").slice(1);
       var jobSection = document.getElementById(jobId);
       if (!jobSection || !experience.contains(jobSection)) return;
-      if (jobSection.closest(".projects-panel")) return;
+      if (jobSection.closest(".projects-panel")) {
+        var panel = jobSection.closest(".projects-panel");
+        event.preventDefault();
+        withScrollSyncLock(function () {
+          history.pushState(null, "", link.getAttribute("href"));
+          setActiveProject(panel, jobSection, {
+            openDetails: true,
+            scrollTimeline: true,
+          });
+          scrollToProjectSection(jobSection);
+        });
+        return;
+      }
 
       event.preventDefault();
       withScrollSyncLock(function () {
@@ -354,8 +395,61 @@ if (typeof document !== "undefined") {
       });
   }
 
+  var syncingJobProjects = false;
+
+  function setJobProjectsOpen(jobSection, open, snap) {
+    if (!jobSection) return;
+
+    var wasSyncing = syncingJobProjects;
+    syncingJobProjects = true;
+
+    var panel = jobSection.querySelector(":scope > details");
+    var roleLink = experience.querySelector(
+      ':scope > nav a[href="#' + jobSection.id + '"]'
+    );
+    var item = roleLink && roleLink.parentElement;
+    var toggle = item && item.querySelector(":scope > .timeline-tree__toggle");
+    var branch = item && item.querySelector(":scope > .timeline-tree");
+
+    if (panel && panel.open !== open) panel.open = open;
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+    if (branch) branch.hidden = !open;
+
+    syncingJobProjects = wasSyncing;
+
+    if (snap) scrollToJobSection(jobSection);
+  }
+
+  var snapJobProjects = false;
+
   function bindDetailsToggle(details) {
+    var summary = details.querySelector(":scope > summary");
+    if (summary) {
+      summary.addEventListener("click", function () {
+        snapJobProjects = true;
+      });
+    }
+
     details.addEventListener("toggle", function () {
+      if (!syncingJobProjects) {
+        var jobSection = details.closest("section[id^='experience-']");
+        var snap = snapJobProjects;
+        snapJobProjects = false;
+        setJobProjectsOpen(jobSection, details.open, snap);
+      }
+      scheduleStickyNavOffsetUpdate();
+      window.requestAnimationFrame(updateActiveFromScroll);
+    });
+  }
+
+  function bindTimelineTreeToggle(toggle) {
+    toggle.addEventListener("click", function () {
+      var item = toggle.parentElement;
+      var roleLink = item.querySelector(":scope > a[href^='#experience-']");
+      var jobSection =
+        roleLink && document.getElementById(roleLink.getAttribute("href").slice(1));
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      setJobProjectsOpen(jobSection, open, true);
       scheduleStickyNavOffsetUpdate();
       window.requestAnimationFrame(updateActiveFromScroll);
     });
@@ -385,6 +479,7 @@ if (typeof document !== "undefined") {
     bindEarlierCareerToggle();
     experience.querySelectorAll(".projects-panel").forEach(bindProjectNav);
     experience.querySelectorAll("section[id^='experience-'] > details").forEach(bindDetailsToggle);
+    experience.querySelectorAll(".timeline-tree__toggle").forEach(bindTimelineTreeToggle);
 
     resetProjectDetails();
     syncEarlierCareerTimeline();
