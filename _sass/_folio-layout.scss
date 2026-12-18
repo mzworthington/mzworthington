@@ -923,6 +923,30 @@
       background: transparent;
     }
 
+    // Portrait screenshots that belong together. One column on a phone;
+    // the two-column rule is screen-only so print stays stacked.
+    article .figure-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1.35rem auto 1.6rem;
+      align-items: start;
+
+      @media screen and (min-width: $on-medium) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      a:has(> img:not(.work-card__logo)) {
+        width: 100%;
+        margin: 0;
+      }
+
+      img:not(.work-card__logo):not(.post-grid__img):not(.post-hero__img) {
+        width: 100%;
+        max-height: none;
+      }
+    }
+
     article>header.post-header--split {
       display: grid;
       grid-template-columns: 1fr;

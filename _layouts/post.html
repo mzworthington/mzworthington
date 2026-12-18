@@ -55,8 +55,9 @@ layout: default
   {%- endif -%}
   <section itemprop="articleBody">
    {{ content }}
-   {%- if page.code or page.demo -%}
+   {%- if page.code or page.demo or page.install -%}
    <div class="post-actions">
+     {%- include install_extension.html -%}
      {%- include try_the_demo.html -%}
      {%- include get_the_code.html -%}
    </div>
