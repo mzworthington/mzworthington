@@ -1,4 +1,4 @@
-const cacheName = "mzworthington-v6";
+const cacheName = "mzworthington-v7";
 
 const precacheResources = [
   "/",
