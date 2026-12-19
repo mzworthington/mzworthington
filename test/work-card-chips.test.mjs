@@ -15,3 +15,16 @@ test("ArchLens modules share one collapsed list", () => {
   assert.doesNotMatch(template, /<details open/);
   assert.doesNotMatch(template, /work-cards\.js/);
 });
+
+test("Ticker uses the same group modules list as ArchLens", () => {
+  const projects = readFileSync(new URL("../_data/side_projects.yaml", import.meta.url), "utf8");
+  const tickerGroup = projects.slice(
+    projects.indexOf("title: Ticker"),
+    projects.indexOf("title: Waykit"),
+  );
+
+  assert.match(tickerGroup, /projects:/);
+  assert.match(tickerGroup, /title: thameslink-ticker/);
+  assert.match(tickerGroup, /title: sky-ticker/);
+  assert.match(template, /for group in side_projects_data\.groups/);
+});
