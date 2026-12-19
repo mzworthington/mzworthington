@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Map Beside the Code"
-description: "The first IDE extension I've built. ArchLens in VS Code shows the map beside the file, and a generated blueprint stays out of the repository until you write it yourself."
+description: "The first IDE extension I've built. ArchLens in VS Code shows the map beside the file, and generate stores the blueprint outside the repository."
 date: 2026-12-27 09:00:00 +0000
 category: open-source
 tags:
@@ -9,10 +9,11 @@ tags:
   - Developer Tools
   - VS Code
   - Architecture as Code
-image: /assets/2026-12-27-the-map-beside-the-code/editor-map.png
+image: /assets/2026-12-27-the-map-beside-the-code/cover.png
 image_alt: "Extension development host with the Systems tree, a container map showing Cycle Detected, and TraceLens hotspot, churn and author cards"
 code: https://github.com/mzworthington/archlens
 install: https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion
+demo: https://archlens.dev
 tech:
   - TypeScript
   - VS Code
@@ -34,9 +35,13 @@ I've watched it happen with service catalogues, runbooks and dashboards. The pag
 
 ## What it is today
 
-**ArchLens IDE companion** runs in VS Code. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. TraceLens and Workspace display sit in the Activity Bar. Git forensics (hotspot score, churn, authors) stays off until you opt in.
+**ArchLens IDE companion** runs in VS Code. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. TraceLens and Workspace display sit in the Activity Bar. Git forensics (hotspot score, churn, authors) stays off until you opt in. You can copy the systems on screen as Mermaid, export a PNG or SVG and leave for the canvas with **Open ArchLens App**.
+
+The same package runs in Cursor. Cursor's Extensions search reads Open VSX, and that listing is still unpublished.
 
 It is a **read-only preview**. You can drag a node. You cannot edit, simulate or share from the editor yet. The canvas at [archlens.dev](https://archlens.dev) still does those.
+
+[![Systems tree beside a container map showing Cycle Detected, with TraceLens hotspot, churn and author cards](/assets/2026-12-27-the-map-beside-the-code/editor-map.png)](/assets/2026-12-27-the-map-beside-the-code/editor-map.png)
 
 ## Four constraints
 
@@ -57,13 +62,13 @@ I moved the generated YAML into the extension's own storage. **Clear generated d
 
 Storage is the right place for that MVP. Generate can read the folder and draw a map, and the next commit still contains only what someone chose.
 
-I still want BlueprintSpec in the editor. You should be able to create one, share it, and work on it with someone else. Generate writing the file was too early. The later slices open the YAML already in the folder, let you edit it beside the code, and share a room. The repository changes when you commit.
+I still want BlueprintSpec in the editor. You should be able to create one, share it and work on it with someone else. Generate writing the file was too early. The later slices make the YAML already in the folder the default map, let you edit it beside the code and share a room. The repository changes when you commit.
 
-Git history got a smaller version of the same cut. Reading a year of commits made generate slow, so forensics is off unless `archlens.forensics.enabled` is on. `archlens.forensics.sinceDays` defaults to `365`.
+Git history got a smaller version of the same cut. Reading a year of commits made generate slow, so forensics is off unless `archlens.forensics.enabled` is on. `archlens.forensics.sinceDays` defaults to `365`. Turn the setting on, then generate again.
 
 [![ArchLens settings with forensics enabled, a 365-day lookback, the blueprints folder and the light theme](/assets/2026-12-27-the-map-beside-the-code/editor-settings.png)](/assets/2026-12-27-the-map-beside-the-code/editor-settings.png)
 
-With forensics on, TraceLens shows hotspot score, churn, authors and complexity for the system you selected.
+With forensics on and a fresh generate, TraceLens shows hotspot score, churn, authors and complexity for the system you selected.
 
 <div class="figure-pair">
 <a href="/assets/2026-12-27-the-map-beside-the-code/editor-tracelens.png"><img src="/assets/2026-12-27-the-map-beside-the-code/editor-tracelens.png" alt="TraceLens trend cards for hotspot score, churn, authors and complexity"></a>
@@ -109,7 +114,7 @@ In Restricted Mode the extension says `ArchLens does not read this folder until 
 
 The scan reads TypeScript, JavaScript, C#, Python, Go, Java, Terraform and Pulumi. `@archlens/core` already maps Rust, and the grammar ships in the package. The editor's language list drops `.rs` files. That is on the roadmap.
 
-The first Marketplace publish creates a public listing. There is no hidden sandbox. The pre-release stays off the default **Install** button. VS Code shows **Install Pre-Release Version**.
+The Marketplace listing is public. There is no hidden sandbox. Default **Install** gets the stable build. VS Code also shows **Install Pre-Release Version** for the newer pre-release.
 
 ## A known problem
 
@@ -134,9 +139,9 @@ The editor should cover the canvas jobs that start from an open folder. Three ru
 | TraceLens (hotspots, churn, authors) | Yes | Yes, forensics opt-in | Shipped |
 | Cycle detection in Problems | n/a | Yes | Shipped |
 | Opt-in usage tracking | Yes (PostHog Cloud EU) | No | 1 |
-| Open VSX publish for Cursor | n/a | Manual | 1 |
+| Open VSX listing for Cursor | n/a | Unpublished | 1 |
 | Committed blueprint always wins | n/a | No (known problem) | 2 |
-| Open the blueprint YAML beside the map | n/a | No | 2 |
+| Open the blueprint YAML beside the map | n/a | Partial | 2 |
 | Scan on request, including Rust | Yes (CLI) | Partial | 3 |
 | Stale-map marker when source changes | n/a | No | 3 |
 | Edit the diagram | Yes | No | 4 |
@@ -145,9 +150,9 @@ The editor should cover the canvas jobs that start from an open folder. Three ru
 | ChaosLens and AdviceLens | Yes | No | 5 |
 | Live share | Yes | No | 6 |
 
-Tracking is the first unshipped slice, because the later ones need a signal and the extension has no analytics client. It asks separately from Canvas. Nothing is sent if you decline, or if VS Code telemetry is off. A consented event can record that generate ran, a duration bucket, a language count and a failure class. It carries no path, repository name, source, YAML or git author. The webview gets no session replay. The privacy notice changes in the same commit. Open VSX publish is in this slice, so Cursor receives the same build as the Marketplace.
+Tracking is the first unshipped slice, because the later ones need a signal and the extension has no analytics client. Consent is separate from Canvas. Nothing is sent if you decline, or if VS Code telemetry is off. A consented event carries no path, repository name, source, YAML or git author. The payload rules, the privacy notice change and the Open VSX listing are in the [editor parity roadmap](https://github.com/mzworthington/archlens/blob/main/docs/plans/editor-parity-roadmap.md).
 
-From there the table is the plan. The workspace file wins over extension storage. **Write blueprint** is how generated YAML enters the repository. A trusted folder can then edit the diagram and commit it. ChaosLens and AdviceLens run on the open map. **Share live diagram** starts a room whose working copy is the `SystemSchema`: nodes, dependencies, `entityRef` and layout. TraceLens and ChaosLens stay on the window that computed them. The repository changes when someone commits.
+From there the table is the plan. You can already open BlueprintSpec YAML as a file beside the map. Slice 2 adds **Open blueprint** and makes the workspace file win over extension storage. **Write blueprint** is how generated YAML enters the repository. A trusted folder can then edit the diagram and commit it. ChaosLens and AdviceLens run on the open map. **Share live diagram** starts a room whose working copy is the `SystemSchema`: nodes, dependencies, `entityRef` and layout. TraceLens and ChaosLens stay on the window that computed them. The repository changes when someone commits.
 
 JetBrains, Visual Studio and Neovim wait until the Marketplace listing and the Open VSX listing are the same product.
 
@@ -155,8 +160,8 @@ JetBrains, Visual Studio and Neovim wait until the Marketplace listing and the O
 
 Trust the workspace and run **ArchLens: Open architecture map**. **Generate diagram from workspace** asks for **Whole workspace**, **This folder** or **Custom files**, then stores the result for this workspace. Dismiss the picker and nothing is written.
 
-[![Command Palette filtered to ArchLens, with Open architecture map selected](/assets/2026-12-27-the-map-beside-the-code/editor-commands.png)](/assets/2026-12-27-the-map-beside-the-code/editor-commands.png)
+[![Command Palette filtered to ArchLens, with Open architecture map selected](/assets/2026-12-27-the-map-beside-the-code/editor-commands-palette.png)](/assets/2026-12-27-the-map-beside-the-code/editor-commands-palette.png)
 
 [![Generate diagram from workspace, asking for Whole workspace, This folder or Custom files](/assets/2026-12-27-the-map-beside-the-code/editor-generate.png)](/assets/2026-12-27-the-map-beside-the-code/editor-generate.png)
 
-If you build with VS Code, I want to know whether it holds up on a real codebase. If you've shipped extensions, tell me what I missed. The [editor guide](https://github.com/mzworthington/archlens/blob/main/docs/guide/vscode.md) covers what ships today. The source is [github.com/mzworthington/archlens](https://github.com/mzworthington/archlens).
+If you build with VS Code, I want to know whether it holds up on a real codebase. Cursor readers need the Open VSX listing, which is still unpublished. If you've shipped extensions, tell me what I missed. The [editor guide](https://github.com/mzworthington/archlens/blob/main/docs/guide/vscode.md) covers what ships today. The source is [github.com/mzworthington/archlens](https://github.com/mzworthington/archlens).
