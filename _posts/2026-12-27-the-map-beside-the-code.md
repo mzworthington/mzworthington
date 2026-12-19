@@ -35,7 +35,7 @@ I've watched it happen with service catalogues, runbooks and dashboards. The pag
 
 ## What it is today
 
-**ArchLens IDE companion** runs in VS Code. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. TraceLens and Workspace display sit in the Activity Bar. Git forensics (hotspot score, churn, authors) stays off until you opt in. You can copy the systems on screen as Mermaid, export a PNG or SVG and leave for the canvas with **Open ArchLens App**.
+**ArchLens IDE companion** runs in VS Code. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. TraceLens and Workspace display sit in the Activity Bar. Git forensics (hotspot score, churn, authors) stays off until you opt in. Usage tracking stays off until you opt in as well. You can copy the systems on screen as Mermaid, export a PNG or SVG and leave for the canvas with **Open ArchLens App**.
 
 The same package runs in Cursor. Cursor's Extensions search reads Open VSX, and that listing is still unpublished.
 
@@ -65,6 +65,8 @@ Storage is the right place for that MVP. Generate can read the folder and draw a
 I still want BlueprintSpec in the editor. You should be able to create one, share it and work on it with someone else. Generate writing the file was too early. The later slices make the YAML already in the folder the default map, let you edit it beside the code and share a room. The repository changes when you commit.
 
 Git history got a smaller version of the same cut. Reading a year of commits made generate slow, so forensics is off unless `archlens.forensics.enabled` is on. `archlens.forensics.sinceDays` defaults to `365`. Turn the setting on, then generate again.
+
+Tracking uses the same cut. `archlens.telemetry.enabled` ships off. Host telemetry must also be on. Restricted Mode never starts tracking. A consented event goes to PostHog Cloud EU and carries no path, repository name, source, YAML or git author. The [privacy notice](https://archlens.dev/privacy) names what is sent and how to turn it off.
 
 [![ArchLens settings with forensics enabled, a 365-day lookback, the blueprints folder and the light theme](/assets/2026-12-27-the-map-beside-the-code/editor-settings.png)](/assets/2026-12-27-the-map-beside-the-code/editor-settings.png)
 
@@ -138,7 +140,7 @@ The editor should cover the canvas jobs that start from an open folder. Three ru
 | Open the source file for a system | n/a | Yes | Shipped |
 | TraceLens (hotspots, churn, authors) | Yes | Yes, forensics opt-in | Shipped |
 | Cycle detection in Problems | n/a | Yes | Shipped |
-| Opt-in usage tracking | Yes (PostHog Cloud EU) | No | 1 |
+| Opt-in usage tracking | Yes (PostHog Cloud EU) | Yes, `archlens.telemetry.enabled` opt-in | Shipped |
 | Open VSX listing for Cursor | n/a | Unpublished | 1 |
 | Committed blueprint always wins | n/a | No (known problem) | 2 |
 | Open the blueprint YAML beside the map | n/a | Partial | 2 |
@@ -150,7 +152,7 @@ The editor should cover the canvas jobs that start from an open folder. Three ru
 | ChaosLens and AdviceLens | Yes | No | 5 |
 | Live share | Yes | No | 6 |
 
-Tracking is the first unshipped slice, because the later ones need a signal and the extension has no analytics client. Consent is separate from Canvas. Nothing is sent if you decline, or if VS Code telemetry is off. A consented event carries no path, repository name, source, YAML or git author. The payload rules, the privacy notice change and the Open VSX listing are in the [editor parity roadmap](https://github.com/mzworthington/archlens/blob/main/docs/plans/editor-parity-roadmap.md).
+Tracking is in the editor. Consent is separate from Canvas. Nothing is sent while `archlens.telemetry.enabled` is off, or while host telemetry is off. The Open VSX listing is still unpublished. The payload rules, the privacy notice and the listing plan are in the [editor parity roadmap](https://github.com/mzworthington/archlens/blob/main/docs/plans/editor-parity-roadmap.md).
 
 From there the table is the plan. You can already open BlueprintSpec YAML as a file beside the map. Slice 2 adds **Open blueprint** and makes the workspace file win over extension storage. **Write blueprint** is how generated YAML enters the repository. A trusted folder can then edit the diagram and commit it. ChaosLens and AdviceLens run on the open map. **Share live diagram** starts a room whose working copy is the `SystemSchema`: nodes, dependencies, `entityRef` and layout. TraceLens and ChaosLens stay on the window that computed them. The repository changes when someone commits.
 
