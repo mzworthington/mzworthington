@@ -2,7 +2,7 @@
 layout: post
 title: "Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap"
 description: "The cost of writing code used to ration demand on engineering judgement. Agents removed that cost, so leaders have to decide where judgement lives."
-date: 2026-12-19 09:00:00 +0000
+date: 2026-12-19 08:00:00 +0000
 category: leadership
 tags:
   - Leadership
