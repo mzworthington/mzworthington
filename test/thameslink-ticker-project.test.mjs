@@ -5,33 +5,47 @@ import test from "node:test";
 const projects = readFileSync(new URL("../_data/side_projects.yaml", import.meta.url), "utf8");
 const template = readFileSync(new URL("../_includes/side_projects.html", import.meta.url), "utf8");
 
-test("thameslink-ticker sits after GPIO build monitor with its logo and article", () => {
+test("Ticker is a group with thameslink-ticker and sky-ticker modules", () => {
+  const archlensIndex = projects.indexOf("title: ArchLens");
+  const tickerIndex = projects.indexOf("title: Ticker");
+  const waykitIndex = projects.indexOf("title: Waykit");
   const gpioIndex = projects.indexOf("title: GPIO build monitor");
-  const tickerIndex = projects.indexOf("title: thameslink-ticker");
-  const skyIndex = projects.indexOf("title: sky-ticker");
   const reactIndex = projects.indexOf("title: React on Cloudflare");
+  const thameslinkIndex = projects.indexOf("title: thameslink-ticker");
+  const skyIndex = projects.indexOf("title: sky-ticker");
 
-  assert.ok(gpioIndex !== -1, "GPIO build monitor exists");
-  assert.ok(tickerIndex > gpioIndex, "thameslink-ticker appears after GPIO build monitor");
-  assert.ok(skyIndex > tickerIndex, "sky-ticker appears after thameslink-ticker");
-  assert.ok(reactIndex > skyIndex, "sky-ticker appears before React on Cloudflare");
+  assert.ok(archlensIndex !== -1, "ArchLens group exists");
+  assert.ok(tickerIndex > archlensIndex, "Ticker appears after ArchLens");
+  assert.ok(waykitIndex > tickerIndex, "Ticker appears before standalone projects");
+  assert.ok(thameslinkIndex > tickerIndex, "thameslink-ticker is nested under Ticker");
+  assert.ok(skyIndex > thameslinkIndex, "sky-ticker appears after thameslink-ticker");
+  assert.ok(waykitIndex > skyIndex, "sky-ticker stays inside the Ticker group");
+  assert.ok(gpioIndex > waykitIndex, "GPIO build monitor remains a standalone project");
+  assert.ok(reactIndex > gpioIndex, "React on Cloudflare follows GPIO build monitor");
 
-  const tickerCard = projects.slice(tickerIndex, skyIndex);
-  assert.match(tickerCard, /link: https:\/\/github\.com\/mzworthington\/ticker/);
-  assert.match(tickerCard, /logo: \/assets\/projects\/thameslink-ticker\.svg/);
-  assert.match(tickerCard, /link: \/blog\/open-source\/dark-means-good/);
+  const tickerGroup = projects.slice(tickerIndex, waykitIndex);
+  assert.match(tickerGroup, /link: https:\/\/github\.com\/mzworthington\/ticker/);
+  assert.match(tickerGroup, /logo: \/assets\/projects\/ticker\.svg/);
+  assert.match(tickerGroup, /link: \/blog\/open-source\/dark-means-good/);
+  assert.match(tickerGroup, /title: thameslink-ticker/);
+  assert.match(tickerGroup, /title: sky-ticker/);
+  assert.ok(
+    existsSync(new URL("../assets/projects/ticker.svg", import.meta.url)),
+    "Ticker logo exists",
+  );
   assert.ok(
     existsSync(new URL("../assets/projects/thameslink-ticker.svg", import.meta.url)),
     "thameslink-ticker logo exists",
   );
-
-  const skyCard = projects.slice(skyIndex, reactIndex);
-  assert.match(skyCard, /link: https:\/\/github\.com\/mzworthington\/ticker/);
-  assert.match(skyCard, /logo: \/assets\/projects\/sky-ticker\.svg/);
   assert.ok(
     existsSync(new URL("../assets/projects/sky-ticker.svg", import.meta.url)),
     "sky-ticker logo exists",
   );
+
+  const standaloneProjects = projects.slice(projects.indexOf("\nprojects:"));
+  assert.doesNotMatch(standaloneProjects, /title: thameslink-ticker/);
+  assert.doesNotMatch(standaloneProjects, /title: sky-ticker/);
+  assert.doesNotMatch(standaloneProjects, /title: Ticker/);
 });
 
 test("side_projects only renders internal article links when the post is published", () => {
