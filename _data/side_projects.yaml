@@ -78,12 +78,18 @@ projects:
 
   - title: thameslink-ticker
     description: |
-      Dark-by-default LED matrix doorway display for the Thameslink commute, driven by a Raspberry Pi Pico 2 W and a Rust Cloudflare Worker.
-    link: https://github.com/mzworthington/thameslink-ticker
+      Dark-by-default LED matrix doorway display for the Thameslink commute, driven by a Raspberry Pi Pico 2 W or ELEGOO ESP32 and a Rust Cloudflare Worker.
+    link: https://github.com/mzworthington/ticker
     logo: /assets/projects/thameslink-ticker.svg
     article:
       title: "Dark Means Good: Building a Commute Display"
       link: /blog/open-source/dark-means-good
+
+  - title: sky-ticker
+    description: |
+      Nearby-aircraft glance on a 64×32 matrix. Dark when the sky over the house is empty; otherwise it cycles airline, type, route, London direction and range.
+    link: https://github.com/mzworthington/ticker
+    logo: /assets/projects/sky-ticker.svg
 
   - title: React on Cloudflare
     description: |
