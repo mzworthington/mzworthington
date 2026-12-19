@@ -35,7 +35,7 @@
   {%- if side_projects_data.groups -%}
   <ul class="work-cards no-print">
     {%- for group in side_projects_data.groups -%}
-    <li class="work-card work-card--group">
+    <li class="work-card work-card">
       <h3>
         {%- assign group_link = group.link | strip -%}
         {%- if group_link != blank -%}
@@ -57,8 +57,15 @@
         <summary>{{ group.projects.size }} modules</summary>
         <ul>
           {%- for item in group.projects -%}
+          {%- assign item_link = item.link | strip -%}
           <li>
-            <h4>{{ item.title | escape }}</h4>
+            <h4>
+              {%- if item_link != blank -%}
+              <a href="{{ item_link | escape }}"{% if item_link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title | escape }}</a>
+              {%- else -%}
+              {{ item.title | escape }}
+              {%- endif -%}
+            </h4>
             {%- if item.description and item.description != blank -%}
             <p>{{ item.description | strip }}</p>
             {%- endif -%}
