@@ -1,5 +1,10 @@
 {%- if page.install -%}
-<a class="button" rel="noreferrer" href="{{ page.install | escape }}" target="_blank" aria-label="Install the ArchLens extension">
-   Install the extension
+<a class="button" rel="noreferrer" href="{{ page.install | escape }}" target="_blank" aria-label="Install the ArchLens extension from the Visual Studio Marketplace">
+   Install from Marketplace
+</a>
+{%- endif -%}
+{%- if page.install_openvsx -%}
+<a class="button" rel="noreferrer" href="{{ page.install_openvsx | escape }}" target="_blank" aria-label="Install the ArchLens extension from Open VSX">
+   Install from Open VSX
 </a>
 {%- endif -%}
