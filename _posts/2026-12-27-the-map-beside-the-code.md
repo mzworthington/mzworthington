@@ -39,7 +39,7 @@ I've watched it happen with service catalogues, runbooks and dashboards. The pag
 
 The same package is on [Open VSX](https://open-vsx.org/extension/mzworthington/archlens-ide-companion). That listing's **Install** menu names Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf. Those editors search Open VSX. VS Code still installs from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion).
 
-[![Open VSX listing for ArchLens IDE companion, version 0.3.2406](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)
+[![Open VSX listing for ArchLens IDE companion](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)
 
 [![Open VSX Install menu listing Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)
 
