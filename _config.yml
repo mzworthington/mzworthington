@@ -34,7 +34,7 @@ blog:
     architecture, plus the tools I build along the way. This covers everything
     from why internal developer platforms stall to architecture intelligence,
     agent release bars, and physical hardware.
-logo: /assets/android-chrome-512x512.png
+logo: /assets/logo.svg
 url: "https://mzworthington.co.uk"
 baseurl: ""
 social:
