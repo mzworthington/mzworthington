@@ -127,7 +127,7 @@ Add these early: production code must not import from test code or dev dependenc
 
 Knip reports unused files, dependencies and exports. Baseline it, block new findings and chip away in small pull requests. Never let it delete in bulk.
 
-A duplicate-code detector is optional, and worth adding once the boundary rules are on. Agents copy a function across a module line rather than importing it, so the graph looks clean and the coupling is worse. [jscpd](https://github.com/kucherenko/jscpd) can fail a build when duplication crosses a threshold. Treat a clone that spans two modules as a finding, even when no import exists.
+A duplicate-code detector is optional, and worth adding once the boundary rules are on. Agents copy a function across a module line rather than importing it, so the graph looks clean and the coupling is worse. [jscpd](https://github.com/kucherenko/jscpd) reports clones by file. Export the JSON report, then keep only pairs whose files sit in different module directories. A repo-wide duplication threshold is noisy. A clone that spans two modules is a finding, even when no import exists.
 
 ## 2. Prove the rule can fail
 
@@ -163,7 +163,7 @@ freeze.store.default.path=archunit_store
 freeze.store.default.allowStoreCreation=false
 ```
 
-For that first run, pass `-Darchunit.freeze.store.default.allowStoreCreation=true`. Leave `freeze.refreeze` at its default of `false`. If the store is missing in CI and creation is still allowed, ArchUnit writes a fresh store and the build goes green. Put `archunit_store` under CODEOWNERS, and fail the build if the directory is absent. Store updates that shrink the register belong in a reviewed pull request.
+For that first run, pass `-Darchunit.freeze.store.default.allowStoreCreation=true`. Maven Surefire forwards that `-D` to the test JVM. Gradle does not: set `systemProperty 'archunit.freeze.store.default.allowStoreCreation', 'true'` on the `test` task for the first run only. Leave `freeze.refreeze` at its default of `false`. If the store is missing in CI and creation is still allowed, ArchUnit writes a fresh store and the build goes green. Put `archunit_store` under CODEOWNERS, and fail the build if the directory is absent. Store updates that shrink the register belong in a reviewed pull request.
 
 dependency-cruiser, from 18.3.0 (September 2026):
 

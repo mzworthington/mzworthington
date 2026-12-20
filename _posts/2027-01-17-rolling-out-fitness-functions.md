@@ -51,10 +51,10 @@ Keep debt and design apart even at this stage. A known violation you intend to f
 Burn the baseline down in small, boring increments:
 
 - **One finding, one change.** Each PR fixes a violation or a small cluster, reviewable in minutes. If it needs a plan note, it is too big.
-- **Follow the churn.** Fix violations in the same area you are already changing, and in the hotspots that change most often. A cycle in a module nobody has touched for two years can wait. One in your busiest module cannot. Keep the structural fix in its own pull request, even when the same sprint also ships a feature in that area.
+- **Follow the churn.** Fix violations in the same area you are already changing, and in the hotspots that change most often. A cycle in a module nobody has touched for two years can wait. One in your busiest module cannot.
+- **Keep fixes separate.** Land the structural fix in its own pull request, even when the same sprint also ships a feature in that area. Same area, same sprint, separate PR. If a fix changes what the code does, it is a different change and gets a different review.
 - **Budget it.** A small fixed allowance per sprint beats a promised "clean-up quarter" that never arrives.
 - **Use agents for the tedious ones, with the size limit on.** Moving a class behind a port or replacing a direct import is ideal agent work, provided each change is small and the tests, the rule itself and your contract tests all pass. An agent asked to "fix all violations" will produce exactly the sprawling diff you were trying to avoid.
-- **Keep behaviour changes in a separate pull request.** If a fix changes what the code does, it is a different change and gets a different review. Same area, same sprint, separate PR.
 
 Refactoring working production code to satisfy a rule is a cost with its own failure rate. That is a reason to prioritise by value and to leave stable, rarely changed code alone until you have a reason to touch it. Not every violation deserves a fix. Some deserve a documented, owned exception.
 
@@ -67,7 +67,7 @@ When a rule's baseline reaches zero, delete the baseline file and make the rule 
 - Frozen violations by rule, trending down.
 - New violations per week, which should be zero once the ratchet is on. If it is not, the rule is being bypassed or is too noisy.
 - Age of the oldest exception.
-- Share of structural fixes that landed in their own pull request, even when the same sprint also shipped a feature. A rising share means the ratchet is staying reviewable.
+- Median size of structural-fix pull requests, and median time to review them. If either starts climbing, the ratchet is getting harder to review.
 
 ## False positives, and their quieter cousins
 
@@ -79,7 +79,7 @@ False negatives worry me more, because a green build feels like assurance.
 
 - **Vacuous rules.** A typo in a package pattern matches nothing, so the rule passes forever. In every tool, prove a rule can fail.
 - **Dynamic wiring.** Reflection, string-based plugin loading and dependency injection by name are invisible to static analysis.
-- **Coupling that is not an import.** Two modules sharing a database table, an event payload nobody versioned, or services that must be deployed in a particular order. No dependency graph shows these, and contracts cover only part of them.
+- **Coupling that is not an import.** Two modules sharing a database table, an event payload nobody versioned, or services that must be deployed in a particular order. No dependency graph shows these. A contract can cover the event. A shared table needs its own check.
 - **Copy and paste.** Agents duplicate code across a boundary rather than importing it. The graph looks clean and the coupling is worse.
 
 The cheapest defence is a **negative test**: a deliberately violating fixture that the rule must reject. If you have never watched a rule fail, you do not know it works. Controls need their own review and regular attempts to break them.
@@ -118,9 +118,9 @@ Rules without owners rot, and rules owned by a central team turn into the archit
 | A platform or enablement team | The paved road: templates, shared rule libraries, CI steps, the contract broker, agent instruction templates and the traceability checks |
 | Stream-aligned teams | Their own rules, module boundaries and contracts, plus their deviations and exceptions |
 | A small architecture forum (tech leads, rotating) | Review of deviation ADRs and changes to shared defaults, and the cadence for retiring or promoting them |
-| Engineering leadership | The expectations: what must be protected, what is a hard rule and what is a default, and funding the time to burn down the baseline |
+| Engineering leadership | The expectations: what must be protected, what is a hard rule and what is a default, which deviations count as security-critical, and funding the time to burn down the baseline |
 
-The platform team's job is to make the right thing the easy thing. If every deviation needs their sign-off, you have a queue. If no deviation needs anyone's, you have drift. The forum sits between the two: deviations are reviewed by the people who own the default, with the explanation in writing. Give the forum two working days. If nobody objects in that window, the deviation is approved and comes back on its review date.
+The platform team's job is to make the right thing the easy thing. If every deviation needs their sign-off, you have a queue. If no deviation needs anyone's, you have drift. The forum sits between the two: deviations are reviewed by the people who own the default, with the explanation in writing. Put CODEOWNERS on the ADR directory, or a required reviewer group on those pull requests, so the forum is actually notified. Give the forum two working days from that notification. For a deviation that loosens a rule in a non-sensitive area, silence in that window counts as approval, and the decision comes back on its review date. A security-critical deviation needs one named reviewer's explicit acknowledgement. Silence is not enough there. Engineering leadership names which areas and rule changes count as security-critical.
 
 ## Where to start this week
 

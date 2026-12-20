@@ -37,16 +37,14 @@ The same applies to new work, and it is where blanket rules do the most damage. 
 | If the work is... | The decisions that matter most | Checks worth writing |
 | --- | --- | --- |
 | A transactional domain service | Domain stays independent of frameworks | Static rules: dependency direction, public API only, adapters around vendors |
-| An event-driven service | Events are a published contract, handlers are safe to retry | Static rules: message contracts, schema compatibility, no handler reaching into another module's internals. Idempotency is a property test, not a static rule |
+| An event-driven service | Events are a published contract, handlers are safe to retry | Contract checks: message contracts and schema compatibility. Static rule: no handler reaching into another module's internals. Idempotency is a property test |
 | A read-heavy reporting or query side | Fast, safe reads without loading aggregates | Static rules: read-only access, no writes, no imports from the domain |
-| A data pipeline | Stages are independent and replayable | Static rules: no cycles between stages, data contract checks. Shared mutable state needs a named check, such as a lint rule or a test, before it can fail a build |
-| An LLM-backed component | The model is replaceable and its output is untrusted | Static rules: provider SDK behind one adapter, prompts and tools in reviewed locations. Output validation is a lint or architecture rule that forces model calls through one validating wrapper |
+| A data pipeline | Stages are independent and replayable | Static rule: no cycles between stages. Contract checks: data contracts. Shared mutable state needs a named check, such as a lint rule or a test, before it can fail a build |
+| An LLM-backed component | The model is replaceable and its output is untrusted | Static rules: provider SDK behind one adapter, prompts and tools in reviewed locations. A lint or architecture rule can force model calls through one validating wrapper. That proves the wrapper is used. It does not prove the validation is any good |
 
 None of these tables is the answer for your estate. The point is that the rule set is a consequence of the architecture. If the rule set came first, you will find yourself writing exceptions for every new service, and the exceptions will tell you the truth: the defaults do not fit the work.
 
 Choosing that architecture is the leadership work the earlier pieces assume. Cycles, layers and public APIs only help if the modules themselves match the decisions and the teams. A rule cannot invent a boundary the organisation has not chosen.
-
-Part 2 promised a return to that choice. Here is a worked case. Two services look independent on the import graph: billing and invoicing, each with its own repository and its own cycle rule. Both write the same `invoice_lines` table. A change to a column in billing breaks invoicing, and neither rule fires. The seam that mattered was the table, not the repository wall. The useful boundary is the one the teams can change independently. If two teams still share a write path, put the contract or the ownership on that path, and stop congratulating the graph.
 
 ### Three different things that look the same in a config file
 
@@ -87,7 +85,7 @@ Agents make deviations fragile. An agent that sees a module skipping the domain 
 
 - **Ignore lists as a hiding place.** Entries with no ADR, no owner and no date.
 - **Permanent "temporary" exceptions.** If it never expires, it was a deviation. Own it.
-- **ADRs that are never revisited.** A decision made for a good reason in 2024 may be wrong in 2026. Review dates exist for this.
+- **ADRs that are never revisited.** A decision made for a good reason in 2025 may be wrong in 2027. Review dates exist for this.
 - **Sacred defaults.** Mandatory layering on a CRUD admin screen teaches people that the rules are bureaucracy.
 - **Deviating because it is inconvenient.** Context-specific reasons are legitimate. "Our team does not like it" belongs in a conversation about changing the default.
 
@@ -97,9 +95,13 @@ I would be overselling this if I stopped there.
 
 **They cannot tell you whether the boundary is in the right place.** A perfectly enforced wrong boundary is worse than a blurry right one, because it makes the wrong thing hard to change. The rules encode a decision, and decisions age. Review the rule set when the domain shifts, and be ready to delete rules as readily as you add them.
 
+Part 2 promised a return to that choice. Two services can look independent on the import graph: billing and invoicing, each with its own repository and its own cycle rule. Both write the same `invoice_lines` table. A change to a column in billing breaks invoicing, and neither rule fires. That is the [coupling that is not an import](/blog/leadership/rolling-out-fitness-functions) from part 3. The seam that mattered was the table.
+
+The cleaner fix is to stop sharing the table. Expose the data through a view, an API or an event, and a contract can then cover the seam. If the table has to stay shared, enforce the write path. Grant `INSERT` and `UPDATE` only to the owning service's database role, or add an architecture rule that only that module may touch the entity or repository. Put CODEOWNERS on that table's migrations. Then add a schema-diff test in CI that lists the columns invoicing actually reads, and fail the build when one of those columns changes or disappears. Pact covers HTTP and messages. A table needs that schema check.
+
 **They check structure, not meaning.** Cohesion, naming, whether the domain model reflects the business, whether two services are secretly one: these need people. [Conway's law](https://www.melconway.com/Home/Committees_Paper.html) applies. If the boundary in the code does not match a boundary between teams, the rule will fight the organisation, and the organisation will win.
 
-**They create false confidence if you stop looking.** A green dashboard is a statement about the rules you wrote, not about the architecture. It is the same trap as the flow metrics from the earlier leadership piece: a measure that becomes a target stops being a good measure.
+**They create false confidence if you stop looking.** A green dashboard is a statement about the rules you wrote, not about the architecture. It is the same trap as the flow metrics in [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap): a measure that becomes a target stops being a good measure.
 
 **They can ossify.** A mature estate with hundreds of rules is brittle in its own way. Prefer a few rules that protect important decisions over a long list that protects everything.
 

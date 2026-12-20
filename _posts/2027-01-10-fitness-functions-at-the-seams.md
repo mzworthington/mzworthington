@@ -26,7 +26,7 @@ The Pact workflow, broker flags and spec-diff commands live in [Fitness function
 
 ## Between the boxes: consumer-driven contracts
 
-Consumer-driven contract testing is the fitness function for the seam between services. [Pact](https://docs.pact.io/) is the tool I use for that check. The workflow and the broker commands live in the [tools companion](/blog/guides/fitness-functions-the-tools).
+Consumer-driven contract testing is the fitness function for the seam between services. [Pact](https://docs.pact.io/) is the tool I use for that check.
 
 The consumer records what it actually uses from the provider, as a contract. The provider replays that contract against its real implementation in CI. If a provider change would break a consumer, the provider's build fails before anything ships. The contract is derived from real usage, so there is no shared document to go stale.
 
@@ -91,7 +91,9 @@ An agent tidying a response model has no way to know who reads the field it just
 
 Contracts police the seam. They do not judge latency, error rate or cost under live traffic. A continual check does that job. Send a canary to a small share of traffic, compare error rate and p99 latency with the current version, and roll back automatically when either crosses a threshold agreed in advance. [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap) covers the rest of that production judgement. Use contracts for what must never ship across a service boundary.
 
-A polyrepo estate has the same seam problem across repositories. Publish the shared rules as a versioned package. Each repository pins a version. Renovate opens the update pull requests, and the ratchet still applies: a new package version may tighten a rule, and it may not absorb new violations into a baseline. Contracts remain the check that runs between services. Choosing the seams in the first place is still the harder job: a perfectly enforced boundary in the wrong place will fight the teams that have to live with it. Part 4 comes back to that choice.
+A polyrepo estate has the same seam problem across repositories. Publish the shared rules as a versioned package. Each repository pins a version. Renovate opens the update pull requests. A tightened rule ships report-only in the package first. Each consuming repository freezes its own baseline, then flips that rule to blocking. A package update may not absorb new violations into a baseline, and it may not fail a change that was safe yesterday. Contracts remain the check that runs between services.
+
+Choosing the seams in the first place is still the harder job. A perfectly enforced boundary in the wrong place will fight the teams that have to live with it. Part 4 comes back to that choice.
 
 ## Where to start this week
 
