@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Map Beside the Code"
-description: "The first IDE extension I've built. ArchLens in VS Code shows the map beside the file, and generate stores the blueprint outside the repository."
+description: "The first IDE extension I've built. ArchLens shows the map beside the file in VS Code and in editors that install from Open VSX, and generate stores the blueprint outside the repository."
 date: 2026-12-27 09:00:00 +0000
 category: open-source
 tags:
@@ -13,6 +13,7 @@ image: /assets/2026-12-27-the-map-beside-the-code/cover.png
 image_alt: "Extension development host with the Systems tree, a container map showing Cycle Detected, and TraceLens hotspot, churn and author cards"
 code: https://github.com/mzworthington/archlens
 install: https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion
+install_openvsx: https://open-vsx.org/extension/mzworthington/archlens-ide-companion
 demo: https://archlens.dev
 tech:
   - TypeScript
@@ -35,9 +36,13 @@ I've watched it happen with service catalogues, runbooks and dashboards. The pag
 
 ## What it is today
 
-**ArchLens IDE companion** runs in VS Code. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. TraceLens and Workspace display sit in the Activity Bar. Git forensics (hotspot score, churn, authors) stays off until you opt in. Usage tracking stays off until you opt in as well. You can copy the systems on screen as Mermaid, export a PNG or SVG and leave for the canvas with **Open ArchLens App**.
+**ArchLens IDE companion** runs in VS Code and in editors that install from Open VSX. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. TraceLens and Workspace display sit in the Activity Bar. Git forensics (hotspot score, churn, authors) stays off until you opt in. Usage tracking stays off until you opt in as well. You can copy the systems on screen as Mermaid, export a PNG or SVG and leave for the canvas with **Open ArchLens App**.
 
-The same package runs in Cursor. Cursor's Extensions search reads Open VSX, and that listing is still unpublished.
+The same package is on [Open VSX](https://open-vsx.org/extension/mzworthington/archlens-ide-companion). That listing's **Install** menu names Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf. Those editors search Open VSX. VS Code still installs from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion).
+
+[![Open VSX listing for ArchLens IDE companion, version 0.3.2406](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)
+
+[![Open VSX Install menu listing Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)
 
 It is a **read-only preview**. You can drag a node. You cannot edit, simulate or share from the editor yet. The canvas at [archlens.dev](https://archlens.dev) still does those.
 
@@ -116,7 +121,7 @@ In Restricted Mode the extension says `ArchLens does not read this folder until 
 
 The scan reads TypeScript, JavaScript, C#, Python, Go, Java, Terraform and Pulumi. `@archlens/core` already maps Rust, and the grammar ships in the package. The editor's language list drops `.rs` files. That is on the roadmap.
 
-The Marketplace listing is public. There is no hidden sandbox. Default **Install** gets the stable build. VS Code also shows **Install Pre-Release Version** for the newer pre-release.
+The Marketplace listing is public. There is no hidden sandbox. Default **Install** gets the stable build. VS Code also shows **Install Pre-Release Version** for the newer pre-release. Open VSX publishes that same stable build after the Marketplace approval. Open VSX `latest` is the highest version, so that listing does not carry the odd Marketplace pre-release patch.
 
 ## A known problem
 
@@ -141,7 +146,7 @@ The editor should cover the canvas jobs that start from an open folder. Three ru
 | TraceLens (hotspots, churn, authors) | Yes | Yes, forensics opt-in | Shipped |
 | Cycle detection in Problems | n/a | Yes | Shipped |
 | Opt-in usage tracking | Yes (PostHog Cloud EU) | Yes, `archlens.telemetry.enabled` opt-in | Shipped |
-| Open VSX listing for Cursor | n/a | Unpublished | 1 |
+| Open VSX listing | n/a | Published | Shipped |
 | Committed blueprint always wins | n/a | No (known problem) | 2 |
 | Open the blueprint YAML beside the map | n/a | Partial | 2 |
 | Scan on request, including Rust | Yes (CLI) | Partial | 3 |
@@ -152,11 +157,11 @@ The editor should cover the canvas jobs that start from an open folder. Three ru
 | ChaosLens and AdviceLens | Yes | No | 5 |
 | Live share | Yes | No | 6 |
 
-Tracking is in the editor. Consent is separate from Canvas. Nothing is sent while `archlens.telemetry.enabled` is off, or while host telemetry is off. The Open VSX listing is still unpublished. The payload rules, the privacy notice and the listing plan are in the [editor parity roadmap](https://github.com/mzworthington/archlens/blob/main/docs/plans/editor-parity-roadmap.md).
+Tracking is in the editor. Consent is separate from Canvas. Nothing is sent while `archlens.telemetry.enabled` is off, or while host telemetry is off. The Open VSX listing is published. The payload rules, the privacy notice and the listing plan are in the [editor parity roadmap](https://github.com/mzworthington/archlens/blob/main/docs/plans/editor-parity-roadmap.md).
 
 From there the table is the plan. You can already open BlueprintSpec YAML as a file beside the map. Slice 2 adds **Open blueprint** and makes the workspace file win over extension storage. **Write blueprint** is how generated YAML enters the repository. A trusted folder can then edit the diagram and commit it. ChaosLens and AdviceLens run on the open map. **Share live diagram** starts a room whose working copy is the `SystemSchema`: nodes, dependencies, `entityRef` and layout. TraceLens and ChaosLens stay on the window that computed them. The repository changes when someone commits.
 
-JetBrains, Visual Studio and Neovim wait until the Marketplace listing and the Open VSX listing are the same product.
+The Marketplace listing and the Open VSX listing now ship the same stable build. JetBrains, Visual Studio and Neovim still wait.
 
 ## Open it next to the file
 
@@ -166,4 +171,4 @@ Trust the workspace and run **ArchLens: Open architecture map**. **Generate diag
 
 [![Generate diagram from workspace, asking for Whole workspace, This folder or Custom files](/assets/2026-12-27-the-map-beside-the-code/editor-generate.png)](/assets/2026-12-27-the-map-beside-the-code/editor-generate.png)
 
-If you build with VS Code, I want to know whether it holds up on a real codebase. Cursor readers need the Open VSX listing, which is still unpublished. If you've shipped extensions, tell me what I missed. The [editor guide](https://github.com/mzworthington/archlens/blob/main/docs/guide/vscode.md) covers what ships today. The source is [github.com/mzworthington/archlens](https://github.com/mzworthington/archlens).
+If you build with VS Code, or with an editor that searches Open VSX, I want to know whether it holds up on a real codebase. If you've shipped extensions, tell me what I missed. The [editor guide](https://github.com/mzworthington/archlens/blob/main/docs/guide/vscode.md) covers what ships today. The source is [github.com/mzworthington/archlens](https://github.com/mzworthington/archlens).
