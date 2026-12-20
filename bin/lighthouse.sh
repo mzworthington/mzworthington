@@ -13,7 +13,7 @@ if [[ "${1:-}" == "--build" || ! -f _site/index.html ]]; then
 fi
 
 TMP_DIR="$(mktemp -d)"
-python3 -m http.server 4173 --directory _site --bind 127.0.0.1 >/dev/null 2>&1 &
+node "$ROOT/bin/lighthouse-server.mjs" _site 4173 >/dev/null 2>&1 &
 SERVER_PID=$!
 trap 'kill "$SERVER_PID" 2>/dev/null || true; rm -rf "$TMP_DIR"' EXIT
 

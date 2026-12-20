@@ -44,7 +44,7 @@
 {%- endif -%}
 {%- assign hero_image = page.image | default: site.author.picture -%}
 {%- if page.layout == "home" -%}
-  {%- assign hero_image = site.author.picture -%}
+  {%- assign hero_image = "/assets/me-portrait.webp" -%}
 {%- endif -%}
 {%- assign styles_url = "/assets/css/style.css" | relative_url -%}
 {%- assign print_url = "/assets/css/print-sheet.css" | relative_url -%}
@@ -53,8 +53,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="{{ fonts_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{{ fonts_url }}"></noscript>
-<link rel="preload" href="{{ styles_url }}" as="style">
-<link rel="stylesheet" href="{{ styles_url }}">
+<style>
+{%- include critical.css -%}
+</style>
+<link rel="preload" href="{{ styles_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ styles_url }}"></noscript>
 <link rel="stylesheet" href="{{ print_url }}" media="print">
 {%- if hero_image -%}
 <link rel="preload" href="{{ hero_image | relative_url }}" as="image" type="image/webp" fetchpriority="high">

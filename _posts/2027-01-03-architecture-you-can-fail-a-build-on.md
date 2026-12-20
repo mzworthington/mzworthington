@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Architecture Worth Failing a Build For"
-description: "A fitness function is a decision made once and checked on every change. The first rules worth writing inside a codebase, and why those checks matter more now that agents write so much of the code."
+description: "A fitness function is a decision made once and checked on every change. The first rules worth writing inside a codebase."
 date: 2027-01-03 09:00:00 +0000
 category: leadership
 tags:
@@ -18,7 +18,7 @@ A wiki page that says "billing must never import the legacy client" does not sur
 
 Last time I argued that [when code is cheap, judgement has to move from individual changes to the controls every change passes through](/blog/leadership/leading-engineering-when-code-is-cheap). One of those controls was a short list: dependency rules, visibility constraints, contract tests, CODEOWNERS. Teams stall on that list. They agree it is a good idea, add one rule, hit a wall of false positives and quietly switch it off.
 
-A fitness function is a decision made once and enforced every time. The phrase comes from [*Building Evolutionary Architectures*](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html) by Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, which defines it as any mechanism that gives an objective integrity assessment of an architectural characteristic. The authors are strict about the word *objective*: if two people can disagree about the result, it is a conversation, not a fitness function. "Be maintainable" is not one. "No cycles between modules" is. ([Thoughtworks Radar entry](https://thoughtworks.com/radar/techniques/architectural-fitness-function)) The idea is older than the book. Anyone who has written a boundary on a wiki and watched it be ignored has wanted one.
+A fitness function is a decision made once and enforced every time. The phrase comes from [*Building Evolutionary Architectures*](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html) by Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, which defines it as any mechanism that gives an objective integrity assessment of an architectural characteristic. Rebecca Parsons puts the same idea as a test: [you and I will never disagree on whether it passes](https://www.infoq.com/podcasts/evolutionary-architecture-evolution/). "Be maintainable" fails that test. "No cycles between modules" passes it. ([Thoughtworks Radar entry](https://thoughtworks.com/radar/techniques/architectural-fitness-function)) The idea is older than the book. Anyone who has written a boundary on a wiki and watched it be ignored has wanted one.
 
 One principle runs through the series: **the architecture has to be right for the use case, not a blanket rule set copied from the last system.** Fitness functions make each service's chosen architecture explicit and keep it that way. Be flexible about the shape and explicit about the reasons.
 
@@ -32,11 +32,11 @@ This is the first of four leadership pieces. The commands live in a companion ho
 
 A human developer carries unwritten rules in their head. They know the billing module is off limits, that nobody calls the legacy client directly and that the shared package is a swamp. An agent knows none of this unless you tell it, and even then it optimises for what it can see: green tests and a plausible diff.
 
-The failure mode is quiet. Each change looks reasonable. The import graph underneath slowly becomes a bowl of spaghetti, and review misses it because no single diff shows it. It is the same loop as before: more output, more demand on judgement, review skimmed, drift, rework.
+The failure mode is quiet. Each change looks reasonable. The import graph underneath slowly becomes spaghetti, and review misses it because no single diff shows it. It is the same loop as before: more output, more demand on judgement, review skimmed, drift, rework.
 
 Fitness functions apply architectural judgement to every change without a human in the queue. They also help agents directly. A failing rule with a good message is an instruction the agent can act on immediately. "Domain must not depend on infrastructure (ADR-007); depend on the port instead" fixes itself on the second attempt. A comment from a tired reviewer three days later does not.
 
-[DORA's 2025 findings](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report), which I cited last time, point the same way. The benefits of AI adoption concentrated in teams with loosely coupled architectures and fast feedback. Fitness functions do not create that loose coupling. They keep a chosen architecture from drifting, and they give the fast feedback those teams already depend on.
+[DORA's 2025 findings](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report), which I cited last time, point the same way. The announcement of that report is blunt: teams working in loosely coupled architectures with fast feedback loops see gains, while those constrained by tightly coupled systems and slow processes see little or no benefit. Fitness functions do not create that loose coupling. They keep a chosen architecture from drifting, and they give the fast feedback those teams already depend on.
 
 They also sit on top of tests, rather than replacing them. Last time I said that if you invest in only one thing, invest in a strong test suite. That still holds. A boundary rule on a weakly tested system freezes structure while behaviour still breaks. Tests tell you the code does what you meant. Fitness functions tell you the code still has the shape you chose.
 
@@ -64,7 +64,7 @@ When people hear "fitness function" they think ArchUnit. That is one corner. The
 
 Pick the tools that fit your stack. Prefer the tool that runs where your developers already work, fails with a message people can act on and is cheap enough to run on every change. The technique matters far more than the brand. The how-to companion names the tools and the flags.
 
-Most teams should start with checks that are atomic, triggered on a commit, and static. They are cheap and unambiguous. Holistic and dynamic checks are where the false positives live.
+Most teams should start with checks that look at one change, run on every commit, and inspect the code without running it. They are cheap and unambiguous. Checks that judge the whole system, or that need live traffic, are where the false positives live.
 
 The split I find most useful is between **inside the box** and **between the boxes**. Dependency rules police the inside. Consumer-driven contracts police the seams between services. Neither can see the other's failures, so an estate with only one of them has a blind spot you can drive a release through. The seams come next in this series.
 
@@ -102,7 +102,7 @@ Choose the two or three dependencies that would hurt most to replace and confine
 
 **Hygiene rules** cost almost nothing and catch real incidents: production code must not import from test code or dev dependencies, imports must resolve and deprecated APIs must not be called.
 
-**Contracts** are the fifth decision from the earlier list, and they are the next piece in this series. A dependency graph stops at the edge of the repository.
+**Contract tests** were on last time's list of controls a pipeline can judge. They are the next piece in this series. A dependency graph stops at the edge of the repository.
 
 ## Where to start this week
 
@@ -117,6 +117,7 @@ Next in the series: the failures that happen between codebases, where a renamed 
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd edition: [chapter 2 on fitness functions](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html)
 - Thoughtworks: [Technology Radar entry on architectural fitness functions](https://thoughtworks.com/radar/techniques/architectural-fitness-function)
 - InfoQ: [fitness functions in architecture, with ArchUnit examples](https://www.infoq.com/articles/fitness-functions-architecture/)
-- DORA: [2025 report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)
+- DORA: [2025 report announcement](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)
+- InfoQ: [Rebecca Parsons on fitness functions and the two-people test](https://www.infoq.com/podcasts/evolutionary-architecture-evolution/)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)

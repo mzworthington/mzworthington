@@ -20,6 +20,11 @@ Jekyll::Hooks.register :site, :post_write do |site|
       stem = File.basename(path, ext)
       next if stem.match?(/\.[0-9a-f]{10}\z/)
 
+      if subdir == "js"
+        minify = File.expand_path("../bin/minify-js.mjs", __dir__)
+        raise "failed to minify #{path}" unless system("node", minify, path)
+      end
+
       digest = Digest::SHA256.file(path).hexdigest[0, 10]
       hashed_name = "#{stem}.#{digest}#{ext}"
       hashed_path = File.join(dir, hashed_name)

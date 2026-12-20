@@ -26,7 +26,7 @@ The Pact workflow, broker flags and spec-diff commands live in [Fitness function
 
 ## Between the boxes: consumer-driven contracts
 
-Consumer-driven contract testing is the fitness function for the seam between services.
+Consumer-driven contract testing is the fitness function for the seam between services. [Pact](https://docs.pact.io/) is the tool I use for that check. The workflow and the broker commands live in the [tools companion](/blog/guides/fitness-functions-the-tools).
 
 The consumer records what it actually uses from the provider, as a contract. The provider replays that contract against its real implementation in CI. If a provider change would break a consumer, the provider's build fails before anything ships. The contract is derived from real usage, so there is no shared document to go stale.
 
@@ -42,7 +42,7 @@ Schema registries protect compatibility rules on the wire. A consumer contract p
 
 A contract test on its own is a good habit. It becomes a gate when consumers publish on every build, providers verify against those contracts, and a broker can answer whether this version is safe to deploy beside what is already in the environment.
 
-That last question is only honest if deployments are recorded. A gate that guesses gets bypassed. The full sequence, including pending contracts and the broker commands, is in the [tools companion](/blog/guides/fitness-functions-the-tools). The next leadership piece covers when to turn the gate on.
+That last question is only honest if deployments are recorded. A gate that guesses gets bypassed. The full sequence, including pending contracts and the broker commands, is in the [tools companion](/blog/guides/fitness-functions-the-tools).
 
 ### Specs are a first rung, not the destination
 
@@ -65,7 +65,7 @@ Consumer-driven contracts are a socio-technical practice with a technical wrappe
 What has to be true for it to stick:
 
 - **A frictionless path.** The easiest way to build a new consumer or provider must include contracts. That means a template repository or pipeline step with publishing, verification and deployment recording already wired in. If adoption needs a wiki page and a favour, it will not happen.
-- **A plan with a first target.** Pick one real pain, such as the integration behind your last incident, and one willing consumer and provider pair. Prove the loop there, then use the story to take it wider. Start report-only.
+- **A plan with a first target.** Pick one real pain, such as the integration behind your last incident, and one willing consumer and provider pair. Prove the loop there, then use the story to take it wider.
 - **Engineering alignment.** Tech leads on both sides agree the expectation: consumers own their contracts, providers own verification and a broken contract is fixed before the next deploy rather than negotiated. Put it in the definition of done and in your agent instructions.
 - **Consumers write them.** If the provider team writes contracts on their consumers' behalf, you have lost the dependency evidence that makes the practice worthwhile.
 - **Support while it lands.** Office hours, a champion in each team and a short guide to the three things people get wrong first: over-specified matchers, provider-state sprawl and publishing from feature branches.
@@ -89,9 +89,9 @@ An agent tidying a response model has no way to know who reads the field it just
 
 ## What contracts still cannot see
 
-Contracts police the seam. They do not judge latency, error rate or cost under live traffic. Those continual checks, including canaries and error budgets, are already covered in [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap). Use them for what only production can tell you. Use contracts for what must never ship across a service boundary.
+Contracts police the seam. They do not judge latency, error rate or cost under live traffic. A continual check does that job. Send a canary to a small share of traffic, compare error rate and p99 latency with the current version, and roll back automatically when either crosses a threshold agreed in advance. [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap) covers the rest of that production judgement. Use contracts for what must never ship across a service boundary.
 
-A polyrepo estate has the same seam problem across repositories. Shared rule libraries help local defaults stay aligned. Contracts remain the check that runs between services. Choosing the seams in the first place is still the harder job: a perfectly enforced boundary in the wrong place will fight the teams that have to live with it. Later in the series I come back to that.
+A polyrepo estate has the same seam problem across repositories. Publish the shared rules as a versioned package. Each repository pins a version. Renovate opens the update pull requests, and the ratchet still applies: a new package version may tighten a rule, and it may not absorb new violations into a baseline. Contracts remain the check that runs between services. Choosing the seams in the first place is still the harder job: a perfectly enforced boundary in the wrong place will fight the teams that have to live with it. Part 4 comes back to that choice.
 
 ## Where to start this week
 
@@ -104,6 +104,7 @@ Next week: how to roll the rules out without stopping production, including the 
 ## Sources and further reading
 
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd edition: [chapter 2 on fitness functions](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html)
+- Pact: [introduction to contract testing](https://docs.pact.io/)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on)
 - Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)

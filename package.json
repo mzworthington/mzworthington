@@ -1,0 +1,8 @@
+{
+  "name": "mzworthington",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

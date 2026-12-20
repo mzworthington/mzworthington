@@ -1,4 +1,4 @@
-const cacheName = "mzworthington-v7";
+const cacheName = "mzworthington-v8";
 
 const precacheResources = [
   "/",
@@ -12,6 +12,7 @@ const precacheResources = [
   "/assets/favicon-16x16.png",
   "/assets/favicon-32x32.png",
   "/assets/me.webp",
+  "/assets/me-portrait.webp",
   "/assets/social-icons.svg",
   "/assets/css/style.css",
   "/assets/css/print-sheet.css",

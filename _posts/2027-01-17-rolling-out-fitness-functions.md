@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Rolling Out Fitness Functions"
-description: "The usual failure is a heroic first week: thousands of violations, every build red, the rule switched off by Friday. Measure, ratchet, then name who owns the rules so the first week does not become the last."
+description: "A heroic first week finds thousands of violations and switches the rule off by Friday. Measure, then ratchet."
 date: 2027-01-17 09:00:00 +0000
 category: leadership
 tags:
@@ -14,7 +14,7 @@ image: /assets/2027-01-17-rolling-out-fitness-functions/cover.jpeg
 image_alt: "A navy wall of terracotta marks thinning from left to right, a ratchet gear beside it, and a train of blocks still moving underneath"
 ---
 
-Someone switches on an architecture rule, finds 4,000 violations and fails every build. By Friday the rule is off. Or they spend a month on a sweeping refactor nobody can review. Both end the same way: the team learns that architecture checks are a tax.
+A team switches on an architecture rule, finds thousands of violations and fails every build. By Friday the rule is off. Or they spend a month on a sweeping refactor nobody can review. Both end the same way: the team learns that architecture checks are a tax.
 
 This is part 3 of 4. [Part 1](/blog/leadership/architecture-you-can-fail-a-build-on) was the first rules inside a codebase. [Part 2](/blog/leadership/fitness-functions-at-the-seams) was the seam between services. This piece is how those rules survive contact with a system that is already shipping, and who owns them once they are on. Next week is what to do when the default is wrong for a particular function.
 
@@ -40,34 +40,34 @@ Now block *new* violations only. Everything already in production keeps shipping
 
 If someone regenerates the baseline from the current run, new violations can disappear into the register. Keep the register shrink-only.
 
-This is also the safe answer to production pressure. A hotfix should never fail because of a violation that existed last week. If the ratchet is working, a hotfix can only fail on something it introduced, and that is usually worth knowing.
+This is also the safe answer to production pressure. A Friday hotfix that touches billing should fail only if that hotfix introduced a new violation. A cycle that was already in the frozen baseline stays in the register, and the fix ships. If the ratchet is working, a hotfix can only fail on something it introduced, and that is usually worth knowing.
 
 A good exception record has four fields: what is excepted, why, who owns it and when it expires. An exception without an expiry date is just a new rule nobody agreed to.
 
-Keep debt and design apart even at this stage. A known violation you intend to fix is an exception. A lasting, deliberate departure is a deviation, and it needs its own decision. The last piece in this series is about that distinction. Do not park a design choice in the debt register because the ignore list was closer to hand.
+Keep debt and design apart even at this stage. A known violation you intend to fix is an exception. A lasting, deliberate departure is a deviation, and it needs its own decision. Part 4 is about that distinction. Do not park a design choice in the debt register because the ignore list was closer to hand.
 
 ### Phase 3: Chip away
 
 Burn the baseline down in small, boring increments:
 
 - **One finding, one change.** Each PR fixes a violation or a small cluster, reviewable in minutes. If it needs a plan note, it is too big.
-- **Follow the churn.** Fix violations in code you are already changing, and in the hotspots that change most often. A cycle in a module nobody has touched for two years can wait. One in your busiest module cannot.
+- **Follow the churn.** Fix violations in the same area you are already changing, and in the hotspots that change most often. A cycle in a module nobody has touched for two years can wait. One in your busiest module cannot. Keep the structural fix in its own pull request, even when the same sprint also ships a feature in that area.
 - **Budget it.** A small fixed allowance per sprint beats a promised "clean-up quarter" that never arrives.
 - **Use agents for the tedious ones, with the size limit on.** Moving a class behind a port or replacing a direct import is ideal agent work, provided each change is small and the tests, the rule itself and your contract tests all pass. An agent asked to "fix all violations" will produce exactly the sprawling diff you were trying to avoid.
-- **Never mix behaviour changes into a structural fix.** If a fix changes what the code does, it is a different change and gets a different review.
+- **Keep behaviour changes in a separate pull request.** If a fix changes what the code does, it is a different change and gets a different review. Same area, same sprint, separate PR.
 
 Refactoring working production code to satisfy a rule is a cost with its own failure rate. That is a reason to prioritise by value and to leave stable, rarely changed code alone until you have a reason to touch it. Not every violation deserves a fix. Some deserve a documented, owned exception.
 
 ### Phase 4: Tighten
 
-When a rule's baseline reaches zero, delete the baseline entry and make the rule a hard failure with no exceptions list. That is the finish line, and it is worth marking. The count falling is the evidence the investment is paying off.
+When a rule's baseline reaches zero, delete the baseline file and make the rule a hard failure with no exceptions list. That is the finish line, and it is worth marking. The count falling is the evidence the investment is paying off.
 
 ### What to measure
 
 - Frozen violations by rule, trending down.
 - New violations per week, which should be zero once the ratchet is on. If it is not, the rule is being bypassed or is too noisy.
 - Age of the oldest exception.
-- Share of fixes that landed alongside feature work versus dedicated clean-up.
+- Share of structural fixes that landed in their own pull request, even when the same sprint also shipped a feature. A rising share means the ratchet is staying reviewable.
 
 ## False positives, and their quieter cousins
 
@@ -111,7 +111,7 @@ Do not turn these into individual scorecards. They measure the system, not the p
 
 ## Who owns what
 
-Rules without owners rot, and rules owned by a central team turn into the architecture police, which is the bottleneck again in a different shape. This split maps onto the platform and stream-aligned team idea from *Team Topologies*:
+Rules without owners rot, and rules owned by a central team turn into the architecture police, which is the bottleneck again in a different shape. This split maps onto the platform and stream-aligned team idea from [*Team Topologies*](https://teamtopologies.com/book):
 
 | Who | Owns |
 | --- | --- |
@@ -120,19 +120,18 @@ Rules without owners rot, and rules owned by a central team turn into the archit
 | A small architecture forum (tech leads, rotating) | Review of deviation ADRs and changes to shared defaults, and the cadence for retiring or promoting them |
 | Engineering leadership | The expectations: what must be protected, what is a hard rule and what is a default, and funding the time to burn down the baseline |
 
-The platform team's job is to make the right thing the easy thing. If every deviation needs their sign-off, you have a queue. If no deviation needs anyone's, you have drift. The forum sits between the two: deviations are reviewed quickly by the people who own the default, with the explanation in writing.
+The platform team's job is to make the right thing the easy thing. If every deviation needs their sign-off, you have a queue. If no deviation needs anyone's, you have drift. The forum sits between the two: deviations are reviewed by the people who own the default, with the explanation in writing. Give the forum two working days. If nobody objects in that window, the deviation is approved and comes back on its review date.
 
 ## Where to start this week
 
-Take the cycle rule, or the first boundary from [part 1](/blog/leadership/architecture-you-can-fail-a-build-on), and run it in report-only mode. Publish the baseline. Write the first exception records with an owner and an expiry date. Do not fail the build on a violation that was already in production last week.
-
-If contracts are in play, keep the deploy gate off until deployments are recorded. A noisy first week is how teams learn to ignore the check.
+Take the cycle rule, or the first boundary from [part 1](/blog/leadership/architecture-you-can-fail-a-build-on), and run it in report-only mode. Publish the baseline. Write the first exception records with an owner and an expiry date. If contracts are in play, keep the deploy gate off until deployments are recorded.
 
 Next week: how to keep the rules honest, including the difference between a temporary exception and a deliberate deviation.
 
 ## Sources and further reading
 
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd edition: [chapter 2 on fitness functions](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html)
+- Matthew Skelton and Manuel Pais, [*Team Topologies*](https://teamtopologies.com/book)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on) · [Part 2, fitness functions at the seams](/blog/leadership/fitness-functions-at-the-seams)
 - Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)

@@ -34,17 +34,19 @@ So the question is whether we break the rules visibly, with reasons, or quietly 
 
 The same applies to new work, and it is where blanket rules do the most damage. When a team starts something with a different shape, such as an event-driven service, a data pipeline, a read-heavy reporting product or an LLM-backed component, the lazy move is to copy the existing rule set. The better move is to choose the architecture for the problem first, write down why and then derive the fitness functions that protect *that* architecture.
 
-| If the work is... | The decisions that matter most | Rules worth writing |
+| If the work is... | The decisions that matter most | Checks worth writing |
 | --- | --- | --- |
-| A transactional domain service | Domain stays independent of frameworks | Dependency direction, public API only, adapters around vendors |
-| An event-driven service | Events are a published contract, handlers are idempotent | Message contracts, schema compatibility, no handler reaching into another module's internals |
-| A read-heavy reporting or query side | Fast, safe reads without loading aggregates | Read-only access, no writes, no imports from the domain |
-| A data pipeline | Stages are independent and replayable | No cycles between stages, no shared mutable state, data contract checks |
-| An LLM-backed component | The model is replaceable and its output is untrusted | Provider SDK behind one adapter, output validated before use, prompts and tools in reviewed locations |
+| A transactional domain service | Domain stays independent of frameworks | Static rules: dependency direction, public API only, adapters around vendors |
+| An event-driven service | Events are a published contract, handlers are safe to retry | Static rules: message contracts, schema compatibility, no handler reaching into another module's internals. Idempotency is a property test, not a static rule |
+| A read-heavy reporting or query side | Fast, safe reads without loading aggregates | Static rules: read-only access, no writes, no imports from the domain |
+| A data pipeline | Stages are independent and replayable | Static rules: no cycles between stages, data contract checks. Shared mutable state needs a named check, such as a lint rule or a test, before it can fail a build |
+| An LLM-backed component | The model is replaceable and its output is untrusted | Static rules: provider SDK behind one adapter, prompts and tools in reviewed locations. Output validation is a lint or architecture rule that forces model calls through one validating wrapper |
 
 None of these tables is the answer for your estate. The point is that the rule set is a consequence of the architecture. If the rule set came first, you will find yourself writing exceptions for every new service, and the exceptions will tell you the truth: the defaults do not fit the work.
 
 Choosing that architecture is the leadership work the earlier pieces assume. Cycles, layers and public APIs only help if the modules themselves match the decisions and the teams. A rule cannot invent a boundary the organisation has not chosen.
+
+Part 2 promised a return to that choice. Here is a worked case. Two services look independent on the import graph: billing and invoicing, each with its own repository and its own cycle rule. Both write the same `invoice_lines` table. A change to a column in billing breaks invoicing, and neither rule fires. The seam that mattered was the table, not the repository wall. The useful boundary is the one the teams can change independently. If two teams still share a write path, put the contract or the ownership on that path, and stop congratulating the graph.
 
 ### Three different things that look the same in a config file
 
@@ -73,7 +75,7 @@ The same discipline applies to SOPs, golden paths and any other default. A paved
 
 ### Deviations are data
 
-Treat the list of deviations as a signal about your defaults. If one team deviates, that is probably a special case. If three teams deviate in the same way, the default is wrong for a whole class of problems, and the right response is to revise the ADR, give the pattern a name and write it up as an approved variant. Review the deviation register on a fixed cadence, and ask of each entry whether it should be retired, promoted or left alone.
+Treat the list of deviations as a signal about your defaults. The reporting module that reads tables directly is the usual first case. When a second reporting product and a finance extract ask for the same read-only path, that is no longer a deviation. It is a variant: revise the ADR, give the pattern a name and write it up as an approved default. Review the deviation register on a fixed cadence, and ask of each entry whether it should be retired, promoted or left alone.
 
 Ask one more question before agreeing to a deviation: would we make the same call for the next team in the same situation? If yes, you are describing a pattern, so write it as one. If no, make sure the reason is specific to this function rather than an inconvenience.
 
@@ -95,7 +97,7 @@ I would be overselling this if I stopped there.
 
 **They cannot tell you whether the boundary is in the right place.** A perfectly enforced wrong boundary is worse than a blurry right one, because it makes the wrong thing hard to change. The rules encode a decision, and decisions age. Review the rule set when the domain shifts, and be ready to delete rules as readily as you add them.
 
-**They check structure, not meaning.** Cohesion, naming, whether the domain model reflects the business, whether two services are secretly one: these need people. Conway's law applies. If the boundary in the code does not match a boundary between teams, the rule will fight the organisation, and the organisation will win.
+**They check structure, not meaning.** Cohesion, naming, whether the domain model reflects the business, whether two services are secretly one: these need people. [Conway's law](https://www.melconway.com/Home/Committees_Paper.html) applies. If the boundary in the code does not match a boundary between teams, the rule will fight the organisation, and the organisation will win.
 
 **They create false confidence if you stop looking.** A green dashboard is a statement about the rules you wrote, not about the architecture. It is the same trap as the flow metrics from the earlier leadership piece: a measure that becomes a target stops being a good measure.
 
@@ -131,7 +133,7 @@ Start with the decision that would hurt most to get wrong, and the cheapest rule
 **Before you write a rule**
 
 - [ ] I can state the decision it protects in one sentence, and link the ADR.
-- [ ] The check is objective: two people would never disagree on the result.
+- [ ] The check is objective: two people would not disagree on the result.
 - [ ] The architecture and the rule fit this use case, not just the last one.
 
 **Writing it**
@@ -144,7 +146,8 @@ Start with the decision that would hurt most to get wrong, and the cheapest rule
 
 - [ ] Report-only first, with a published baseline.
 - [ ] Then block new violations only. Nothing already in production is stopped.
-- [ ] Fixes are small, follow the churn and never mix in behaviour changes.
+- [ ] Fixes are small, follow the churn and land in their own pull request, separate from behaviour changes.
+- [ ] Agent instructions name the rule, the ADR and the escalation path.
 - [ ] Every exception has an owner and an expiry. Every deviation has an ADR and its own rules.
 
 **Between services**
@@ -163,6 +166,7 @@ Start with the decision that would hurt most to get wrong, and the cheapest rule
 ## Sources and further reading
 
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd edition: [chapter 2 on fitness functions](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html)
+- Melvin E. Conway, [How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html), *Datamation*, April 1968
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on) · [Part 2, fitness functions at the seams](/blog/leadership/fitness-functions-at-the-seams) · [Part 3, rolling them out](/blog/leadership/rolling-out-fitness-functions)
 - Next door: [The Map Beside the Code](/blog/open-source/the-map-beside-the-code)

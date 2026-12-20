@@ -28,7 +28,7 @@ You need:
 - A CI job that can run in report-only mode before it is allowed to fail the build.
 - A place to publish the baseline.
 
-Pick the tool that already runs where your developers work. The examples below use ArchUnit, import-linter, dependency-cruiser and Pact because those are a common mix. The same sequence works with the equivalent tool on your stack.
+Pick the tool that already runs where your developers work. There are hundreds of tools in this space. The examples below use ArchUnit, import-linter, dependency-cruiser and Pact because those are the ones I have used in anger. The same sequence works with the equivalent tool on your stack.
 
 ## 1. Encode the first rules
 
@@ -127,6 +127,8 @@ Add these early: production code must not import from test code or dev dependenc
 
 Knip reports unused files, dependencies and exports. Baseline it, block new findings and chip away in small pull requests. Never let it delete in bulk.
 
+A duplicate-code detector is optional, and worth adding once the boundary rules are on. Agents copy a function across a module line rather than importing it, so the graph looks clean and the coupling is worse. [jscpd](https://github.com/kucherenko/jscpd) can fail a build when duplication crosses a threshold. Treat a clone that spans two modules as a finding, even when no import exists.
+
 ## 2. Prove the rule can fail
 
 Add a deliberately violating fixture. Run the rule. Confirm it fails, and that the message names the decision. Then delete the fixture or keep it as a negative test.
@@ -154,14 +156,16 @@ static final ArchRule no_cycles =
         slices().matching("com.acme.(*)..").should().beFreeOfCycles());
 ```
 
-On the first run ArchUnit records the current violations. Later runs fail only on new violations. The default store directory is `archunit_store`. Creating that store is off unless you allow it, so the first run needs this in `archunit.properties` on the test classpath. Commit the store with the code:
+On the first run ArchUnit records the current violations. Later runs fail only on new violations. The default store directory is `archunit_store`. Creating that store is off unless you allow it. The user guide is explicit: a CI build should never create a new violation store. Allow creation for the first local run only, commit the store with the code, then lock CI down:
 
 ```properties
 freeze.store.default.path=archunit_store
-freeze.store.default.allowStoreCreation=true
+freeze.store.default.allowStoreCreation=false
 ```
 
-dependency-cruiser, from 18.3.0:
+For that first run, pass `-Darchunit.freeze.store.default.allowStoreCreation=true`. Leave `freeze.refreeze` at its default of `false`. If the store is missing in CI and creation is still allowed, ArchUnit writes a fresh store and the build goes green. Put `archunit_store` under CODEOWNERS, and fail the build if the directory is absent. Store updates that shrink the register belong in a reviewed pull request.
+
+dependency-cruiser, from 18.3.0 (September 2026):
 
 ```bash
 dependency-cruiser src --baseline
@@ -176,13 +180,15 @@ The default `--baseline` mode is `full`, which rewrites the known-violations fil
 dependency-cruiser src --baseline --baseline-mode shrink-only
 ```
 
-import-linter, from 2.18:
+import-linter, from 2.18 (December 2026):
 
 - Use `ignored_imports` for known debt you intend to fix. `ignore_imports` still works, with a deprecation warning.
 - On `forbidden` contracts, use `allowed_imports` for imports that are part of the intended design. Unmatched `allowed_imports` entries are ignored.
 - Unmatched `ignored_imports` entries fail by default, so a fixed violation prompts you to delete its line.
 
 Do not put a lasting design choice in `ignored_imports`. That is a deviation, and it belongs in `allowed_imports` or a scoped rule, with an ADR.
+
+The same protection applies to every register. After the first freeze, `.dependency-cruiser-known-violations.json`, the import-linter ignore list and `archunit_store` may shrink. They may not grow in an ordinary pull request. Put those files under CODEOWNERS, and run the traceability check in section 6 so an unexplained exclusion fails the build.
 
 ## 4. Handle the usual false positives
 
@@ -211,7 +217,7 @@ pact-broker can-i-deploy \
 Make these pipeline steps:
 
 - Consumers publish pacts on every build.
-- Providers verify against all consumers' latest pacts, both on provider changes and when a consumer publishes a new contract.
+- Providers verify the pacts named by [consumer version selectors](https://docs.pact.io/pact_broker/advanced_topics/consumer_version_selectors): the latest from each consumer's main branch, the matching feature branch, and every version currently deployed or released. [Pact's recommended configuration](https://docs.pact.io/provider/recommended_configuration) is `{ "mainBranch": true }`, `{ "matchingBranch": true }` and `{ "deployedOrReleased": true }`.
 - [`record-deployment`](https://docs.pact.io/pact_broker/recording_deployments_and_releases) runs at the very end of a deployment, when nothing can fail any more.
 - [Pending pacts](https://docs.pact.io/pact_broker/advanced_topics/pending_pacts/) stop a new consumer expectation from breaking the provider's build before the provider has had a chance to implement it.
 - [WIP pacts](https://docs.pact.io/wip) make sure new contracts from consumer branches still get verified.
@@ -253,7 +259,7 @@ You are done with the first slice when:
 - The cycle rule runs in CI.
 - A negative test proves it can fail.
 - Existing violations are frozen, and a new violation fails the build.
-- The baseline cannot grow.
+- The baseline cannot grow, and CI cannot recreate a missing ArchUnit store.
 - The failure message names the decision.
 
 Then go back to the leadership series for the seams, the rollout and the deviations. Those pieces follow this companion.
@@ -264,7 +270,8 @@ Then go back to the leadership series for the seams, the rollout and the deviati
 - [import-linter contract types](https://import-linter.readthedocs.io/en/stable/contract_types/)
 - [dependency-cruiser CLI](https://github.com/sverweij/dependency-cruiser/blob/main/doc/cli.md), including `--baseline`, `--baseline-mode` and `--ignore-known`
 - [Spring Modulith: verifying application module structure](https://docs.spring.io/spring-modulith/reference/verification.html)
-- Pact: [pending pacts](https://docs.pact.io/pact_broker/advanced_topics/pending_pacts/), [WIP pacts](https://docs.pact.io/wip) and [recording deployments and releases](https://docs.pact.io/pact_broker/recording_deployments_and_releases)
+- Pact: [recommended provider configuration](https://docs.pact.io/provider/recommended_configuration), [consumer version selectors](https://docs.pact.io/pact_broker/advanced_topics/consumer_version_selectors), [pending pacts](https://docs.pact.io/pact_broker/advanced_topics/pending_pacts/), [WIP pacts](https://docs.pact.io/wip) and [recording deployments and releases](https://docs.pact.io/pact_broker/recording_deployments_and_releases)
+- [jscpd](https://github.com/kucherenko/jscpd)
 - PactFlow: [bi-directional contract testing](https://pactflow.io/bi-directional-contract-testing/) and [SmartBear's contract testing documentation](https://support.smartbear.com/swagger/docs/contract-testing/)
 - [Knip](https://knip.dev/)
 - Leadership series: [Architecture Worth Failing a Build For](/blog/leadership/architecture-you-can-fail-a-build-on)
