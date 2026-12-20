@@ -130,12 +130,29 @@ export function bindSectionNav(doc) {
   }
 }
 
+export function bindSeriesNav(doc) {
+  var nav = doc.querySelector(".post-follow");
+  if (!nav) return;
+
+  var list = nav.querySelector("ul");
+  var current = nav.querySelector('[aria-current="page"]');
+  if (!list || !current) return;
+
+  list.scrollLeft += chipScrollDelta(
+    current.getBoundingClientRect(),
+    list.getBoundingClientRect(),
+    12,
+  );
+}
+
 if (typeof document !== "undefined") {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       bindSectionNav(document);
+      bindSeriesNav(document);
     });
   } else {
     bindSectionNav(document);
+    bindSeriesNav(document);
   }
 }

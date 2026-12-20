@@ -8,19 +8,45 @@ const partOne = readFileSync(
   "utf8",
 );
 
-test("part 1 and part 2 link to each other from the post header", () => {
+test("a series folder lists every part and the post header reads that declaration", () => {
   const layout = readFileSync(new URL("../_layouts/post.html", import.meta.url), "utf8");
+  const include = readFileSync(new URL("../_includes/series_nav.html", import.meta.url), "utf8");
   const partTwo = readFileSync(
     new URL("../_posts/2026-12-03-i-built-a-build-monitor-part-2.markdown", import.meta.url),
     "utf8",
   );
+  const buildMonitor = readFileSync(
+    new URL("../_data/series/build-monitor.yml", import.meta.url),
+    "utf8",
+  );
+  const fitness = readFileSync(
+    new URL("../_data/series/fitness-functions.yml", import.meta.url),
+    "utf8",
+  );
   const meta = layout.indexOf('class="post-meta"');
-  const follow = layout.indexOf('class="post-follow"');
+  const follow = layout.indexOf("series_nav.html");
   assert.ok(meta !== -1 && follow > meta);
-  assert.match(layout, /page\.continued/);
-  assert.match(layout, /page\.prior/);
-  assert.match(partOne, /^continued:\s*\/blog\/guides\/i-built-a-build-monitor-part-2\s*$/m);
-  assert.match(partTwo, /^prior:\s*\/blog\/guides\/i-built-a-build-monitor\s*$/m);
+  assert.match(layout, /include series_nav\.html/);
+  assert.doesNotMatch(layout, /page\.prior/);
+  assert.doesNotMatch(layout, /page\.continued/);
+  assert.match(include, /site\.data\.series/);
+  assert.match(include, /class="post-follow"/);
+  assert.match(include, /class="post-follow__series"/);
+  assert.match(include, /\{\{ series\.title \| escape \}\}/);
+  assert.match(
+    readFileSync(new URL("../_sass/_folio-layout.scss", import.meta.url), "utf8"),
+    /&__series \{\s*display:\s*block;/,
+  );
+  assert.match(fitness, /^title: Fitness Functions in Practice$/m);
+  assert.match(buildMonitor, /^title: Dark Means Good$/m);
+  assert.doesNotMatch(partOne, /^continued:/m);
+  assert.doesNotMatch(partTwo, /^prior:/m);
+  assert.match(buildMonitor, /\/blog\/guides\/i-built-a-build-monitor$/m);
+  assert.match(buildMonitor, /\/blog\/guides\/i-built-a-build-monitor-part-2$/m);
+  assert.match(fitness, /\/blog\/leadership\/architecture-you-can-fail-a-build-on$/m);
+  assert.match(fitness, /\/blog\/leadership\/fitness-functions-at-the-seams$/m);
+  assert.match(fitness, /\/blog\/leadership\/rolling-out-fitness-functions$/m);
+  assert.match(fitness, /\/blog\/leadership\/keeping-fitness-functions-honest$/m);
 });
 
 test("the build monitor card and part 1 both open part 2", () => {

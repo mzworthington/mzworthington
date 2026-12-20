@@ -12,7 +12,6 @@ tags:
 image: /assets/2026-12-03-i-built-a-build-monitor-part-2/web.png
 code: https://github.com/mzworthington/gpio-build-monitor
 demo: https://monitor.mzworthington.co.uk
-prior: /blog/guides/i-built-a-build-monitor
 tech:
   - Cloudflare
   - SwiftBar

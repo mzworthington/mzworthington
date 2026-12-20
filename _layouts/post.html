@@ -34,13 +34,6 @@ layout: default
         <span class="post-meta__tags">{%- include tags.html tags=page.tags-%}{%- include tech_stack.html tech=page.tech-%}</span>
         {%- endif -%}
      </p>
-     {%- if page.prior or page.continued -%}
-     <p class="post-follow">
-       {%- if page.prior -%}<a href="{{ page.prior | relative_url }}">Part 1</a>{%- endif -%}
-       {%- if page.prior and page.continued %} · {% endif -%}
-       {%- if page.continued -%}<a href="{{ page.continued | relative_url }}">Part 2</a>{%- endif -%}
-     </p>
-     {%- endif -%}
     </div>
     {%- if page.image and page.image != '/assets/og-folio-v3.png' and page.hero_image != false -%}
     <figure class="post-hero">
@@ -50,9 +43,8 @@ layout: default
     </figure>
     {%- endif -%}
   </header>
-  {%- if page.section_nav -%}
+  {%- include series_nav.html -%}
   {%- include section_nav.html html=content -%}
-  {%- endif -%}
   <section itemprop="articleBody">
    {{ content }}
    {%- if page.code or page.demo or page.install -%}
@@ -71,6 +63,4 @@ layout: default
   </a>
   <a class="u-url visually-hidden" href="{{ page.url | relative_url }}">{{ page.title | escape }}</a>
 </article>
-{%- if page.section_nav -%}
 <script type="module" src="{{ '/assets/js/section-nav.js' | relative_url }}"></script>
-{%- endif -%}

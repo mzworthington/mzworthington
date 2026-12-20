@@ -21,7 +21,6 @@ tech:
   - React
   - Tree-sitter
 mermaid: true
-section_nav: true
 ---
 
 An accurate architecture diagram that nobody opens is nearly as useless as a wrong one.

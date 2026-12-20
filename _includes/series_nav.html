@@ -1,0 +1,56 @@
+{%- comment -%}
+  Series live in _data/series. Each file lists the posts in order.
+  The header shows every published part when the current post is in a series.
+{%- endcomment -%}
+{%- assign page_url = page.url | split: '#' | first | replace: '.html', '' -%}
+{%- if page_url.size > 1 -%}
+  {%- assign page_tail = page_url | slice: -1, 1 -%}
+  {%- if page_tail == '/' -%}
+    {%- assign page_url = page_url | slice: 0, page_url.size | minus: 1 -%}
+  {%- endif -%}
+{%- endif -%}
+{%- for series_entry in site.data.series -%}
+  {%- assign series = series_entry[1] -%}
+  {%- assign in_series = false -%}
+  {%- for part_url in series.posts -%}
+    {%- if part_url == page_url -%}
+      {%- assign in_series = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if in_series -%}
+    {%- assign published_count = 0 -%}
+    {%- for part_url in series.posts -%}
+      {%- for post in site.posts -%}
+        {%- if post.url == part_url -%}
+          {%- assign published_count = published_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- if published_count > 1 -%}
+<nav class="post-follow" aria-label="{{ series.title | default: 'Series' | escape }} series">
+  {%- if series.title -%}
+    <span class="post-follow__series">Series: {{ series.title | escape }}</span>
+  {%- endif -%}
+  <ul>
+  {%- for part_url in series.posts -%}
+    {%- assign part_post = nil -%}
+    {%- for post in site.posts -%}
+      {%- if post.url == part_url -%}
+        {%- assign part_post = post -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if part_post -%}
+      <li>
+      {%- if part_url == page_url -%}
+        <span aria-current="page">{{ part_post.title | escape }}</span>
+      {%- else -%}
+        <a href="{{ part_url | relative_url }}">{{ part_post.title | escape }}</a>
+      {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+  </ul>
+</nav>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

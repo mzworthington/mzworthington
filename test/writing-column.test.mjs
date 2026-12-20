@@ -46,3 +46,12 @@ test("writing column padding sits inside the viewport width", () => {
   assert.match(main, /min-width:\s*0/);
   assert.match(main, /max-width:\s*100%/);
 });
+
+test("posts with section chips keep the writing column width", () => {
+  const writing = folio.slice(folio.indexOf("body.is-writing {"));
+
+  assert.doesNotMatch(
+    writing,
+    /&:has\(>\s*main\s*>\s*article\s*>\s*nav\.section-nav\)\s*>\s*main/,
+  );
+});

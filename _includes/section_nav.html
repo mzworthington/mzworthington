@@ -1,7 +1,3 @@
-{%- comment -%}
-  Horizontal section nav for a post that opts in with `section_nav: true`.
-  Reads rendered h2s only, so the chips stay the page's sections.
-{%- endcomment -%}
 {%- assign nodes = include.html | split: '<h2' -%}
 {%- capture section_nav_items -%}
   {%- for node in nodes -%}
@@ -19,6 +15,7 @@
 {%- assign section_nav_items = section_nav_items | strip -%}
 {%- if section_nav_items != "" -%}
 <nav class="section-nav no-print" aria-label="On this page">
+  <span class="section-nav__label">Table of contents</span>
   <ul>
     {{ section_nav_items }}
   </ul>
