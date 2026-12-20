@@ -1,22 +1,22 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, isAbsolute, normalize, relative, resolve, sep } from "node:path";
+import { extname, normalize, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createGzip } from "node:zlib";
 
 const REPO_ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
+function isInsideRepo(candidate) {
+  const resolved = resolve(candidate);
+  return resolved === REPO_ROOT || resolved.startsWith(`${REPO_ROOT}${sep}`);
+}
+
 export function confineToRepo(input) {
+  if (typeof input !== "string" || input.length === 0 || input.includes("\0")) {
+    throw new Error(`directory must stay inside the repository: ${input}`);
+  }
   const resolved = resolve(REPO_ROOT, input);
-  const rel = relative(REPO_ROOT, resolved);
-  if (
-    typeof input !== "string" ||
-    input.length === 0 ||
-    input.includes("\0") ||
-    rel === ".." ||
-    rel.startsWith(`..${sep}`) ||
-    isAbsolute(rel)
-  ) {
+  if (!isInsideRepo(resolved)) {
     throw new Error(`directory must stay inside the repository: ${input}`);
   }
   return resolved;
@@ -47,11 +47,17 @@ const TYPES = {
 };
 
 function safePath(directory, urlPath) {
+  const root = resolve(directory);
+  if (!isInsideRepo(root)) {
+    return null;
+  }
   const decoded = decodeURIComponent(urlPath.split("?")[0]);
-  const relative = decoded === "/" ? "/index.html" : decoded;
-  const resolved = resolve(directory, `.${normalize(relative)}`);
-  const root = resolve(directory) + sep;
-  if (resolved !== resolve(directory) && !resolved.startsWith(root)) {
+  const relativeUrl = decoded === "/" ? "/index.html" : decoded;
+  const resolved = resolve(root, `.${normalize(relativeUrl)}`);
+  if (
+    !isInsideRepo(resolved) ||
+    (resolved !== root && !resolved.startsWith(`${root}${sep}`))
+  ) {
     return null;
   }
   return resolved;
@@ -73,10 +79,15 @@ function cacheControl(urlPath) {
 }
 
 export function startLighthouseServer({ directory, port = 4173, host = "127.0.0.1" }) {
-  const root = resolve(directory);
+  const root = confineToRepo(directory);
   const server = createServer((request, response) => {
     const filePath = safePath(root, request.url ?? "/");
-    if (!filePath || !existsSync(filePath) || !statSync(filePath).isFile()) {
+    if (
+      !filePath ||
+      !isInsideRepo(filePath) ||
+      !existsSync(filePath) ||
+      !statSync(filePath).isFile()
+    ) {
       response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
       response.end("Not found");
       return;

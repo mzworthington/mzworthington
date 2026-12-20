@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -11,6 +10,7 @@ import { gunzipSync } from "node:zlib";
 import { startLighthouseServer } from "../bin/lighthouse-server.mjs";
 
 const serverCli = fileURLToPath(new URL("../bin/lighthouse-server.mjs", import.meta.url));
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 function getRaw(port, path, headers) {
   return new Promise((resolve, reject) => {
@@ -34,7 +34,7 @@ function getRaw(port, path, headers) {
 }
 
 test("Lighthouse audit server compresses the homepage when the client accepts gzip", async () => {
-  const directory = mkdtempSync(join(tmpdir(), "lighthouse-server-"));
+  const directory = mkdtempSync(join(repoRoot, ".lighthouse-server-"));
   const html = "<!doctype html><title>Home</title><p>Engineering leadership homepage.</p>\n".repeat(40);
   writeFileSync(join(directory, "index.html"), html);
 
@@ -48,11 +48,12 @@ test("Lighthouse audit server compresses the homepage when the client accepts gz
     assert.ok(response.body.length < Buffer.byteLength(html));
   } finally {
     await server.close();
+    rmSync(directory, { recursive: true, force: true });
   }
 });
 
 test("Lighthouse audit server caches fingerprinted CSS for a year", async () => {
-  const directory = mkdtempSync(join(tmpdir(), "lighthouse-server-"));
+  const directory = mkdtempSync(join(repoRoot, ".lighthouse-server-"));
   const cssDir = join(directory, "assets", "css");
   mkdirSync(cssDir, { recursive: true });
   writeFileSync(join(cssDir, "style.2accba20b9.css"), "body{color:#111}");
@@ -65,6 +66,7 @@ test("Lighthouse audit server caches fingerprinted CSS for a year", async () => 
     assert.equal(response.headers["cache-control"], "public, max-age=31536000, immutable");
   } finally {
     await server.close();
+    rmSync(directory, { recursive: true, force: true });
   }
 });
 
@@ -77,5 +79,18 @@ test("Lighthouse audit server CLI refuses a directory outside the repository", (
   assert.equal(result.status, 1, result.stderr || result.stdout);
   assert.match(result.stderr, /repository/);
 });
+
+test("Lighthouse audit server refuses a document root outside the repository", async () => {
+  let started;
+  try {
+    started = await startLighthouseServer({ directory: "/etc", port: 0, host: "127.0.0.1" });
+  } catch (error) {
+    assert.match(error instanceof Error ? error.message : String(error), /repository/);
+    return;
+  }
+  await started.close();
+  assert.fail("server started for a document root outside the repository");
+});
+
 
 
