@@ -23,3 +23,12 @@ test("a scheduled rebuild does not republish Dev.to from the previous commit", (
   const publish = jobBlock("publish-devto");
   assert.match(publish, /github\.event_name != 'schedule'/);
 });
+
+test("deploy job puts pnpm on PATH before Wrangler installs", () => {
+  const deploy = jobBlock("deploy");
+  const wrangler = deploy.indexOf("cloudflare/wrangler-action");
+  assert.notEqual(wrangler, -1, "deploy job is missing wrangler-action");
+  const beforeWrangler = deploy.slice(0, wrangler);
+  assert.match(beforeWrangler, /actions\/setup-node@v7/);
+  assert.match(beforeWrangler, /corepack prepare pnpm@11\.20\.0 --activate/);
+});
