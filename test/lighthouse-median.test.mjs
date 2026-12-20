@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -9,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { pickMedianRun } from "../bin/lighthouse-median.mjs";
 
 const medianCli = fileURLToPath(new URL("../bin/lighthouse-median.mjs", import.meta.url));
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 function writeRun(dir, name, performance, html) {
   writeFileSync(
@@ -51,22 +51,33 @@ test("equal performance scores keep the quieter main thread", () => {
 });
 
 test("CLI publishes the median Lighthouse HTML report and summary", () => {
-  const dir = mkdtempSync(join(tmpdir(), "lighthouse-median-"));
-  writeRun(dir, "run-1", 76, "<html>drop</html>");
-  writeRun(dir, "run-2", 100, "<html>peak</html>");
-  writeRun(dir, "run-3", 98, "<html>mid</html>");
+  const dir = mkdtempSync(join(repoRoot, ".lighthouse-median-"));
+  try {
+    writeRun(dir, "run-1", 76, "<html>drop</html>");
+    writeRun(dir, "run-2", 100, "<html>peak</html>");
+    writeRun(dir, "run-3", 98, "<html>mid</html>");
 
-  const result = spawnSync(process.execPath, [medianCli, dir], { encoding: "utf8" });
+    const result = spawnSync(process.execPath, [medianCli, dir], { encoding: "utf8" });
 
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(readFileSync(join(dir, "report.report.html"), "utf8"), "<html>mid</html>");
-  assert.deepEqual(JSON.parse(readFileSync(join(dir, "summary.json"), "utf8")), {
-    performance: 98,
-    accessibility: 100,
-    bestPractices: 100,
-    seo: 100,
-    fetchTime: "2026-12-20T16:20:27.176Z",
-  });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(readFileSync(join(dir, "report.report.html"), "utf8"), "<html>mid</html>");
+    assert.deepEqual(JSON.parse(readFileSync(join(dir, "summary.json"), "utf8")), {
+      performance: 98,
+      accessibility: 100,
+      bestPractices: 100,
+      seo: 100,
+      fetchTime: "2026-12-20T16:20:27.176Z",
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("CLI refuses a Lighthouse run directory outside the repository", () => {
+  const result = spawnSync(process.execPath, [medianCli, "/etc"], { encoding: "utf8" });
+
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /repository/);
 });
 
 

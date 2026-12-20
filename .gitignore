@@ -41,3 +41,5 @@ infra/cloudflare/Pulumi.*.yaml
 .wk-mcp-profile.stamp
 
 lighthouse/
+.lighthouse-median-*/
+.lighthouse.*/

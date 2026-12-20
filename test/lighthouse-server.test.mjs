@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 
 import { startLighthouseServer } from "../bin/lighthouse-server.mjs";
+
+const serverCli = fileURLToPath(new URL("../bin/lighthouse-server.mjs", import.meta.url));
 
 function getRaw(port, path, headers) {
   return new Promise((resolve, reject) => {
@@ -62,6 +66,16 @@ test("Lighthouse audit server caches fingerprinted CSS for a year", async () => 
   } finally {
     await server.close();
   }
+});
+
+test("Lighthouse audit server CLI refuses a directory outside the repository", () => {
+  const result = spawnSync(process.execPath, [serverCli, "/etc", "0"], {
+    encoding: "utf8",
+    timeout: 2000,
+  });
+
+  assert.equal(result.status, 1, result.stderr || result.stdout);
+  assert.match(result.stderr, /repository/);
 });
 
 

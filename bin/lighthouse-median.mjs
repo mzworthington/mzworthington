@@ -2,6 +2,8 @@ import { copyFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { confineToRepo } from "./lighthouse-server.mjs";
+
 export function pickMedianRun(runs) {
   if (!Array.isArray(runs) || runs.length === 0) {
     throw new Error("pickMedianRun needs at least one Lighthouse run");
@@ -59,5 +61,10 @@ if (invokedDirectly) {
     console.error("usage: node bin/lighthouse-median.mjs <run-dir>");
     process.exit(1);
   }
-  publishMedianReport(dir);
+  try {
+    publishMedianReport(confineToRepo(dir));
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exit(1);
+  }
 }

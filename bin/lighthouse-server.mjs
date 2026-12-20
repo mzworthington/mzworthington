@@ -1,8 +1,26 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize, resolve, sep } from "node:path";
-import { pathToFileURL } from "node:url";
+import { extname, isAbsolute, normalize, relative, resolve, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createGzip } from "node:zlib";
+
+const REPO_ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+export function confineToRepo(input) {
+  const resolved = resolve(REPO_ROOT, input);
+  const rel = relative(REPO_ROOT, resolved);
+  if (
+    typeof input !== "string" ||
+    input.length === 0 ||
+    input.includes("\0") ||
+    rel === ".." ||
+    rel.startsWith(`..${sep}`) ||
+    isAbsolute(rel)
+  ) {
+    throw new Error(`directory must stay inside the repository: ${input}`);
+  }
+  return resolved;
+}
 
 const COMPRESSIBLE = new Set([
   ".css",
@@ -103,7 +121,12 @@ const invokedDirectly =
   Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (invokedDirectly) {
-  const directory = process.argv[2] ?? "_site";
-  const port = Number(process.argv[3] ?? 4173);
-  await startLighthouseServer({ directory, port, host: "127.0.0.1" });
+  try {
+    const directory = confineToRepo(process.argv[2] ?? "_site");
+    const port = Number(process.argv[3] ?? 4173);
+    await startLighthouseServer({ directory, port, host: "127.0.0.1" });
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exit(1);
+  }
 }

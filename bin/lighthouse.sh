@@ -12,7 +12,7 @@ if [[ "${1:-}" == "--build" || ! -f _site/index.html ]]; then
   fi
 fi
 
-TMP_DIR="$(mktemp -d)"
+TMP_DIR="$(mktemp -d "$ROOT/.lighthouse.XXXXXX")"
 node "$ROOT/bin/lighthouse-server.mjs" _site 4173 >/dev/null 2>&1 &
 SERVER_PID=$!
 trap 'kill "$SERVER_PID" 2>/dev/null || true; rm -rf "$TMP_DIR"' EXIT
