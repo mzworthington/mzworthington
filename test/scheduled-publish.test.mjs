@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const ci = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
 
 function jobBlock(name) {
@@ -31,4 +36,34 @@ test("deploy job puts pnpm on PATH before Wrangler installs", () => {
   const beforeWrangler = deploy.slice(0, wrangler);
   assert.match(beforeWrangler, /actions\/setup-node@v7/);
   assert.match(beforeWrangler, /corepack prepare pnpm@11\.20\.0 --activate/);
+});
+
+test("Wrangler Action can install Wrangler with this repo's pnpm policy", () => {
+  const dir = mkdtempSync(join(tmpdir(), "mzw-wrangler-"));
+  try {
+    for (const name of ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]) {
+      copyFileSync(join(repoRoot, name), join(dir, name));
+    }
+    const added = spawnSync("pnpm", ["add", "wrangler@4"], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+    assert.equal(
+      added.status,
+      0,
+      `pnpm add wrangler@4 failed:\n${added.stdout}\n${added.stderr}`,
+    );
+    const version = spawnSync("pnpm", ["exec", "wrangler", "--version"], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+    assert.equal(
+      version.status,
+      0,
+      `wrangler --version failed:\n${version.stdout}\n${version.stderr}`,
+    );
+    assert.match(version.stdout, /\d+\.\d+\.\d+/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
