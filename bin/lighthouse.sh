@@ -24,27 +24,22 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 
-npx -y lighthouse http://127.0.0.1:4173/ \
-  --output=html --output=json \
-  --output-path="$TMP_DIR/report" \
-  --quiet \
-  --chrome-flags="--headless=new --no-sandbox --disable-gpu"
+for run in 1 2 3; do
+  npx -y lighthouse http://127.0.0.1:4173/ \
+    --output=html --output=json \
+    --output-path="$TMP_DIR/run-$run" \
+    --quiet \
+    --chrome-flags="--headless=new --no-sandbox --disable-gpu"
+  node -e '
+    const fs = require("node:fs");
+    const report = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+    const score = Math.round((report.categories.performance?.score ?? 0) * 100);
+    const tbt = Math.round(report.audits["total-blocking-time"]?.numericValue ?? 0);
+    console.log(`Lighthouse run ${process.argv[2]}: performance ${score}, TBT ${tbt} ms`);
+  ' "$TMP_DIR/run-$run.report.json" "$run"
+done
 
-node -e '
-  const fs = require("node:fs");
-  const tmpDir = process.argv[1];
-  const r = JSON.parse(fs.readFileSync(`${tmpDir}/report.report.json`, "utf8"));
-  const score = (k) => Math.round((r.categories[k]?.score ?? 0) * 100);
-  const summary = {
-    performance: score("performance"),
-    accessibility: score("accessibility"),
-    bestPractices: score("best-practices"),
-    seo: score("seo"),
-    fetchTime: r.fetchTime,
-  };
-  fs.writeFileSync(`${tmpDir}/summary.json`, JSON.stringify(summary));
-  console.log("Lighthouse scores:", summary);
-' "$TMP_DIR"
+node "$ROOT/bin/lighthouse-median.mjs" "$TMP_DIR"
 
 mkdir -p _site/lighthouse
 cp "$TMP_DIR/report.report.html" _site/lighthouse/report.html
