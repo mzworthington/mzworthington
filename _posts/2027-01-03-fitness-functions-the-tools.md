@@ -2,14 +2,14 @@
 layout: post
 title: "Fitness Functions: the Tools"
 description: "A how-to companion to the leadership series: the first rules, the ratchet, the Pact gate, and the config that keeps a baseline from swallowing new debt."
-date: 2027-01-04 09:00:00 +0000
+date: 2027-01-03 09:00:00 +0000
 category: guides
 tags:
   - Architecture
   - Fitness Functions
   - Contract Testing
   - CI/CD
-image: /assets/2027-01-04-fitness-functions-the-tools/cover.jpeg
+image: /assets/2027-01-03-fitness-functions-the-tools/cover.jpeg
 image_alt: "A navy clipboard of stacked blocks, a clock with a check mark, and two block stacks joined by a short connector"
 ---
 
@@ -31,6 +31,8 @@ You need:
 Pick the tool that already runs where your developers work. The examples below use ArchUnit, import-linter, dependency-cruiser and Pact because those are a common mix. The same sequence works with the equivalent tool on your stack.
 
 ## 1. Encode the first rules
+
+Work through the snippets for your stack and skip the others. Java examples use ArchUnit. Python examples use import-linter. JavaScript and TypeScript examples use dependency-cruiser.
 
 ### No cycles between modules
 
@@ -146,7 +148,17 @@ Publish violations by rule, by module and over time.
 ArchUnit:
 
 ```java
-FreezingArchRule.freeze(rule)
+@ArchTest
+static final ArchRule no_cycles =
+    FreezingArchRule.freeze(
+        slices().matching("com.acme.(*)..").should().beFreeOfCycles());
+```
+
+On the first run ArchUnit records the current violations. Later runs fail only on new violations. The default store directory is `archunit_store`. Creating that store is off unless you allow it, so the first run needs this in `archunit.properties` on the test classpath. Commit the store with the code:
+
+```properties
+freeze.store.default.path=archunit_store
+freeze.store.default.allowStoreCreation=true
 ```
 
 dependency-cruiser, from 18.3.0:
@@ -207,7 +219,7 @@ Make these pipeline steps:
 
 Do not turn `can-i-deploy` into a gate until deployments are recorded.
 
-A self-hosted Pact Broker covers classic consumer-driven contracts: publishing, verification, `can-i-deploy`, environments and webhooks. Bidirectional contract testing is a PactFlow feature. [PactFlow's own FAQ](https://pactflow.io/bi-directional-contract-testing/) is explicit: the open-source broker does not support it. SmartBear documents the product under [Swagger Contract Testing](https://support.smartbear.com/swagger/docs/contract-testing/). AsyncAPI support landed in PactFlow on 16 July 2026.
+A self-hosted Pact Broker covers classic consumer-driven contracts: publishing, verification, `can-i-deploy`, environments and webhooks. Bidirectional contract testing is a PactFlow feature. [PactFlow's own FAQ](https://pactflow.io/bi-directional-contract-testing/) is explicit: the open-source broker does not support it. SmartBear documents the product under [Swagger Contract Testing](https://support.smartbear.com/swagger/docs/contract-testing/). AsyncAPI support landed in PactFlow bi-directional contract testing on 16 July 2026.
 
 Without the commercial tier, you can compare consumer expectations with the provider's OpenAPI or AsyncAPI spec in CI. Tools such as oasdiff, or the AsyncAPI CLI's diff, catch removed fields, changed types and new required properties. That check is only as truthful as the spec, and it sees structure rather than behaviour.
 
@@ -244,7 +256,7 @@ You are done with the first slice when:
 - The baseline cannot grow.
 - The failure message names the decision.
 
-Then go back to the leadership series for rollout, ownership and deviations: [Rolling Out Fitness Functions](/blog/leadership/rolling-out-fitness-functions) and [Keeping Fitness Functions Honest](/blog/leadership/keeping-fitness-functions-honest).
+Then go back to the leadership series for the seams, the rollout and the deviations. Those pieces follow this companion.
 
 ## Sources and further reading
 

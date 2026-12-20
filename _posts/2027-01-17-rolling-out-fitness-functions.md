@@ -16,11 +16,11 @@ image_alt: "A navy wall of terracotta marks thinning from left to right, a ratch
 
 Someone switches on an architecture rule, finds 4,000 violations and fails every build. By Friday the rule is off. Or they spend a month on a sweeping refactor nobody can review. Both end the same way: the team learns that architecture checks are a tax.
 
-This is part 3 of 4. [Part 1](/blog/leadership/architecture-you-can-fail-a-build-on) was the first rules inside a codebase. [Part 2](/blog/leadership/fitness-functions-at-the-seams) was the seam between services. This piece is how those rules survive contact with a system that is already shipping, and who owns them once they are on. [Next week](/blog/leadership/keeping-fitness-functions-honest) is what to do when the default is wrong for a particular function.
+This is part 3 of 4. [Part 1](/blog/leadership/architecture-you-can-fail-a-build-on) was the first rules inside a codebase. [Part 2](/blog/leadership/fitness-functions-at-the-seams) was the seam between services. This piece is how those rules survive contact with a system that is already shipping, and who owns them once they are on. Next week is what to do when the default is wrong for a particular function.
 
 A new check must never stop a change that was safe yesterday, and must never be the reason for a giant diff. A 1,200-line agent PR is hard to review, and a "fix everything" refactor in commit one is the same problem with better intentions.
 
-The tool-specific commands for report-only mode, baselines and ratchets are in [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools).
+The commands for report-only mode, baselines and ratchets are in [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools).
 
 <!--more-->
 
@@ -38,13 +38,13 @@ If contracts are in play, start with consumers publishing, providers verifying a
 
 Now block *new* violations only. Everything already in production keeps shipping. The baseline is the debt register: it can shrink but must never grow.
 
-That last sentence is an operational rule, not a slogan. If someone regenerates the baseline from the current run, new violations can disappear into the register. The companion shows the shrink-only path. Use it.
+If someone regenerates the baseline from the current run, new violations can disappear into the register. Keep the register shrink-only.
 
 This is also the safe answer to production pressure. A hotfix should never fail because of a violation that existed last week. If the ratchet is working, a hotfix can only fail on something it introduced, and that is usually worth knowing.
 
 A good exception record has four fields: what is excepted, why, who owns it and when it expires. An exception without an expiry date is just a new rule nobody agreed to.
 
-Keep debt and design apart even at this stage. A known violation you intend to fix is an exception. A lasting, deliberate departure is a deviation, and it needs its own decision. [Part 4](/blog/leadership/keeping-fitness-functions-honest) is about that distinction. Do not park a design choice in the debt register because the ignore list was closer to hand.
+Keep debt and design apart even at this stage. A known violation you intend to fix is an exception. A lasting, deliberate departure is a deviation, and it needs its own decision. The last piece in this series is about that distinction. Do not park a design choice in the debt register because the ignore list was closer to hand.
 
 ### Phase 3: Chip away
 
@@ -128,11 +128,11 @@ Take the cycle rule, or the first boundary from [part 1](/blog/leadership/archit
 
 If contracts are in play, keep the deploy gate off until deployments are recorded. A noisy first week is how teams learn to ignore the check.
 
-Next week: [how to keep the rules honest](/blog/leadership/keeping-fitness-functions-honest), including the difference between a temporary exception and a deliberate deviation.
+Next week: how to keep the rules honest, including the difference between a temporary exception and a deliberate deviation.
 
 ## Sources and further reading
 
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd edition: [chapter 2 on fitness functions](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
-- Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on) · [Part 2, fitness functions at the seams](/blog/leadership/fitness-functions-at-the-seams) · [Part 4, keeping them honest](/blog/leadership/keeping-fitness-functions-honest)
+- Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on) · [Part 2, fitness functions at the seams](/blog/leadership/fitness-functions-at-the-seams)
 - Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)

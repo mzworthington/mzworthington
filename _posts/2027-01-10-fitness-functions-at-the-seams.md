@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Fitness Functions at the Seams"
-description: "Static rules cannot see a renamed field or a changed event payload. Consumer-driven contracts, continual checks and a few estate-wide rules are how you protect the boundaries between services."
+description: "Static rules cannot see a renamed field or a changed event payload. Consumer-driven contracts are how you protect the boundaries between services."
 date: 2027-01-10 09:00:00 +0000
 category: leadership
 tags:
@@ -18,7 +18,7 @@ A provider renames a field on Friday afternoon. The consumer still compiles. On 
 
 [Last week](/blog/leadership/architecture-you-can-fail-a-build-on) I wrote about fitness functions inside a codebase: cycles, layers, public APIs, adapters around vendors. Those rules cannot see this failure. A dependency graph stops at the edge of the repository. The failures that hurt most happen between codebases.
 
-This is part 2 of 4. Inside a service, the check is usually static analysis. Between services, it is a contract. In production, it is a threshold the release has to stay inside. The architecture still has to fit the use case. A public event used by six consumers deserves a different check from an internal admin API used by one team.
+This is part 2 of 4. Inside a service, the check is usually static analysis. Between services, it is a contract. The architecture still has to fit the use case. A public event used by six consumers deserves a different check from an internal admin API used by one team.
 
 The Pact workflow, broker flags and spec-diff commands live in [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools).
 
@@ -42,7 +42,7 @@ Schema registries protect compatibility rules on the wire. A consumer contract p
 
 A contract test on its own is a good habit. It becomes a gate when consumers publish on every build, providers verify against those contracts, and a broker can answer whether this version is safe to deploy beside what is already in the environment.
 
-That last question is only honest if deployments are recorded. A gate that guesses gets bypassed. The full sequence, including pending contracts and the broker commands, is in the [tools companion](/blog/guides/fitness-functions-the-tools). [Part 3](/blog/leadership/rolling-out-fitness-functions) covers when to turn the gate on.
+That last question is only honest if deployments are recorded. A gate that guesses gets bypassed. The full sequence, including pending contracts and the broker commands, is in the [tools companion](/blog/guides/fitness-functions-the-tools). The next leadership piece covers when to turn the gate on.
 
 ### Specs are a first rung, not the destination
 
@@ -87,23 +87,11 @@ This links back to the tiering model from [Judgement Was Always the Bottleneck](
 
 An agent tidying a response model has no way to know who reads the field it just removed. A contract failure tells it immediately, and tells it *which consumer* and *which interaction*. That is a better review comment than most humans would write at five on a Friday.
 
-## Beyond the commit: continual fitness functions
+## What contracts still cannot see
 
-Most of these checks run when someone changes code. Some architectural characteristics cannot be judged at commit time, because they only show up under load, over time or in production. *Building Evolutionary Architectures* calls these continual fitness functions, and they are where canaries, automatic rollback and service objectives become part of the same picture.
+Contracts police the seam. They do not judge latency, error rate or cost under live traffic. Those continual checks, including canaries and error budgets, are already covered in [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap). Use them for what only production can tell you. Use contracts for what must never ship across a service boundary.
 
-A service has an objective for p99 latency and error rate. A progressive delivery tool promotes a canary only while its metrics stay inside those thresholds, and rolls it back when they do not. That is a fitness function. It is objective, it is automated, it protects a stated characteristic and it runs on every release without anyone reviewing a diff. The same family includes performance budgets in CI, error-budget burn alerts that pause releases, cost-per-request limits and data-quality checks on pipeline outputs.
-
-The same rules apply: objective thresholds, an owner, an explanation in the failure message and a rollout plan. Two cautions. They need trustworthy signals, because thresholds on noisy metrics produce rollbacks nobody believes. And they have blind spots: slow data corruption, low-traffic paths and harm that cannot be undone are all invisible to them. Use static rules for what must never ship, and continual checks for what only production can tell you.
-
-## When the estate spans many repositories
-
-Rules inside a repository cannot see across repositories. A dependency rule in one service says nothing about the services that call it, and a team can pass every local check while the estate drifts. I default to scoping repositories around a product, but plenty of estates are polyrepo and work well with strong contract tests. Three things help.
-
-- **Contracts at the seams.** They are the one fitness function designed to run between repositories.
-- **Shared rule libraries and templates.** Publish your common rules as a versioned package or a pipeline template, so every repository starts with the same defaults and the same failure messages. Deviations are then local and explicit, with an ADR, rather than a forked copy of the config.
-- **Estate-level visibility.** A few checks only make sense across the whole estate: which services depend on which, which dependency versions are in use, which endpoints have no owner. That is metadata work, and it feeds the estate clean-up from the earlier leadership piece.
-
-The harder problem underneath all of this is choosing the seams in the first place. A perfectly enforced boundary in the wrong place will fight the teams that have to live with it. [Part 4](/blog/leadership/keeping-fitness-functions-honest) comes back to that.
+A polyrepo estate has the same seam problem across repositories. Shared rule libraries help local defaults stay aligned. Contracts remain the check that runs between services. Choosing the seams in the first place is still the harder job: a perfectly enforced boundary in the wrong place will fight the teams that have to live with it. Later in the series I come back to that.
 
 ## Where to start this week
 
@@ -111,11 +99,11 @@ Pick one painful integration and one willing consumer and provider pair. Run con
 
 Do not enforce the deploy gate until deployments are recorded. And do not ask every team to adopt contracts in the same week. Prove the loop on the integration that already hurt.
 
-Next week: [how to roll the rules out without stopping production](/blog/leadership/rolling-out-fitness-functions), including the false positives that teach teams to ignore the build.
+Next week: how to roll the rules out without stopping production, including the false positives that teach teams to ignore the build.
 
 ## Sources and further reading
 
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd edition: [chapter 2 on fitness functions](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
-- Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on) · [Part 3, rolling them out](/blog/leadership/rolling-out-fitness-functions) · [Part 4, keeping them honest](/blog/leadership/keeping-fitness-functions-honest)
+- Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on)
 - Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)

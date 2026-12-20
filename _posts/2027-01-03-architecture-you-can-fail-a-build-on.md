@@ -18,13 +18,13 @@ A wiki page that says "billing must never import the legacy client" does not sur
 
 Last time I argued that [when code is cheap, judgement has to move from individual changes to the controls every change passes through](/blog/leadership/leading-engineering-when-code-is-cheap). One of those controls was a short list: dependency rules, visibility constraints, contract tests, CODEOWNERS. Teams stall on that list. They agree it is a good idea, add one rule, hit a wall of false positives and quietly switch it off.
 
-This is the first of four leadership pieces. This week is the idea and the first rules inside a codebase. [Next week](/blog/leadership/fitness-functions-at-the-seams) is the seam between services. After that: [how to roll the rules out](/blog/leadership/rolling-out-fitness-functions) without stopping production, then [how to keep them honest](/blog/leadership/keeping-fitness-functions-honest) as the system changes. The commands, config and tool flags live in a companion how-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools).
-
 A fitness function is a decision made once and enforced every time. The phrase comes from [*Building Evolutionary Architectures*](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html) by Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, which defines it as any mechanism that gives an objective integrity assessment of an architectural characteristic. The authors are strict about the word *objective*: if two people can disagree about the result, it is a conversation, not a fitness function. "Be maintainable" is not one. "No cycles between modules" is. ([Thoughtworks Radar entry](https://thoughtworks.com/radar/techniques/architectural-fitness-function)) The idea is older than the book. Anyone who has written a boundary on a wiki and watched it be ignored has wanted one.
 
 One principle runs through the series: **the architecture has to be right for the use case, not a blanket rule set copied from the last system.** Fitness functions make each service's chosen architecture explicit and keep it that way. Be flexible about the shape and explicit about the reasons.
 
 The title of this piece is a destination. A rule earns the right to fail a build only after you have measured it. A new check must never stop a change that was safe yesterday. Measure first. The ratchet comes later.
+
+This is the first of four leadership pieces. The commands live in a companion how-to published with it: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools).
 
 <!--more-->
 
@@ -66,7 +66,7 @@ Pick the tools that fit your stack. Prefer the tool that runs where your develop
 
 Most teams should start with checks that are atomic, triggered on a commit, and static. They are cheap and unambiguous. Holistic and dynamic checks are where the false positives live.
 
-The split I find most useful is between **inside the box** and **between the boxes**. Dependency rules police the inside. Consumer-driven contracts police the seams between services. Neither can see the other's failures, so an estate with only one of them has a blind spot you can drive a release through. The seams are next week's piece.
+The split I find most useful is between **inside the box** and **between the boxes**. Dependency rules police the inside. Consumer-driven contracts police the seams between services. Neither can see the other's failures, so an estate with only one of them has a blind spot you can drive a release through. The seams come next in this series.
 
 ## The first rules inside a codebase
 
@@ -102,15 +102,15 @@ Choose the two or three dependencies that would hurt most to replace and confine
 
 **Hygiene rules** cost almost nothing and catch real incidents: production code must not import from test code or dev dependencies, imports must resolve and deprecated APIs must not be called.
 
-**Contracts** are the fifth decision from the earlier list, and they are next week's subject. A dependency graph stops at the edge of the repository.
+**Contracts** are the fifth decision from the earlier list, and they are the next piece in this series. A dependency graph stops at the edge of the repository.
 
 ## Where to start this week
 
 Pick your single most important boundary and write it down in one sentence. Run the cycle check in report-only mode and publish the baseline. Put that boundary in your agent instructions, along with what a failure message will look like.
 
-Do not switch the rule to a hard failure on day one. Measure first. The ratchet comes later. The [tools companion](/blog/guides/fitness-functions-the-tools) has the commands.
+Do not switch the rule to a hard failure on day one. The [tools companion](/blog/guides/fitness-functions-the-tools) has the commands.
 
-Next week: [the failures that happen between codebases](/blog/leadership/fitness-functions-at-the-seams), where a renamed field or a changed event payload does not show up in any import graph.
+Next in the series: the failures that happen between codebases, where a renamed field or a changed event payload does not show up in any import graph.
 
 ## Sources and further reading
 
@@ -120,4 +120,3 @@ Next week: [the failures that happen between codebases](/blog/leadership/fitness
 - DORA: [2025 report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)
-- Series: [Part 2, fitness functions at the seams](/blog/leadership/fitness-functions-at-the-seams) · [Part 3, rolling them out](/blog/leadership/rolling-out-fitness-functions) · [Part 4, keeping them honest](/blog/leadership/keeping-fitness-functions-honest)
