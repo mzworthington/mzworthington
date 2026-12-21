@@ -54,6 +54,9 @@ jobs:
           corepack prepare pnpm@11.20.0 --activate
           pnpm install --frozen-lockfile
 
+      - name: Pipeline scripts
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+
       - name: Build with Jekyll
         env:
           JEKYLL_ENV: production

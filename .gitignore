@@ -49,3 +49,4 @@ infra/cloudflare/Pulumi.*.yaml
 lighthouse/
 .lighthouse-median-*/
 .lighthouse.*/
+__pycache__/
