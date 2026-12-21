@@ -1,6 +1,6 @@
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, readdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, normalize, resolve, sep } from "node:path";
+import { extname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createGzip } from "node:zlib";
 
@@ -46,21 +46,39 @@ const TYPES = {
   ".webmanifest": "application/manifest+json",
 };
 
-function safePath(directory, urlPath) {
-  const root = resolve(directory);
-  if (!isInsideRepo(root)) {
+function collectStaticFiles(root) {
+  const files = new Map();
+  const stack = [{ dir: root, urlPrefix: "" }];
+  while (stack.length > 0) {
+    const { dir, urlPrefix } = stack.pop();
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = resolve(dir, entry.name);
+      if (!isInsideRepo(fullPath)) continue;
+      const urlPath = `${urlPrefix}/${entry.name}`;
+      if (entry.isDirectory()) {
+        stack.push({ dir: fullPath, urlPrefix: urlPath });
+      } else if (entry.isFile() || statSync(fullPath).isFile()) {
+        files.set(urlPath, fullPath);
+      }
+    }
+  }
+  return files;
+}
+
+function lookupStaticFile(staticFiles, urlPath) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent((urlPath ?? "/").split("?")[0]);
+  } catch {
     return null;
   }
-  const decoded = decodeURIComponent(urlPath.split("?")[0]);
-  const relativeUrl = decoded === "/" ? "/index.html" : decoded;
-  const resolved = resolve(root, `.${normalize(relativeUrl)}`);
-  if (
-    !isInsideRepo(resolved) ||
-    (resolved !== root && !resolved.startsWith(`${root}${sep}`))
-  ) {
-    return null;
+  if (decoded === "/") {
+    return staticFiles.get("/index.html") ?? null;
   }
-  return resolved;
+  if (decoded.endsWith("/")) {
+    return staticFiles.get(`${decoded}index.html`) ?? null;
+  }
+  return staticFiles.get(decoded) ?? staticFiles.get(`${decoded}/index.html`) ?? null;
 }
 
 function wantsGzip(request) {
@@ -68,7 +86,12 @@ function wantsGzip(request) {
 }
 
 function cacheControl(urlPath) {
-  const path = decodeURIComponent((urlPath ?? "/").split("?")[0]);
+  let path = "/";
+  try {
+    path = decodeURIComponent((urlPath ?? "/").split("?")[0]);
+  } catch {
+    return "no-cache";
+  }
   if (path.startsWith("/assets/css/") || path.startsWith("/assets/js/")) {
     return "public, max-age=31536000, immutable";
   }
@@ -80,14 +103,10 @@ function cacheControl(urlPath) {
 
 export function startLighthouseServer({ directory, port = 4173, host = "127.0.0.1" }) {
   const root = confineToRepo(directory);
+  const staticFiles = collectStaticFiles(root);
   const server = createServer((request, response) => {
-    const filePath = safePath(root, request.url ?? "/");
-    if (
-      !filePath ||
-      !isInsideRepo(filePath) ||
-      !existsSync(filePath) ||
-      !statSync(filePath).isFile()
-    ) {
+    const filePath = lookupStaticFile(staticFiles, request.url ?? "/");
+    if (!filePath) {
       response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
       response.end("Not found");
       return;
