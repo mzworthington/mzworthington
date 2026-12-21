@@ -7,10 +7,8 @@ updates:
       day: "sunday"
       time: "00:00"
     open-pull-requests-limit: 5
-    # Direct gems only. Transitive security fixes otherwise land as
-    # lockfile-only PRs (Gemfile.lock with no Gemfile change).
-    allow:
-      - dependency-type: "direct"
+    # Version updates stay on direct dependencies by default.
+    # Security updates also cover lockfile-declared transitive packages.
     # Always raise the Gemfile constraint so the lockfile never moves alone.
     versioning-strategy: "increase"
     commit-message:
@@ -52,8 +50,6 @@ updates:
       day: "sunday"
       time: "00:00"
     open-pull-requests-limit: 5
-    allow:
-      - dependency-type: "direct"
     versioning-strategy: "increase"
     commit-message:
       prefix: "chore"
