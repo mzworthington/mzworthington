@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Map Beside the Code"
-description: "The first IDE extension I've built. ArchLens shows the map beside the file in VS Code and in editors that install from Open VSX, and generate stores the blueprint outside the repository."
+description: "The first IDE extension I've built. ArchLens shows an editable map beside the file in VS Code and in editors that install from Open VSX, and writes .archlens/blueprints/ only when you ask."
 date: 2026-12-27 09:00:00 +0000
 category: open-source
 tags:
@@ -35,7 +35,9 @@ I've watched it happen with service catalogues, runbooks and dashboards. The pag
 
 ## What it is today
 
-**ArchLens IDE companion** runs in VS Code and in editors that install from Open VSX. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. TraceLens and Workspace display sit in the Activity Bar. Git forensics (hotspot score, churn, authors) stays off until you opt in. Usage tracking stays off until you opt in as well. You can copy the systems on screen as Mermaid, export a PNG or SVG and leave for the canvas with **Open ArchLens App**.
+**ArchLens IDE companion** runs in VS Code and in editors that install from Open VSX. It shows the BlueprintSpec map next to the source, follows the file you have open, jumps from a system to its code, and reports a dependency cycle in Problems. You can edit that map. Drag a system, connect two nodes, or add a component from **Catalog**, and the open YAML changes. **New diagram**, **Create child** and **Generate diagram from workspace** write `.archlens/blueprints/` when you ask. Opening the map does not scan.
+
+TraceLens and **Workspace display** sit in the Activity Bar. **Files**, beside **Systems**, lists `.archlens/blueprints/`. Coupling lens and schema dependencies start on. Git forensics (hotspot score, churn, authors) stays off until you opt in. Usage tracking stays off until you opt in as well. You can copy the systems on screen as Mermaid, export a PNG or SVG and leave for the canvas with **Open ArchLens App**.
 
 The same package is on [Open VSX](https://open-vsx.org/extension/mzworthington/archlens-ide-companion). That listing's **Install** menu names Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf. Those editors search Open VSX. VS Code still installs from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion).
 
@@ -43,7 +45,7 @@ The same package is on [Open VSX](https://open-vsx.org/extension/mzworthington/a
 
 [![Open VSX Install menu listing Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)
 
-It is a **read-only preview**. You can drag a node. You cannot edit, simulate or share from the editor yet. The canvas at [archlens.dev](https://archlens.dev) still does those.
+ChaosLens, AdviceLens, live share and Mermaid import stay on the canvas at [archlens.dev](https://archlens.dev). The editor map is the one you change.
 
 [![Systems tree beside a container map showing Cycle Detected, with TraceLens hotspot, churn and author cards](/assets/2026-12-27-the-map-beside-the-code/editor-map.png)](/assets/2026-12-27-the-map-beside-the-code/editor-map.png)
 
@@ -52,7 +54,7 @@ It is a **read-only preview**. You can drag a node. You cannot edit, simulate or
 Four rules held. I learned the second by breaking it.
 
 1. **One canvas.** A diagram widget written for the extension would match the web canvas on day one and drift after that. Layout, drill-down and TraceLens would diverge, and two people reviewing the same system would be looking at different tools.
-2. **Nothing reaches the repository without an explicit, reviewed action.** A scan reads a folder. If it writes YAML into `blueprints/`, the next commit contains an architecture change nobody chose.
+2. **Nothing reaches the repository unless you ask.** A scan reads a folder. Opening the map does not write. Generate writes `.archlens/blueprints/` after you pick a scope. A new diagram, a child and a map edit write because you made them. The next commit still contains only what you stage.
 3. **An untrusted folder stays unread.** Restricted Mode exists because a workspace can be hostile. An extension that walks the tree on activation ignores that.
 4. **The listing is the build I compiled.** The Marketplace and the repository have to agree about what shipped.
 
@@ -60,13 +62,13 @@ Four rules held. I learned the second by breaking it.
 
 The first version of generate scanned the code and offered to write a blueprint into the repo. There was a review step. I thought that was enough.
 
-It wasn't. A generated map is a reading. Commit it into `blueprints/` and the next person treats it as the architecture.
+It wasn't. A generated map is a reading. Commit it and the next person treats it as the architecture.
 
-I moved the generated YAML into the extension's own storage. **Clear generated diagrams** deletes that copy. Anything you committed stays. I wrote the second constraint after I had already broken it.
+I moved the generated YAML into the extension's own storage. **Clear generated diagrams** deleted that copy. Anything you had committed stayed. I wrote the second constraint after I had already broken it.
 
-Storage is the right place for that MVP. Generate can read the folder and draw a map, and the next commit still contains only what someone chose.
+Storage was the right place for that first cut. Generate could read the folder and draw a map, and the next commit still contained only what someone chose.
 
-I still want BlueprintSpec in the editor. You should be able to create one, share it and work on it with someone else. Generate writing the file was too early. The later slices make the YAML already in the folder the default map, let you edit it beside the code and share a room. The repository changes when you commit.
+That cut is done. The map reads `.archlens/blueprints/` in the workspace. A copy left in extension storage does not open, and it does not beat a file you committed. Generate, **New diagram**, **Create child** and a map edit write that folder, and only because you asked. **Clear diagrams** asks, then deletes generated system folders. Hand-authored files at the blueprints root stay. The repository changes when you commit.
 
 Git history got a smaller version of the same cut. Reading a year of commits made generate slow, so forensics is off unless `archlens.forensics.enabled` is on. `archlens.forensics.sinceDays` defaults to `365`. Turn the setting on, then generate again.
 
@@ -87,15 +89,15 @@ The first build put the whole of ArchLens in one webview. It was hard to move ar
 
 I pulled pieces out one at a time. The Systems tree came out first, as a normal VS Code view. Then Workspace display. Then TraceLens. Then **Reveal node in ArchLens** and **Code**, so the open file and the selected system could find each other. Workspace display and TraceLens are still webviews, only in their own panels. I want to look again at native views for those. A webview was the way to get them out of the map. It is not the last word on how they should be built.
 
-The map stays the Canvas preview, compiled into the package and loaded in a webview. The extension host turns off editing, properties, ChaosLens, AdviceLens and live share, and the map carries a **Read-only preview** banner.
+The map stays the Canvas preview, compiled into the package and loaded in a webview. The extension host turns off ChaosLens, AdviceLens and live share. Editing, **Catalog** and the properties panel stay on. There is no read-only banner.
 
 [![BlueprintSpec YAML open beside the architecture map](/assets/2026-12-27-the-map-beside-the-code/editor-beside-yaml.png)](/assets/2026-12-27-the-map-beside-the-code/editor-beside-yaml.png)
 
 ```mermaid
 flowchart TB
   subgraph IDE [VS Code]
-    Commands[Commands, Systems, Problems]
-    Storage[Extension storage]
+    Commands[Commands, Systems, Files, Problems]
+    Workspace[".archlens/blueprints/"]
   end
   subgraph Package [app/packages/vscode]
     Port[EditorHost adapter]
@@ -109,7 +111,7 @@ flowchart TB
   Commands --> Port
   Port --> Analysis
   Analysis --> Core
-  Port --> Storage
+  Port --> Workspace
   Shell --> Preview
   Preview --> Core
 ```
@@ -118,17 +120,17 @@ Open, generate and reveal call an `EditorHost` port: is the workspace trusted, w
 
 In Restricted Mode the extension says `ArchLens does not read this folder until the workspace is trusted.` and stops.
 
-The scan reads TypeScript, JavaScript, C#, Python, Go, Java, Terraform and Pulumi. `@archlens/core` already maps Rust, and the grammar ships in the package. The editor's language list drops `.rs` files. That is on the roadmap.
+The scan reads TypeScript, JavaScript, C#, Python, Go, Java, Terraform and Pulumi. `@archlens/core` already maps Rust, and the grammar ships in the package. The default glob lists `.rs`. The scan skips those files. That is on the roadmap.
 
 The Marketplace listing is public. There is no hidden sandbox. Default **Install** gets the stable build. VS Code also shows **Install Pre-Release Version** for the newer pre-release. Open VSX publishes that same stable build after the Marketplace approval. Open VSX `latest` is the highest version, so that listing does not carry the odd Marketplace pre-release patch.
 
-## A known problem
+## Authoring beside the file
 
-This breaks the second constraint.
+The map you open is the YAML in `.archlens/blueprints/`. **Edit schema** opens that file. The right panel opens on **Catalog**. Click an archetype and the component is on the diagram and in the file. Drag a system, or connect two nodes, and the same file changes. Save the YAML in the editor and the map redraws.
 
-**Open architecture map** reads `blueprints/` in the workspace and the copy in extension storage. When the same relative path exists in both, the map shows the stored copy. A blueprint you already committed can lose to a generated one.
+**Files** lists that folder and starts collapsed. Click a file to open its map. Right-click it for **Open file**, **Create child**, **Copy diagram as Mermaid** or **Delete diagram**. **Create child** asks for a name, then writes the next diagram down. A system child is `<system>/<child>/containers.yaml`. A container child is `<child>-components.yaml` in that folder. A component child nests under a folder named for the parent component. A node with no child diagram offers **Create zoom**, which writes the next C4 level and opens it. Double-click a system, or press Enter, to open a child that already exists.
 
-The committed file has to win. That is the first slice that touches the file.
+**Clear diagrams**, on the Systems view, asks first. Generated system folders go. Hand-authored files at the blueprints root stay.
 
 ## Parity with the canvas
 
@@ -146,25 +148,29 @@ The editor should cover the canvas jobs that start from an open folder. Three ru
 | Cycle detection in Problems | n/a | Yes | Shipped |
 | Opt-in usage tracking | Yes (PostHog Cloud EU) | Yes, `archlens.telemetry.enabled` opt-in | Shipped |
 | Open VSX listing | n/a | Published | Shipped |
-| Committed blueprint always wins | n/a | No (known problem) | 2 |
-| Open the blueprint YAML beside the map | n/a | Partial | 2 |
-| Scan on request, including Rust | Yes (CLI) | Partial | 3 |
+| Workspace blueprint is the map | n/a | Yes, `.archlens/blueprints/` | Shipped |
+| Open the blueprint YAML beside the map | n/a | Yes, **Edit schema** and **Files** | Shipped |
+| New diagram, Create child, Create zoom | Yes | Yes, writes `.archlens/blueprints/` | Shipped |
+| Edit the diagram (drag, connect, Catalog) | Yes | Yes, writes the open YAML | Shipped |
+| Generate into the repository when asked | Yes | Yes | Shipped |
+| Scan on request, including Rust | Yes (CLI) | Rust skipped | 3 |
+| Git forensics on by default | CLI | No, `archlens.forensics.enabled` | 3 |
 | Stale-map marker when source changes | n/a | No | 3 |
-| Edit the diagram | Yes | No | 4 |
 | Import Mermaid with conflict preview | Yes | No | 4 |
-| Commit with the user-gated flow | Yes | No | 4 |
 | ChaosLens and AdviceLens | Yes | No | 5 |
 | Live share | Yes | No | 6 |
 
 Tracking is in the editor. Consent is separate from Canvas. Nothing is sent while `archlens.telemetry.enabled` is off, or while host telemetry is off. The Open VSX listing is published. The payload rules, the privacy notice and the listing plan are in the [editor parity roadmap](https://github.com/mzworthington/archlens/blob/main/docs/plans/editor-parity-roadmap.md).
 
-From there the table is the plan. You can already open BlueprintSpec YAML as a file beside the map. Slice 2 adds **Open blueprint** and makes the workspace file win over extension storage. **Write blueprint** is how generated YAML enters the repository. A trusted folder can then edit the diagram and commit it. ChaosLens and AdviceLens run on the open map. **Share live diagram** starts a room whose working copy is the `SystemSchema`: nodes, dependencies, `entityRef` and layout. TraceLens and ChaosLens stay on the window that computed them. The repository changes when someone commits.
+What is left is the scan. Rust is still skipped. Git forensics still waits for `archlens.forensics.enabled`. The map does not mark itself stale when source changes. Mermaid import, ChaosLens, AdviceLens and live share stay on the canvas.
+
+**Share live diagram** is the collaboration slice. It starts a room whose working copy is the `SystemSchema`: nodes, dependencies, `entityRef` and layout. TraceLens and ChaosLens stay on the window that computed them. The repository changes when someone commits.
 
 The Marketplace listing and the Open VSX listing now ship the same stable build. JetBrains, Visual Studio and Neovim still wait.
 
 ## Open it next to the file
 
-Trust the workspace and run **ArchLens: Open architecture map**. **Generate diagram from workspace** asks for **Whole workspace**, **This folder** or **Custom files**, then stores the result for this workspace. Dismiss the picker and nothing is written.
+Trust the workspace and run **ArchLens: Open architecture map**. A folder that already has `.archlens/blueprints/` opens that map and does not scan. A folder with no blueprint says **No map in this folder.** and offers **New diagram** and **Generate from workspace**. **New diagram** asks for a name and writes `.archlens/blueprints/<name>/context.yaml`. **Generate diagram from workspace** asks for **Whole workspace**, **This folder** or **Custom files**, then writes the scanned system folder. Dismiss the picker and nothing is written.
 
 [![Command Palette filtered to ArchLens, with Open architecture map selected](/assets/2026-12-27-the-map-beside-the-code/editor-commands-palette.png)](/assets/2026-12-27-the-map-beside-the-code/editor-commands-palette.png)
 
