@@ -49,8 +49,8 @@ That is useful before a risky change, when someone new joins, or when a team is 
 Install from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion), or from [Open VSX](https://open-vsx.org/extension/mzworthington/archlens-ide-companion) for editors such as Cursor and VSCodium.
  
 1. Trust the workspace and run **ArchLens: Open architecture map**.
-2. If there's no map yet, choose **Generate from workspace** and pick the whole workspace, a folder or specific files.
-3. Select a system to see its TraceLens metrics. Hotspot analysis is on by default and reads the last three months of git history.
+2. If there's no map yet, choose **Generate from workspace** and pick the whole workspace, a folder or specific files. When hotspot analysis is on, confirm or change the git lookback days.
+3. Select a system to see its TraceLens metrics. Hotspot analysis is on by default and starts at the last three months of git history.
  
 It scans TypeScript, JavaScript, C#, Python, Go, Java, Terraform and Pulumi.
  
