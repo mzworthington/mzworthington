@@ -2,7 +2,7 @@
 layout: post
 title: "Rolling Out Fitness Functions"
 description: "A heroic first week finds thousands of violations and switches the rule off by Friday. Measure, then ratchet."
-date: 2027-01-17 09:00:00 +0000
+date: 2027-01-10 09:00:00 +0000
 category: leadership
 tags:
   - Leadership
@@ -10,7 +10,7 @@ tags:
   - Fitness Functions
   - Contract Testing
   - AI Engineering
-image: /assets/2027-01-17-rolling-out-fitness-functions/cover.jpeg
+image: /assets/2027-01-10-rolling-out-fitness-functions/cover.jpeg
 image_alt: "A navy wall of terracotta marks thinning from left to right, a ratchet gear beside it, and a train of blocks still moving underneath"
 ---
 

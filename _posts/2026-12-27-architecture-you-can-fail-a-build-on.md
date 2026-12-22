@@ -2,14 +2,14 @@
 layout: post
 title: "Architecture Worth Failing a Build For"
 description: "A fitness function is a decision made once and checked on every change. The first rules worth writing inside a codebase."
-date: 2027-01-03 09:00:00 +0000
+date: 2026-12-27 09:00:00 +0000
 category: leadership
 tags:
   - Leadership
   - Architecture
   - Fitness Functions
   - AI Engineering
-image: /assets/2027-01-03-architecture-you-can-fail-a-build-on/cover.jpeg
+image: /assets/2026-12-27-architecture-you-can-fail-a-build-on/cover.jpeg
 image_alt: "A single modular building with a closed navy bar across the door and a terracotta block stopped at the entrance"
 mermaid: true
 ---

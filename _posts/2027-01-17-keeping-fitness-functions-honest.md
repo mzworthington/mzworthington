@@ -2,7 +2,7 @@
 layout: post
 title: "Keeping Fitness Functions Honest"
 description: "Treat deviations as decisions, not ignore entries. Know what a green build still cannot tell you, and what the rules cost."
-date: 2027-01-24 09:00:00 +0000
+date: 2027-01-17 09:00:00 +0000
 category: leadership
 tags:
   - Leadership
@@ -10,7 +10,7 @@ tags:
   - Fitness Functions
   - Contract Testing
   - AI Engineering
-image: /assets/2027-01-24-keeping-fitness-functions-honest/cover.jpeg
+image: /assets/2027-01-17-keeping-fitness-functions-honest/cover.jpeg
 image_alt: "A figure with a magnifying glass inspecting a marked side path off a navy road through modular buildings"
 ---
 

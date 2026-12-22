@@ -2,14 +2,14 @@
 layout: post
 title: "Fitness Functions: the Tools"
 description: "A how-to companion to the leadership series: the first rules, the ratchet, the Pact gate, and the config that keeps a baseline from swallowing new debt."
-date: 2027-01-03 09:00:00 +0000
+date: 2026-12-27 09:00:00 +0000
 category: guides
 tags:
   - Architecture
   - Fitness Functions
   - Contract Testing
   - CI/CD
-image: /assets/2027-01-03-fitness-functions-the-tools/cover.jpeg
+image: /assets/2026-12-27-fitness-functions-the-tools/cover.jpeg
 image_alt: "A navy clipboard of stacked blocks, a clock with a check mark, and two block stacks joined by a short connector"
 ---
 

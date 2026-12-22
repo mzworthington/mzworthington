@@ -2,14 +2,14 @@
 layout: post
 title: "The Map Beside the Code"
 description: "The first IDE extension I've built. ArchLens shows an editable map beside the file in VS Code and in editors that install from Open VSX, and writes .archlens/blueprints/ only when you ask."
-date: 2026-12-27 09:00:00 +0000
+date: 2026-12-24 09:00:00 +0000
 category: open-source
 tags:
   - Software Architecture
   - Developer Tools
   - VS Code
   - Architecture as Code
-image: /assets/2026-12-27-the-map-beside-the-code/cover.png
+image: /assets/2026-12-24-the-map-beside-the-code/cover.png
 image_alt: "Extension development host with the Systems tree, a container map showing Cycle Detected, and TraceLens hotspot, churn and author cards"
 code: https://github.com/mzworthington/archlens
 install: https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion
@@ -41,13 +41,13 @@ TraceLens and **Workspace display** sit in the Activity Bar. **Files**, beside *
 
 The same package is on [Open VSX](https://open-vsx.org/extension/mzworthington/archlens-ide-companion). That listing's **Install** menu names Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf. Those editors search Open VSX. VS Code still installs from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=mzworthington.archlens-ide-companion).
 
-[![Open VSX listing for ArchLens IDE companion](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-listing.png)
+[![Open VSX listing for ArchLens IDE companion](/assets/2026-12-24-the-map-beside-the-code/open-vsx-listing.png)](/assets/2026-12-24-the-map-beside-the-code/open-vsx-listing.png)
 
-[![Open VSX Install menu listing Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)](/assets/2026-12-27-the-map-beside-the-code/open-vsx-install.png)
+[![Open VSX Install menu listing Antigravity, Cursor, Kiro, Positron, VS Code Insiders, VSCodium and Windsurf](/assets/2026-12-24-the-map-beside-the-code/open-vsx-install.png)](/assets/2026-12-24-the-map-beside-the-code/open-vsx-install.png)
 
 ChaosLens, AdviceLens, live share and Mermaid import stay on the canvas at [archlens.dev](https://archlens.dev). The editor map is the one you change.
 
-[![Systems tree beside a container map showing Cycle Detected, with TraceLens hotspot, churn and author cards](/assets/2026-12-27-the-map-beside-the-code/editor-map.png)](/assets/2026-12-27-the-map-beside-the-code/editor-map.png)
+[![Systems tree beside a container map showing Cycle Detected, with TraceLens hotspot, churn and author cards](/assets/2026-12-24-the-map-beside-the-code/editor-map.png)](/assets/2026-12-24-the-map-beside-the-code/editor-map.png)
 
 ## Four constraints
 
@@ -74,13 +74,13 @@ Git history got a smaller version of the same cut. Reading a year of commits mad
 
 Tracking uses the same cut. `archlens.telemetry.enabled` ships off. Host telemetry must also be on. Restricted Mode never starts tracking. A consented event goes to PostHog Cloud EU and carries no path, repository name, source, YAML or git author. The [privacy notice](https://archlens.dev/privacy) names what is sent and how to turn it off.
 
-[![ArchLens settings with forensics enabled, a 365-day lookback, the blueprints folder and the light theme](/assets/2026-12-27-the-map-beside-the-code/editor-settings.png)](/assets/2026-12-27-the-map-beside-the-code/editor-settings.png)
+[![ArchLens settings with forensics enabled, a 365-day lookback, the blueprints folder and the light theme](/assets/2026-12-24-the-map-beside-the-code/editor-settings.png)](/assets/2026-12-24-the-map-beside-the-code/editor-settings.png)
 
 With forensics on and a fresh generate, TraceLens shows hotspot score, churn, authors and complexity for the system you selected.
 
 <div class="figure-pair">
-<a href="/assets/2026-12-27-the-map-beside-the-code/editor-tracelens.png"><img src="/assets/2026-12-27-the-map-beside-the-code/editor-tracelens.png" alt="TraceLens trend cards for hotspot score, churn, authors and complexity"></a>
-<a href="/assets/2026-12-27-the-map-beside-the-code/editor-heuristics.png"><img src="/assets/2026-12-27-the-map-beside-the-code/editor-heuristics.png" alt="TraceLens metrics for complexity, source lines, churn, authors and ownership"></a>
+<a href="/assets/2026-12-24-the-map-beside-the-code/editor-tracelens.png"><img src="/assets/2026-12-24-the-map-beside-the-code/editor-tracelens.png" alt="TraceLens trend cards for hotspot score, churn, authors and complexity"></a>
+<a href="/assets/2026-12-24-the-map-beside-the-code/editor-heuristics.png"><img src="/assets/2026-12-24-the-map-beside-the-code/editor-heuristics.png" alt="TraceLens metrics for complexity, source lines, churn, authors and ownership"></a>
 </div>
 
 ## One canvas, hosted beside the file
@@ -91,7 +91,7 @@ I pulled pieces out one at a time. The Systems tree came out first, as a normal 
 
 The map stays the Canvas preview, compiled into the package and loaded in a webview. The extension host turns off ChaosLens, AdviceLens and live share. Editing, **Catalog** and the properties panel stay on. There is no read-only banner.
 
-[![BlueprintSpec YAML open beside the architecture map](/assets/2026-12-27-the-map-beside-the-code/editor-beside-yaml.png)](/assets/2026-12-27-the-map-beside-the-code/editor-beside-yaml.png)
+[![BlueprintSpec YAML open beside the architecture map](/assets/2026-12-24-the-map-beside-the-code/editor-beside-yaml.png)](/assets/2026-12-24-the-map-beside-the-code/editor-beside-yaml.png)
 
 ```mermaid
 flowchart TB
@@ -172,8 +172,8 @@ The Marketplace listing and the Open VSX listing now ship the same stable build.
 
 Trust the workspace and run **ArchLens: Open architecture map**. A folder that already has `.archlens/blueprints/` opens that map and does not scan. A folder with no blueprint says **No map in this folder.** and offers **New diagram** and **Generate from workspace**. **New diagram** asks for a name and writes `.archlens/blueprints/<name>/context.yaml`. **Generate diagram from workspace** asks for **Whole workspace**, **This folder** or **Custom files**, then writes the scanned system folder. Dismiss the picker and nothing is written.
 
-[![Command Palette filtered to ArchLens, with Open architecture map selected](/assets/2026-12-27-the-map-beside-the-code/editor-commands-palette.png)](/assets/2026-12-27-the-map-beside-the-code/editor-commands-palette.png)
+[![Command Palette filtered to ArchLens, with Open architecture map selected](/assets/2026-12-24-the-map-beside-the-code/editor-commands-palette.png)](/assets/2026-12-24-the-map-beside-the-code/editor-commands-palette.png)
 
-[![Generate diagram from workspace, asking for Whole workspace, This folder or Custom files](/assets/2026-12-27-the-map-beside-the-code/editor-generate.png)](/assets/2026-12-27-the-map-beside-the-code/editor-generate.png)
+[![Generate diagram from workspace, asking for Whole workspace, This folder or Custom files](/assets/2026-12-24-the-map-beside-the-code/editor-generate.png)](/assets/2026-12-24-the-map-beside-the-code/editor-generate.png)
 
 If you build with VS Code, or with an editor that searches Open VSX, I want to know whether it holds up on a real codebase. If you've shipped extensions, tell me what I missed. The [editor guide](https://github.com/mzworthington/archlens/blob/main/docs/guide/vscode.md) covers what ships today. The source is [github.com/mzworthington/archlens](https://github.com/mzworthington/archlens).

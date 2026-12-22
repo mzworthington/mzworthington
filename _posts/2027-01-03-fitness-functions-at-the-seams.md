@@ -2,7 +2,7 @@
 layout: post
 title: "Fitness Functions at the Seams"
 description: "Static rules cannot see a renamed field or a changed event payload. Consumer-driven contracts are how you protect the boundaries between services."
-date: 2027-01-10 09:00:00 +0000
+date: 2027-01-03 09:00:00 +0000
 category: leadership
 tags:
   - Leadership
@@ -10,7 +10,7 @@ tags:
   - Fitness Functions
   - Contract Testing
   - AI Engineering
-image: /assets/2027-01-10-fitness-functions-at-the-seams/cover.jpeg
+image: /assets/2027-01-03-fitness-functions-at-the-seams/cover.jpeg
 image_alt: "Two modular buildings facing each other across a gap, with a navy beam that stops short of the right-hand building"
 ---
 
