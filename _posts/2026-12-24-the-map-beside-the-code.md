@@ -25,9 +25,11 @@ mermaid: true
 
 An accurate architecture diagram that nobody opens is nearly as useless as a wrong one.
 
-I've watched it happen with service catalogues, runbooks and dashboards. The page exists. It sits one step away from the file someone is already in. Under pressure, nobody takes the step. I wrote about the same failure in [Why Most Internal Developer Platforms Stall](/blog/guides/why-most-internal-developer-platforms-stall): on-call engineers skip the portal and ask in chat who owns the failing service.
+Last month I wrote [Making Software Architecture a Living Picture](/blog/open-source/making-software-architecture-a-living-picture). Wiki diagrams rot, so ArchLens generates a BlueprintSpec from the repository and draws the map on a canvas. TraceLens reads git churn. ChaosLens simulates blast radius. The picture can stay as current as the last commit.
 
-[ArchLens](/blog/open-source/making-software-architecture-a-living-picture) generates that picture from the repository. I still had to leave the editor to look at it.
+A current map still fails if nobody opens it. I've watched that with service catalogues, runbooks and dashboards. The page exists. It sits one step away from the file someone is already in. Under pressure, nobody takes the step. I wrote about the same failure in [Why Most Internal Developer Platforms Stall](/blog/guides/why-most-internal-developer-platforms-stall): on-call engineers skip the portal and ask in chat who owns the failing service.
+
+I still had to leave the editor to look at the ArchLens map.
 
 **This is the first IDE extension I've built.** I had never shipped into the VS Code ecosystem. Some of what follows I got wrong.
 
@@ -120,7 +122,7 @@ Open, generate and reveal call an `EditorHost` port: is the workspace trusted, w
 
 In Restricted Mode the extension says `ArchLens does not read this folder until the workspace is trusted.` and stops.
 
-The scan reads TypeScript, JavaScript, C#, Python, Go, Java, Terraform and Pulumi. `@archlens/core` already maps Rust, and the grammar ships in the package. The default glob lists `.rs`. The scan skips those files. That is on the roadmap.
+The scan reads TypeScript, JavaScript, C#, Python, Go, Java, Terraform and Pulumi.
 
 The Marketplace listing is public. There is no hidden sandbox. Default **Install** gets the stable build. VS Code also shows **Install Pre-Release Version** for the newer pre-release. Open VSX publishes that same stable build after the Marketplace approval. Open VSX `latest` is the highest version, so that listing does not carry the odd Marketplace pre-release patch.
 
