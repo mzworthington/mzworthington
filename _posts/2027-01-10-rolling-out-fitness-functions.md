@@ -2,7 +2,7 @@
 layout: post
 title: "Rolling Out Fitness Functions"
 description: "A heroic first week finds thousands of violations and switches the rule off by Friday. Measure, then ratchet."
-date: 2027-01-10 09:00:00 +0000
+date: 2027-01-10 07:15:00 +0000
 category: leadership
 tags:
   - Leadership

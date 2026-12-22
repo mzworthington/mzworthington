@@ -2,7 +2,7 @@
 layout: post
 title: "The Map Beside the Code"
 description: "See the health of your codebase beside the file you're working on. ArchLens maps your architecture, surfaces hotspots and cycles, and lets you edit diagrams you can review in source control."
-date: 2026-12-24 09:00:00 +0000
+date: 2026-12-24 07:15:00 +0000
 category: open-source
 tags:
   - Software Architecture

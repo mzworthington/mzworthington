@@ -6,7 +6,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '15 9 * * *'
+    - cron: '30 7 * * *'
+      timezone: "Europe/London"
   workflow_dispatch:
     inputs:
       deploy_to_cloudflare:

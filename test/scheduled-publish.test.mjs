@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -16,12 +16,49 @@ function jobBlock(name) {
   return next === -1 ? ci.slice(start) : ci.slice(start, start + 1 + next);
 }
 
-test("CI rebuilds and deploys on a daily schedule so dated posts go live", () => {
-  assert.match(ci, /\n  schedule:\n    - cron: '/);
+test("CI rebuilds and deploys at 07:30 Europe/London so dated posts go live", () => {
+  assert.match(
+    ci,
+    /\n  schedule:\n    - cron: '30 7 \* \* \*'\n      timezone: "Europe\/London"/,
+  );
   const deploy = jobBlock("deploy");
   assert.match(deploy, /github\.event_name != 'pull_request'/);
   assert.doesNotMatch(deploy, /github\.event_name != 'schedule'/);
   assert.match(deploy, /pages deploy _site/);
+});
+
+function londonClock(date) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(date);
+}
+
+test("future articles publish at 07:15 Europe/London", () => {
+  const postsDir = join(repoRoot, "_posts");
+  const now = Date.now();
+  const futurePosts = [];
+
+  for (const name of readdirSync(postsDir)) {
+    if (!name.endsWith(".md") && !name.endsWith(".markdown")) continue;
+    const text = readFileSync(join(postsDir, name), "utf8");
+    const dateLine = text.match(/^date:\s*(.+)$/m);
+    assert.ok(dateLine, `${name} is missing a date`);
+    const publishedAt = new Date(dateLine[1].trim());
+    if (Number.isNaN(publishedAt.getTime()) || publishedAt.getTime() <= now) continue;
+    futurePosts.push({ name, publishedAt, raw: dateLine[1].trim() });
+  }
+
+  assert.ok(futurePosts.length > 0, "expected at least one future-dated article");
+  for (const post of futurePosts) {
+    assert.equal(
+      londonClock(post.publishedAt),
+      "07:15",
+      `${post.name} should publish at 07:15 Europe/London, got ${post.raw}`,
+    );
+  }
 });
 
 test("a scheduled rebuild does not republish Dev.to from the previous commit", () => {
