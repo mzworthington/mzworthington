@@ -40,6 +40,7 @@ def clean_body_for_devto(body)
   cleaned = body.gsub('<!--more-->', '')
   cleaned = cleaned.gsub(KRAMDOWN_IAL_RE, '')
   cleaned = cleaned.gsub(%r{\]\((/[^/)][^)]*)\)}, "](#{SITE_URL}\\1)")
+  cleaned = cleaned.gsub(%r{\b(href|src)="(/[^/][^"]*)"}, %(\\1="#{SITE_URL}\\2"))
   "#{cleaned.strip}\n"
 end
 
