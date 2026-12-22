@@ -2,7 +2,7 @@
 layout: post
 title: "Architecture Worth Failing a Build For"
 description: "A fitness function is a decision made once and checked on every change. The first rules worth writing inside a codebase."
-date: 2026-12-27 07:15:00 +0000
+date: 2026-12-27 05:00:00 +0000
 category: leadership
 tags:
   - Leadership

@@ -16,10 +16,10 @@ function jobBlock(name) {
   return next === -1 ? ci.slice(start) : ci.slice(start, start + 1 + next);
 }
 
-test("CI rebuilds and deploys at 07:30 Europe/London so dated posts go live", () => {
+test("CI rebuilds and deploys at 05:15 Europe/London so dated posts go live", () => {
   assert.match(
     ci,
-    /\n  schedule:\n    - cron: '30 7 \* \* \*'\n      timezone: "Europe\/London"/,
+    /\n  schedule:\n    - cron: '15 5 \* \* \*'\n      timezone: "Europe\/London"/,
   );
   const deploy = jobBlock("deploy");
   assert.match(deploy, /github\.event_name != 'pull_request'/);
@@ -36,7 +36,7 @@ function londonClock(date) {
   }).format(date);
 }
 
-test("future articles publish at 07:15 Europe/London", () => {
+test("future articles publish at 05:00 Europe/London", () => {
   const postsDir = join(repoRoot, "_posts");
   const now = Date.now();
   const futurePosts = [];
@@ -55,8 +55,8 @@ test("future articles publish at 07:15 Europe/London", () => {
   for (const post of futurePosts) {
     assert.equal(
       londonClock(post.publishedAt),
-      "07:15",
-      `${post.name} should publish at 07:15 Europe/London, got ${post.raw}`,
+      "05:00",
+      `${post.name} should publish at 05:00 Europe/London, got ${post.raw}`,
     );
   }
 });

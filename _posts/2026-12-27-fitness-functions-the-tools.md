@@ -2,7 +2,7 @@
 layout: post
 title: "Fitness Functions: the Tools"
 description: "A how-to companion to the leadership series: the first rules, the ratchet, the Pact gate, and the config that keeps a baseline from swallowing new debt."
-date: 2026-12-27 07:15:00 +0000
+date: 2026-12-27 05:00:00 +0000
 category: guides
 tags:
   - Architecture
