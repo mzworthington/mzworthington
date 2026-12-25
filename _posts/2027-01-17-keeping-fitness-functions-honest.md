@@ -101,7 +101,7 @@ The cleaner fix is to stop sharing the table. Expose the data through a view, an
 
 **They check structure, not meaning.** Cohesion, naming, whether the domain model reflects the business, whether two services are secretly one: these need people. [Conway's law](https://www.melconway.com/Home/Committees_Paper.html) applies. If the boundary in the code does not match a boundary between teams, the rule will fight the organisation, and the organisation will win.
 
-**They create false confidence if you stop looking.** A green dashboard is a statement about the rules you wrote, not about the architecture. It is the same trap as the flow metrics in [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap): a measure that becomes a target stops being a good measure.
+**They create false confidence if you stop looking.** A green dashboard is a statement about the rules you wrote, not about the architecture. It is the same trap as the flow metrics in [AI Has Exposed the Old Risks](/blog/leadership/leading-engineering-when-code-is-cheap): a measure that becomes a target stops being a good measure.
 
 **They can ossify.** A mature estate with hundreds of rules is brittle in its own way. Prefer a few rules that protect important decisions over a long list that protects everything.
 
@@ -172,4 +172,4 @@ Start with the decision that would hurt most to get wrong, and the cheapest rule
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on) · [Part 2, fitness functions at the seams](/blog/leadership/fitness-functions-at-the-seams) · [Part 3, rolling them out](/blog/leadership/rolling-out-fitness-functions)
 - Next door: [The Map Beside the Code](/blog/open-source/the-map-beside-the-code)
-- Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)
+- Previously: [AI Has Exposed the Old Risks](/blog/leadership/leading-engineering-when-code-is-cheap)
