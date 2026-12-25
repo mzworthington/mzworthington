@@ -120,4 +120,4 @@ Next in the series: the failures that happen between codebases, where a renamed 
 - DORA: [2025 report announcement](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)
 - InfoQ: [Rebecca Parsons on fitness functions and the two-people test](https://www.infoq.com/podcasts/evolutionary-architecture-evolution/)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
-- Previously: [AI Has Exposed the Old Risks](/blog/leadership/leading-engineering-when-code-is-cheap)
+- Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)

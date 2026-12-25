@@ -73,7 +73,7 @@ What has to be true for it to stick:
 
 Measure it like any rollout: the share of integrations with a contract, the share of consumers publishing on every build, how stale the latest verification is and how many deploys go through the gate. If those numbers are flat, the problem is the path or the alignment, not the tool.
 
-This links back to the tiering model from [AI Has Exposed the Old Risks](/blog/leadership/leading-engineering-when-code-is-cheap). Letting internal changes in a well-covered service move to lighter review is only defensible if its public surface is genuinely protected, and that depends on contracts people actually use.
+This links back to the tiering model from [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap). Letting internal changes in a well-covered service move to lighter review is only defensible if its public surface is genuinely protected, and that depends on contracts people actually use.
 
 ### The traps
 
@@ -89,7 +89,7 @@ An agent tidying a response model has no way to know who reads the field it just
 
 ## What contracts still cannot see
 
-Contracts police the seam. They do not judge latency, error rate or cost under live traffic. A continual check does that job. Send a canary to a small share of traffic, compare error rate and p99 latency with the current version, and roll back automatically when either crosses a threshold agreed in advance. [AI Has Exposed the Old Risks](/blog/leadership/leading-engineering-when-code-is-cheap) covers the rest of that production judgement. Use contracts for what must never ship across a service boundary.
+Contracts police the seam. They do not judge latency, error rate or cost under live traffic. A continual check does that job. Send a canary to a small share of traffic, compare error rate and p99 latency with the current version, and roll back automatically when either crosses a threshold agreed in advance. [Judgement Was Always the Bottleneck](/blog/leadership/leading-engineering-when-code-is-cheap) covers the rest of that production judgement. Use contracts for what must never ship across a service boundary.
 
 A polyrepo estate has the same seam problem across repositories. Publish the shared rules as a versioned package. Each repository pins a version. Renovate opens the update pull requests. A tightened rule ships report-only in the package first. Each consuming repository freezes its own baseline, then flips that rule to blocking. A package update may not absorb new violations into a baseline, and it may not fail a change that was safe yesterday. Contracts remain the check that runs between services.
 
@@ -109,4 +109,4 @@ Next week: how to roll the rules out without stopping production, including the 
 - Pact: [introduction to contract testing](https://docs.pact.io/)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on)
-- Previously: [AI Has Exposed the Old Risks](/blog/leadership/leading-engineering-when-code-is-cheap)
+- Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)

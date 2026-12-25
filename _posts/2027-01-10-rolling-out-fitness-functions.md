@@ -134,4 +134,4 @@ Next week: how to keep the rules honest, including the difference between a temp
 - Matthew Skelton and Manuel Pais, [*Team Topologies*](https://teamtopologies.com/book)
 - How-to: [Fitness functions: the tools](/blog/guides/fitness-functions-the-tools)
 - Series: [Part 1, the first rules](/blog/leadership/architecture-you-can-fail-a-build-on) · [Part 2, fitness functions at the seams](/blog/leadership/fitness-functions-at-the-seams)
-- Previously: [AI Has Exposed the Old Risks](/blog/leadership/leading-engineering-when-code-is-cheap)
+- Previously: [Judgement Was Always the Bottleneck: Leading Engineering When Code Is Cheap](/blog/leadership/leading-engineering-when-code-is-cheap)
