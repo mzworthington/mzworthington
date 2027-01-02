@@ -18,7 +18,7 @@ A wiki page that says "billing must never import the legacy client" does not sur
 
 Last time I argued that [when code is cheap, judgement has to move from individual changes to the controls every change passes through](/blog/leadership/leading-engineering-when-code-is-cheap). One of those controls was a short list: dependency rules, visibility constraints, contract tests, CODEOWNERS. Teams stall on that list. They agree it is a good idea, add one rule, hit a wall of false positives and quietly switch it off.
 
-A fitness function is a decision made once and enforced every time. The phrase comes from [*Building Evolutionary Architectures*](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html) by Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, which defines it as any mechanism that gives an objective integrity assessment of an architectural characteristic ([Thoughtworks Radar entry](https://thoughtworks.com/radar/techniques/architectural-fitness-function)). Rebecca Parsons puts the same idea as a test: [you and I will never disagree on whether or not it passes](https://www.infoq.com/podcasts/evolutionary-architecture-evolution/). "Be maintainable" fails that test. "No cycles between modules" passes it. The idea is older than the book. Anyone who has written a boundary on a wiki and watched it be ignored has wanted one.
+A fitness function is a decision made once and enforced every time. The phrase comes from [*Building Evolutionary Architectures*](https://oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html) by Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, which defines it as any mechanism that gives an objective integrity assessment of an architectural characteristic ([Thoughtworks Radar entry](https://thoughtworks.com/radar/techniques/architectural-fitness-function)). Rebecca Parsons puts the same idea as a test: [you and I will never disagree on whether or not it passes](https://www.infoq.com/podcasts/evolutionary-architecture-evolution/). "Be maintainable" fails that test. "No cycles between modules" passes it. The name is recent. Checking a design decision on every change is not.
 
 One principle runs through the series: **the architecture has to be right for the use case, not a blanket rule set copied from the last system.** Fitness functions make each service's chosen architecture explicit and keep it that way. Be flexible about the shape and explicit about the reasons.
 
@@ -52,7 +52,7 @@ flowchart TB
 
 ## What this series actually covers
 
-When people hear "fitness function" they think ArchUnit. That is one corner. The book is wider: mutation testing, performance budgets, error budgets, supply-chain policy. This series stays on the architectural decisions that drift first when agents write the code: module boundaries inside a codebase, contracts between services, and the production checks that only live traffic can judge.
+When people hear "fitness function" they think ArchUnit. That is one corner. Fitness functions also cover mutation testing, performance budgets, error budgets and supply-chain policy. This series stays on the architectural decisions that drift first when agents write the code: module boundaries inside a codebase, contracts between services, and the production checks that only live traffic can judge.
 
 | Question | What protects it |
 | --- | --- |
